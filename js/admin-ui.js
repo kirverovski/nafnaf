@@ -27,7 +27,8 @@
     { file: 'kids1-6.html', name: 'Дети 1–6' },
     { file: 'kids6-10.html', name: 'Дети 6–10' },
     { file: 'kids10-15.html', name: 'Дети 10–15' },
-    { file: 'adults.html', name: 'Взрослые' }
+    { file: 'adults.html', name: 'Взрослые' },
+    { file: 'newyear.html', name: 'Новогодники' }
   ];
 
   // SHA-256 пароля; самого пароля в коде нет
