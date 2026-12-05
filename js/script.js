@@ -10,17 +10,15 @@
 
     const endpoint = "https://nvjzmbyexqnosmjyqmsp.supabase.co/rest/v1/analytics_events";
     const key = "sb_publishable_kuj6WL4Yx65mwQkr3bFzgg_9OXTjUOV";
-    const storageKey = "naf-analytics-session";
+    const storageKey = "naf-analytics-visitor";
     let sessionId = crypto.randomUUID();
     try {
-        const previous = JSON.parse(sessionStorage.getItem(storageKey));
-        if (previous && Date.now() - previous.last < 30 * 60 * 1000) sessionId = previous.id;
+        const previous = localStorage.getItem(storageKey);
+        if (previous) sessionId = previous;
+        else localStorage.setItem(storageKey, sessionId);
     } catch {}
 
     function record(eventName) {
-        try {
-            sessionStorage.setItem(storageKey, JSON.stringify({ id: sessionId, last: Date.now() }));
-        } catch {}
         fetch(endpoint, {
             method: "POST",
             headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },

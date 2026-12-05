@@ -203,6 +203,14 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
       <button class="btn" id="analytics-refresh" type="button">Обновить</button>
       <button class="btn" id="analytics-logout" type="button">Выйти из статистики</button>
       <dl id="analytics-totals"></dl>
+      <h3>Уникальные посетители</h3>
+      <p id="analytics-visitors"></p>
+      <h3>Уникальные посетители по страницам</h3>
+      <ul id="analytics-pages"></ul>
+      <h3>Первое посещение за период (МСК)</h3>
+      <ol id="analytics-recent"></ol>
+      <button class="btn" id="analytics-more" type="button" hidden>Ещё 50 посетителей</button>
+      <p id="analytics-pages-status" role="status"></p>
     </div>
     <p id="analytics-status" role="status"></p>
   </details>
@@ -300,6 +308,6 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
 
 <script src="js/admin-core.js"></script>
 <script src="js/admin-ui.js"></script>
-<script src="js/admin-analytics.js"></script>
+<script src="js/admin-analytics.js?v=page-views"></script>
 </body>
 </html>
