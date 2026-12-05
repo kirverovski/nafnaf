@@ -208,6 +208,9 @@ body.mega-closed .nav-dropdown-menu{opacity:0!important;visibility:hidden!import
 .partners-section-black{padding:80px 12px}
 }
 @keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media (max-width:768px){
+body.home-page{animation:none;background-attachment:scroll;background-position:50% 50%}
+}
 body{background:linear-gradient(270deg,#6cc3e0 0%,#6fd6bf 10%,#ffd24d 25%,#ff6fa5 55%,#ff6fa5 80%,#6cc3e0 100%);background-size:600% 600%;animation:flow 18s ease infinite;background-attachment:fixed}
 .partner-includes{list-style:none;padding:0;margin:20px 0}
 .partner-includes li{display:flex;align-items:center;gap:16px;padding:10px 0;margin:0;list-style:none}
