@@ -2,6 +2,60 @@
    ОКНО "СПАСИБО"
 ============================ */
 
+(function () {
+    const page = location.pathname === "/index.html" ? "/" : location.pathname;
+    if (!["nafnafiki.ru", "www.nafnafiki.ru"].includes(location.hostname) ||
+        !/^\/([a-z0-9-]+\.html)?$/.test(page) ||
+        ["/admin.html", "/discount-modal.html"].includes(page)) return;
+
+    const endpoint = "https://nvjzmbyexqnosmjyqmsp.supabase.co/rest/v1/analytics_events";
+    const key = "sb_publishable_kuj6WL4Yx65mwQkr3bFzgg_9OXTjUOV";
+    const storageKey = "naf-analytics-session";
+    let sessionId = crypto.randomUUID();
+    try {
+        const previous = JSON.parse(sessionStorage.getItem(storageKey));
+        if (previous && Date.now() - previous.last < 30 * 60 * 1000) sessionId = previous.id;
+    } catch {}
+
+    function record(eventName) {
+        try {
+            sessionStorage.setItem(storageKey, JSON.stringify({ id: sessionId, last: Date.now() }));
+        } catch {}
+        fetch(endpoint, {
+            method: "POST",
+            headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+            body: JSON.stringify({ event_name: eventName, page_path: page, session_id: sessionId }),
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    document.addEventListener("naf:form-delivered", () => record("submit_order_form"));
+    document.addEventListener("click", event => {
+        if (!event.isTrusted || !(event.target instanceof Element)) return;
+        const link = event.target.closest("a[href]");
+        if (link) {
+            const channels = {
+                "t.me": "click_telegram", "wa.me": "click_whatsapp",
+                "api.whatsapp.com": "click_whatsapp", "max.ru": "click_max"
+            };
+            const channel = link.protocol === "tel:" ? "click_call" :
+                link.protocol === "sms:" ? "click_sms" : channels[link.hostname];
+            if (channel) {
+                record(channel);
+                return;
+            }
+        }
+        const action = event.target.closest(".openOrder, #openModal, .openService, .discounts-btn, .nav-discount-link");
+        if (!action) return;
+        if (action.matches(".openOrder, #openModal")) record("open_order_form");
+        else if (action.matches(".openService")) record("open_service");
+        else record("click_discount");
+    }, true);
+    record("page_view");
+})();
+
 const successModal = document.getElementById("successModal");
 const closeSuccess = document.getElementById("closeSuccess");
 const closeSuccessBtn = document.getElementById("closeSuccessBtn");
@@ -37,7 +91,10 @@ if (form && !form.dataset.leadBound) {
             method: "POST",
             body: formData,
             headers: { "Accept": "application/json" }
-        }).then(r => console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status))
+        }).then(r => {
+            if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+            console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
+        })
           .catch(err => console.error("Formspree недоступен:", err));
 
         // ✅ Показываем "Спасибо" сразу, не дожидаясь серверов
@@ -225,7 +282,10 @@ if (orderForm && !orderForm.dataset.leadBound) {
             method: "POST",
             body: formData,
             headers: { "Accept": "application/json" }
-        }).then(r => console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status))
+        }).then(r => {
+            if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+            console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
+        })
           .catch(err => console.error("Formspree недоступен:", err));
 
         // ✅ Показываем "Спасибо" сразу, не дожидаясь серверов
@@ -689,7 +749,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 method: "POST",
                 body: formData,
                 headers: { "Accept": "application/json" }
-            }).then(r => console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status))
+            }).then(r => {
+                if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+                console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
+            })
               .catch(err => console.error("Formspree недоступен:", err));
 
             // ✅ Показываем "Спасибо"

@@ -185,6 +185,27 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
     <button class="btn sm danger" id="btn-logout">Выйти</button>
   </div>
   <p id="status"></p>
+  <details id="site-analytics">
+    <summary>Статистика сайта</summary>
+    <form id="analytics-login">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Пароль Supabase <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Войти в статистику</button>
+    </form>
+    <div id="analytics-report" hidden>
+      <label>Период (МСК)
+        <select id="analytics-period">
+          <option value="1">Сегодня</option>
+          <option value="7">7 дней</option>
+          <option value="30" selected>30 дней</option>
+        </select>
+      </label>
+      <button class="btn" id="analytics-refresh" type="button">Обновить</button>
+      <button class="btn" id="analytics-logout" type="button">Выйти из статистики</button>
+      <dl id="analytics-totals"></dl>
+    </div>
+    <p id="analytics-status" role="status"></p>
+  </details>
   <div id="tabs"></div>
   <input id="find" type="search" placeholder="Поиск по названию или цене">
   <div id="list"></div>
@@ -279,5 +300,6 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background
 
 <script src="js/admin-core.js"></script>
 <script src="js/admin-ui.js"></script>
+<script src="js/admin-analytics.js"></script>
 </body>
 </html>

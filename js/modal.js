@@ -94,7 +94,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 method: 'POST',
                 body: formData,
                 headers: { "Accept": "application/json" }
-            }).then(r => console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status))
+            }).then(r => {
+                if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+                console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
+            })
               .catch(err => console.error("Formspree недоступен:", err));
 
             // ✅ Показываем "Спасибо" сразу, не дожидаясь серверов
@@ -223,7 +226,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 method: 'POST',
                 body: formData,
                 headers: { "Accept": "application/json" }
-            }).then(r => console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status))
+            }).then(r => {
+                if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+                console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
+            })
               .catch(err => console.error("Formspree недоступен:", err));
 
             // ✅ Показываем "Спасибо" сразу, не дожидаясь серверов
