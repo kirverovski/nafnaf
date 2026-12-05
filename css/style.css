@@ -192,7 +192,7 @@ body.mega-closed .nav-dropdown-menu{opacity:0!important;visibility:hidden!import
 .header .nav.mobile-menu-open{overflow-y:auto}
 .header{background:transparent}
 .header .logo-text{display:none!important}
-.header .logo .logo-video{content:url("../images/logo-bannermob.webp")}
+.header .logo .logo-video:not(.logo-responsive){content:url("../images/logo-bannermob.webp")}
 }
 @media (min-width:769px){
 .packages-section .reviews-glass,
