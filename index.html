@@ -7,9 +7,9 @@
     <meta name="description" content="Организация праздников в Сочи и Абхазии под ключ: аниматоры, шоу-программы, квесты, мастер-классы, оформление шарами и фотозоны. Более 50 персонажей. Работаем ежедневно с 9:00 до 21:00.">
     <link rel="canonical" href="https://nafnafiki.ru/">
 
-    <link rel="stylesheet" href="css/style.css?v=20261205-webp">
-    <link rel="preload" as="image" href="images/hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/hero-mobile-800.webp" media="(max-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" href="images/hero.webp" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="stylesheet" href="css/style.css?v=20261205-layout">
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -168,6 +168,12 @@
     </div>
 </header>
 
+<script>
+    if (matchMedia("(min-width: 769px)").matches) {
+        const header = document.querySelector(".header");
+        document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+    }
+</script>
 <main>
 <section class="hero hero-home">
     <div class="container">
