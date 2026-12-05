@@ -373,7 +373,7 @@ if (siteHeader) {
     }
 
     // Мобильная версия логотипа: на экранах <=768px показываем logo-bannermob.webp
-    const logoImg = siteHeader.querySelector('.logo .logo-video');
+    const logoImg = siteHeader.querySelector('.logo .logo-video:not(.logo-responsive)');
     if (logoImg) {
         const desktopLogoSrc = logoImg.getAttribute('src'); // images/logo-banner.webp
         const mobileLogoSrc = 'images/logo-bannermob.webp';
