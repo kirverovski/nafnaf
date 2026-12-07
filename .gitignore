@@ -1,7 +1,15 @@
 # Служебные инструменты (не для публикации)
-_tools/
 _check/
 _drafts/
+
+# Агент партнёров и скрипты инструментов версиятся в git (см. _tools/partner-agent/AGENT_CARD.md).
+# Секреты и локальные данные агента не коммитится:
+_tools/partner-agent/__pycache__/
+_tools/partner-agent/mail.dpapi
+_tools/partner-agent/leads.json
+_tools/partner-agent/leads.pending.json
+_tools/partner-agent/run.lock
+_tools/partner-agent/.env
 
 # Черновики лендингов — НЕ публиковать и не индексировать (см. AI-CONTEXT.md)
 тестовые лендинги/

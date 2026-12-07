@@ -48,7 +48,7 @@
 | `yandex_market.xml` / `yandex_market.yml` | Фид Яндекс.Вебмастера (услуги, формат «Исполнители») | рабочий, ТОЛЬКО через gen-feed.ps1 |
 | `gen-feed.ps1` | Генератор YML-фида | рабочий скрипт |
 | `admin.html` + `js/admin-core.js` + `js/admin-ui.js` + `admin.webmanifest` | Панель управления сайтом (правки через GitHub API) | рабочий, closed от индексации |
-| `_tools/` | Тесты ядра панели (node _tools/test-admin-core.js) | служебное, в .gitignore |
+| `_tools/` | Агент партнёров (`_tools/partner-agent/`, см. `AGENT_CARD.md` / `AGENT_RULES.md`) и скрипты инструментов | версиятся в git; секреты агента (mail.dpapi, OPENAI_API_KEY, реальный leads.json) не коммитится |
 
 ---
 
