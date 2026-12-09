@@ -70,6 +70,15 @@ if (closeSuccessBtn) {
    ОТПРАВКА ГЛАВНОЙ ФОРМЫ
 ============================ */
 
+// Рекламная конверсия: только принятая Formspree заявка с программой и контактом.
+function reportAcceptedNewyearProgramLead(response, formData) {
+    if (!response.ok || window.location.pathname !== '/newyear.html') return;
+    const program = String(formData.get('program') || '').trim();
+    const phone = String(formData.get('phone') || '').replace(/\D/g, '');
+    if (!program || program === 'Не могу определиться — нужна помощь' || phone.length < 10) return;
+    if (typeof window.ym === 'function') window.ym(109547647, 'reachGoal', 'naf_program_lead_success');
+}
+
 const form = document.getElementById("contactForm");
 const mainModal = document.getElementById("modal");
 
@@ -91,6 +100,7 @@ if (form && !form.dataset.leadBound) {
             headers: { "Accept": "application/json" }
         }).then(r => {
             if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+            reportAcceptedNewyearProgramLead(r, formData);
             console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
         })
           .catch(err => console.error("Formspree недоступен:", err));
@@ -282,6 +292,7 @@ if (orderForm && !orderForm.dataset.leadBound) {
             headers: { "Accept": "application/json" }
         }).then(r => {
             if (r.ok) document.dispatchEvent(new Event("naf:form-delivered"));
+            reportAcceptedNewyearProgramLead(r, formData);
             console.log("Formspree:", r.ok ? "отправлено" : "ошибка " + r.status);
         })
           .catch(err => console.error("Formspree недоступен:", err));
