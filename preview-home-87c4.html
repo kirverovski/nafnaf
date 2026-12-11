@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="preview-revision" content="naf-home-v2-brand">
-<meta name="theme-color" content="#fff2f5">
+<meta name="preview-revision" content="naf-home-v3-stage">
+<meta name="theme-color" content="#a60e59">
 <meta name="description" content="Пробная главная «Нафнафиков»: аниматоры, шоу и праздники в Сочи.">
 <title>Нафнафики · Праздники в Сочи — пробная главная</title>
 <link rel="icon" href="https://nafnafiki.ru/site-icon.png">
@@ -43,6 +43,31 @@ dialog{border:none;border-radius:25px;width:min(460px,calc(100% - 24px));max-hei
 @media(max-width:680px){
  .top{min-height:auto;gap:6px 8px;padding-block:9px 5px}.main-nav{font-size:.8rem}.brand-mark{padding:7px 8px}.brand-mark img{width:110px}.hero{grid-template-columns:1fr;padding-top:20px;gap:20px}.hero h1{font-size:clamp(2.3rem,9.3vw,3.2rem);text-wrap:initial;max-width:18ch}.hero-location{font-size:.67rem;margin-bottom:10px}.hero-copy .lead{font-size:.99rem;margin:10px 0}.hero-price{margin-bottom:11px}.hero-trust{margin-top:13px;font-size:.74rem}.hero-art{margin-right:7px}.hero-art img{height:clamp(212px,58vw,328px);border-radius:23px 49px 23px 37px}.hero-art:before{border-radius:23px 49px 23px 37px}.photo-label{padding:6px 9px;bottom:9px;right:7px;font-size:.73rem}.photo-label span{font-size:.65rem}.mast{padding-bottom:38px}.tiles{margin-top:-18px;gap:6px}.tile{min-height:73px;padding:8px 5px}.tile span{line-height:1.2}.partners{padding-top:15px}.partners-panel{padding:12px 1px 9px}.partners-header{align-items:center}.partners-header .eyebrow{font-size:.68rem}.partners-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}.partners-grid li{min-height:50px;padding:7px}.partners-grid img{height:30px}.plain-link{font-size:.8rem}.review-grid{grid-template-columns:1fr;gap:10px}.review{padding:14px 15px;gap:7px}.review .plain-link{margin-top:1px}
 }
+
+/* A stage, not a framed photograph: raspberry, sunflower gold and pool blue. */
+:root{--ink:#22152a;--muted:#514255;--paper:#fffaf0;--yellow:#ffd13d;--purple:#941051;--lilac:#ffe1ee;--line:#ead9e4}
+.demo-note{background:#281628;color:#fff4fb}.demo-note strong{color:#ffdc66}
+.mast{color:white;overflow:hidden;padding-bottom:0;border:0;border-radius:0;background:radial-gradient(ellipse at 86% 45%,#f5598f 0,transparent 58%),linear-gradient(112deg,#760943 0,#a60d58 50%,#d5276c 100%)}
+.top{border-color:#ffffff50}.brand-mark{background:#261823;border-color:#fff2;box-shadow:none}.top-phone small{color:#ffe0ef}.main-nav a:hover,.hero-trust a:hover{color:#ffdc66}.mobile-menu{display:none}
+.hero{padding-top:27px;align-items:end;grid-template-columns: minmax(0,.84fr) minmax(0,1.27fr);gap:14px}.hero-copy{padding:40px 0 51px}.hero h1{font-size:clamp(3.35rem,6.65vw,6.05rem);line-height:.96;font-weight:950;letter-spacing:-.071em;text-wrap:initial}.hero h1 span{color:#ffdf62}.hero-location{background:#4604235c;border-color:#fffa;color:#fff7fc;letter-spacing:.07em;margin-bottom:15px}.hero-location:before{background:#ffd13d}.hero-copy .lead{max-width:37ch;color:#fff5fa;font-size:clamp(1rem,1.7vw,1.22rem);margin:18px 0 14px}.hero-price{color:#fff3dd;margin-bottom:17px}.hero-price strong{color:#ffdf62;font-size:1.26rem;margin-left:4px}.hero .btn-primary,.btn-quest,.btn-more{background:#ffdf56;border-color:#ffdf56;color:#261437;box-shadow:0 4px 0 #43123256}.hero .btn-white{background:#ffffff18;color:#fff;border-color:#fff9}.hero-trust{color:#fff0f8}.hero-trust span:before{background:#ffd13d}.hero-trust a{color:inherit}.hero a:focus-visible,.hero button:focus-visible,.top a:focus-visible,.top summary:focus-visible{outline-color:#ffeb86}
+.stage{display:grid;align-items:end;isolation:isolate;margin:0 -16px 0 0;aspect-ratio:1.26;min-width:0}.stage:before{display:none}.stage-halo{position:absolute;height:99%;width:89%;bottom:-4%;left:5%;border-radius:49% 49% 19% 23%;background:radial-gradient(ellipse at 53% 34%,#fff5b4 0,#ffde65 47%,#ffb624 75%,#ef8c30 100%);box-shadow:0 0 60px #ffc76560;z-index:-2}.stage .stage-doodles{width:100%;height:100%;position:absolute;inset:0;z-index:-1;overflow:visible}.stage img{position:relative;width:100%;height:auto;max-height:594px;object-fit:contain;object-position:center bottom;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 10px 12px #54263360);align-self:end}.stage-label{display:none}
+.party-ribbon{position:relative;display:grid;align-items:center;min-height:64px;background:#ffcd2c;color:#2d1b3c;overflow:hidden;border-block:1px solid #ecae21;isolation:isolate}.ribbon-window{overflow:hidden;padding-block:12px}.ribbon-track{display:flex;width:max-content;will-change:transform;animation:party-marquee 29s linear infinite}.ribbon-repeat{display:flex;width:max-content;flex:none;align-items:center;gap:clamp(14px,3vw,39px);padding-right:clamp(14px,3vw,39px);font-size:clamp(.93rem,2vw,1.21rem);font-weight:920;line-height:1;letter-spacing:.015em;text-transform:uppercase;white-space:nowrap}.ribbon-repeat i{font-style:normal;color:#a00951;font-size:1.54rem}.ribbon-mark{font-size:1.09em;letter-spacing:-.054em;font-weight:1000}.ribbon-mark>span{color:#89104a}.ribbon-controls{position:absolute;z-index:2;display:grid;align-items:center;justify-items:end;inset:0 0 0 auto;padding:0 10px 0 32px;background:linear-gradient(90deg,transparent,#ffcd2c 24%)}.ribbon-toggle{min-width:64px;min-height:36px;border:1px solid #5b2b47;border-radius:999px;background:#ffe696;color:#3a2542;font-size:.73rem;font-weight:850;padding:4px 9px}.party-ribbon.is-paused .ribbon-track,.party-ribbon:hover .ribbon-track,.party-ribbon:focus-within .ribbon-track{animation-play-state:paused}@keyframes party-marquee{to{transform:translateX(-50%)}}
+.tiles{margin-top:19px}.tile{min-height:112px;background:#ffd8e9;box-shadow:none;border:1px solid #fff9}.tile:nth-child(2){background:#bcedeb}.tile:nth-child(3){background:#ffe5a0}.tile:nth-child(3) img{border-color:#fff8}.tile strong{color:#291b35}.partners{padding-top:15px}.partners-panel{border-color:#ecdfcf}
+#programs .filters button[aria-pressed=true]{background:#8c104c;border-color:#8c104c}.card{border-color:#f0dcdf}.age a{background:#ffdeed;color:#6b1847}.card-media .tag{background:#ffe78f;color:#3a2347}
+.quest-section{padding-bottom:clamp(24px,4vw,48px)}.quest-band{display:grid;grid-template-columns:1fr .95fr;overflow:hidden;position:relative;isolation:isolate;min-height:370px;background:radial-gradient(ellipse at 85% 50%,#4bb7aa70 0,transparent 53%),linear-gradient(120deg,#064b57,#0b6973 69%,#11897f);color:#fff;border-radius:37px}.quest-copy{align-self:center;z-index:1;padding:clamp(24px,5vw,63px)}.quest-copy .eyebrow{color:#b4f8e9;margin-bottom:9px}.quest-copy .eyebrow:before{background:#ffdf56}.quest-copy h2{max-width:12ch;font-size:clamp(2.4rem,5.1vw,4.65rem);letter-spacing:-.061em;line-height:1.03;font-weight:960}.quest-copy p:not(.eyebrow){max-width:39ch;color:#e5fff7;margin:15px 0 20px;font-size:clamp(1rem,1.9vw,1.13rem)}.quest-art{margin:0;position:relative;display:grid;place-items:end center;isolation:isolate;min-height:360px}.quest-art svg{z-index:-1;position:absolute;inset:6% 3% 0;width:95%;height:94%}.quest-art img{height:clamp(340px,38vw,460px);width:min(100%,520px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 20px #053c477e);margin-right:14%}.quest-art:after{content:"";position:absolute;z-index:-2;bottom:-27%;left:12%;width:74%;height:108%;border-radius:50%;border:1px solid #b4fcdb3e;box-shadow:0 0 0 29px #b4fcdb20,0 0 0 56px #b4fcdb15}
+.reviews{background:radial-gradient(ellipse at 18% 0,#fff0de,transparent 61%),linear-gradient(112deg,#ffd9db,#f7d8f6);border:0}.reviews .section-head p:not(.eyebrow){max-width:44ch}.review-controls{display:flex;gap:7px}.review-controls button{border:1px solid #d59cb9;border-radius:999px;padding:8px 13px;min-height:38px;background:#fff9f9;color:#69284c;font-size:.8rem;font-weight:850}.review-controls button:disabled{opacity:.47;cursor:default}
+.reviews .review-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 42px)/4);grid-template-columns:none;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:3px 1px 13px;scrollbar-width:thin;scrollbar-color:#ad5584 #ffebef}.review{scroll-snap-align:start;min-width:0;min-height:295px}.review-visual{padding:0;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:0;min-height:295px}.review-media{display:block;position:relative;min-height:246px;overflow:hidden;width:100%;background:#763651}.review-media img{width:100%;height:100%;min-height:246px;max-height:260px;object-fit:cover;object-position:50% 33%}.review-media.original-review{background:#fff}.review-media.original-review img{object-fit:contain;object-position:center top}.review-flag{position:absolute;top:9px;left:8px;background:#ffdf73;color:#2b1d3d;border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:910}.review-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;aspect-ratio:1;width:52px;padding-left:4px;border-radius:50%;background:#ffe05c;color:#421742;box-shadow:0 5px 16px #2b102b52}.visual-caption{width:100%;text-align:left;background:#fff;padding:10px 13px;font-size:.82rem;font-weight:850;color:#642749}.review-cta{margin-top:18px;text-align:center}.review-cta .btn-more{box-shadow:0 3px 0 #c60e5840}
+.package-band{background:radial-gradient(ellipse at 89% 2%,#89145d 0,transparent 60%),#351945}.package.featured{background:#ffedb4;border-color:#ffcf54}.package.featured .badge{background:#971759}.closing{background:linear-gradient(105deg,#ffdf71,#ffc5db)}
+@media(max-width:950px){.hero{grid-template-columns:1fr 1.15fr}.hero h1{font-size:clamp(2.4rem,7.5vw,4.2rem)}.hero-copy{padding-bottom:35px}.reviews .review-grid{grid-auto-columns:calc((100% - 28px)/3)}}
+@media(max-width:680px){
+ .top{grid-template-columns:1fr auto auto;gap:7px;min-height:0;padding-block:7px}.top .main-nav{display:none}.top-phone{grid-column:2;grid-row:1;font-size:clamp(.71rem,3.35vw,.92rem)}.brand-mark{grid-column:1;grid-row:1;padding:6px 6px}.brand-mark img{width:clamp(77px,25vw,114px)}.mobile-menu{display:block;grid-column:3;grid-row:1;position:relative;z-index:5;align-self:center}.mobile-menu summary{list-style:none;background:#fff7ef;cursor:pointer;width:40px;height:40px;border-radius:11px;display:grid;align-content:center;justify-items:center;gap:3px}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{width:16px;height:2px;background:#5f2049;border-radius:2px}.mobile-menu nav{position:absolute;top:47px;right:0;display:grid;min-width:195px;background:#fff;color:#381832;border:1px solid #f1c2d7;border-radius:15px;box-shadow:0 12px 28px #31082442;overflow:hidden}.mobile-menu nav a{padding:9px 13px;font-size:.91rem;font-weight:800;border-bottom:1px solid #fae1eb}
+ .hero{grid-template-columns:1fr;gap:7px;padding-top:20px}.hero-copy{padding:0;text-align:center}.hero h1{font-size:clamp(2.6rem,10vw,3.8rem);max-width:14ch;line-height:.99;margin-inline:auto;letter-spacing:-.07em}.hero-location{font-size:.68rem;margin-bottom:10px}.hero-copy .lead{margin:10px auto 8px;max-width:35ch;font-size:.96rem;line-height:1.39}.hero-price{font-size:.89rem;margin-bottom:10px}.hero-price strong{font-size:1.04rem}.hero .actions{justify-content:center;gap:7px}.hero .actions .btn{min-height:43px;padding:7px 12px;font-size:.81rem}.hero-trust{justify-content:center;margin-top:11px}.stage{margin:6px calc(-1 * var(--gutter)) 0;aspect-ratio:1.34}.stage-halo{height:96%;bottom:-8%;width:89%;left:5%}.stage img{width:100%;max-height:385px}.stage-doodles{inset:0!important}
+ .party-ribbon{min-height:47px}.ribbon-window{padding-block:10px}.ribbon-track{animation-duration:23s}.ribbon-repeat i{font-size:1.2rem}.ribbon-controls{padding-right:5px;padding-left:17px}.ribbon-toggle{min-height:32px;min-width:54px}.tiles{margin-top:12px}.tile{min-height:66px}.partners{padding-top:12px}
+ .quest-band{grid-template-columns:1fr;border-radius:23px}.quest-copy{text-align:center;padding:24px 18px 8px}.quest-copy h2{margin:auto;max-width:12ch}.quest-copy p:not(.eyebrow){margin:12px auto 15px}.quest-art{min-height:232px}.quest-art img{height:258px;width:95%;margin-right:0}.quest-art:after{height:101%;bottom:-43%}
+ .reviews .review-grid{grid-auto-columns:77%;gap:10px;overflow-x:auto;scrollbar-width:thin}.review{min-height:274px}.review-controls button{min-height:41px}.review-visual{min-height:275px}.review-media,.review-media img{min-height:238px;max-height:238px}.reviews .section-head{gap:10px}.review-cta{margin-top:12px}
+}
+@media(max-width:355px){.hero h1{font-size:2.55rem}.hero .actions .btn{padding-inline:10px;font-size:.76rem}.hero-trust{font-size:.7rem}.demo-note{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){.ribbon-track{animation:none;will-change:auto}.ribbon-controls:has(button[hidden]){display:none}}
 </style>
 </head>
 <body id="top">
@@ -52,23 +77,42 @@ dialog{border:none;border-radius:25px;width:min(460px,calc(100% - 24px));max-hei
  <div class="top wrap">
   <a class="brand brand-mark" href="#top" aria-label="Нафнафики — в начало"><img src="https://nafnafiki.ru/images/logo-banner.webp" alt="NAF NAFIKI SOCHI" width="677" height="199"></a>
   <nav class="main-nav" aria-label="Основное меню"><a href="#programs">Программы</a><a href="#packages">Цены</a><a href="#reviews">Отзывы</a><a href="#partners">Партнёры</a></nav>
-  <a class="top-phone" href="tel:+79098261926">+7 (909) 826-19-26<small>Звонок в агентство</small></a>
+  <a class="top-phone" href="tel:+79098261926">+7 (909) 826-19-26<small>Организуем праздник</small></a>
+  <details class="mobile-menu" id="mobile-menu">
+   <summary aria-label="Меню"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></summary>
+   <nav aria-label="Мобильное меню"><a href="#programs">Программы</a><a href="#packages">Цены</a><a href="#reviews">Отзывы</a><a href="#partners">Партнёры</a><a href="tel:+79098261926">Позвонить в агентство</a></nav>
+  </details>
  </div>
  <div class="hero wrap">
   <div class="hero-copy">
-   <p class="eyebrow hero-location">Праздничное агентство · Сочи</p>
-   <h1>Детские праздники <span>с любимыми героями</span></h1>
-   <p class="lead">Позовите одного аниматора, добавьте шоу или доверьте нам весь день рождения. Приедем домой, в кафе или в отель.</p>
+   <p class="eyebrow hero-location">Праздники в Большом Сочи</p>
+   <h1>Любимые герои <span>идут на праздник!</span></h1>
+   <p class="lead">Аниматоры, шоу и квесты для детского дня рождения. Дома, в кафе или на вашей площадке.</p>
    <div class="hero-price">Аниматоры <strong>от 4&nbsp;500&nbsp;₽</strong></div>
    <div class="actions"><a class="btn btn-primary" href="#programs">Выбрать программу</a><button type="button" class="btn btn-white" data-order="">Узнать стоимость</button></div>
    <div class="hero-trust"><span>В Сочи с 2016 года</span><a href="#reviews">Отзывы родителей</a></div>
   </div>
-  <figure class="hero-art">
-   <img src="https://nafnafiki.ru/images/hero-animators.webp" width="1360" height="760" alt="Аниматоры и дети на празднике с шарами и мыльными пузырями" fetchpriority="high">
-   <figcaption class="photo-label"><strong>Праздник на вашей площадке</strong><span>Сочи · Адлер · Красная Поляна</span></figcaption>
+  <figure class="hero-art stage">
+   <div class="stage-halo" aria-hidden="true"></div>
+   <svg class="stage-doodles" viewBox="0 0 760 590" fill="none" aria-hidden="true">
+     <path d="M56 172 29 153 38 181 17 200 44 199 58 221 62 195 88 187Z" fill="#ffdb59"/>
+     <path d="M648 63 662 28 672 67 710 73 676 88 672 122 651 93 615 97 642 76Z" stroke="#fff4e8" stroke-width="4" stroke-linejoin="round"/>
+     <path d="M173 49c-28 1-41 13-38 34m38-18c-9 5-15 17-11 27m529 160c23-7 32-19 38-42m-11 51c18-6 28-17 35-30" stroke="#ffedbd" stroke-width="5" stroke-linecap="round"/>
+     <path d="M70 388c19-20 27-44 17-66m24 56c10-15 12-29 8-40" stroke="#ffe0e8" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="221" cy="50" r="7" fill="#7ef0d2"/><circle cx="701" cy="320" r="8" fill="#76f1d0"/>
+     <rect x="510" y="46" width="16" height="9" rx="3" transform="rotate(22 510 46)" fill="#fff0b3"/>
+     <rect x="46" y="265" width="19" height="9" rx="3" transform="rotate(-25 46 265)" fill="#fe95d1"/>
+   </svg>
+   <img id="stage-photo" src="./preview-heroes-87c4.webp" width="1080" height="810" alt="Пиратка, герой «Щенячьего патруля» и персонаж в розовом костюме из каталога «Нафнафиков»" fetchpriority="high">
+   <figcaption class="stage-label"><span>Сочи · Адлер · Красная Поляна</span></figcaption>
   </figure>
  </div>
 </header>
+<div class="party-ribbon" aria-label="Нафнафики: дни рождения, шоу и квесты в Сочи">
+ <div class="ribbon-window" aria-hidden="true"><div class="ribbon-track">
+  <div class="ribbon-repeat"><span class="ribbon-mark">НАФ<span>НАФИКИ</span></span><i>✷</i><span>Дни рождения</span><i>✷</i><span>Шоу и квесты</span><i>✷</i><span>Праздники в Сочи</span><i>✷</i><span class="ribbon-mark">НАФ<span>НАФИКИ</span></span><i>✷</i><span>Дни рождения</span><i>✷</i><span>Шоу и квесты</span><i>✷</i><span>Праздники в Сочи</span><i>✷</i></div><div class="ribbon-repeat"><span class="ribbon-mark">НАФ<span>НАФИКИ</span></span><i>✷</i><span>Дни рождения</span><i>✷</i><span>Шоу и квесты</span><i>✷</i><span>Праздники в Сочи</span><i>✷</i><span class="ribbon-mark">НАФ<span>НАФИКИ</span></span><i>✷</i><span>Дни рождения</span><i>✷</i><span>Шоу и квесты</span><i>✷</i><span>Праздники в Сочи</span><i>✷</i></div>
+ </div></div><div class="ribbon-controls"><button type="button" class="ribbon-toggle" aria-pressed="false" aria-label="Пауза бегущей ленты">Пауза</button></div>
+</div>
 <main id="main">
  <div class="tiles wrap" aria-label="Быстрый выбор">
   <a class="tile" href="#programs" data-jump-filter="anim"><div><strong>Аниматоры</strong><span>Любимые персонажи</span></div><img src="https://nafnafiki.ru/images/anim-pawpatrol.webp" alt="" width="98" height="98"></a>
@@ -132,9 +176,31 @@ dialog{border:none;border-radius:25px;width:min(460px,calc(100% - 24px));max-hei
   <div class="catalog-foot"><a class="btn btn-outline" id="catalog-link" href="https://nafnafiki.ru/services.html" target="_blank" rel="noopener noreferrer">Открыть полный каталог</a></div>
  </section>
 
+ <section class="quest-section wrap" id="adventure" aria-labelledby="quest-title">
+  <div class="quest-band">
+   <div class="quest-copy"><p class="eyebrow">Выездные квесты</p><h2 id="quest-title">Сегодня ищем сокровища</h2><p>«Форт Боярд», шпионская миссия или магический квест. Дети решают задачи, собирают подсказки и играют командой.</p><a class="btn btn-quest" data-jump-filter="quest" href="#programs">Выбрать квест</a></div>
+   <figure class="quest-art">
+    <svg viewBox="0 0 560 460" fill="none" aria-hidden="true"><path d="M49 341c39-62 116-89 191-89 41 0 41-45 89-62 46-17 92 3 114-27 17-25-4-53 34-66" stroke="#fff0a1" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 13"/><path d="m457 72 45 45m0-45-45 45" stroke="#fff0a1" stroke-width="6" stroke-linecap="round"/><circle cx="79" cy="211" r="43" stroke="#c5e8e4" stroke-width="2"/><path d="m79 171 10 29 30 11-30 10-10 30-10-30-30-10 30-11Z" fill="#bff0db" fill-opacity=".72"/><path d="M386 69c13-19 36-32 58-37m-19 215c20-11 48-15 79-10" stroke="#a9dadc" stroke-width="3" stroke-linecap="round"/></svg>
+    <img src="./preview-quest-87c4.webp" width="840" height="1050" alt="Пиратка с картой сокровищ" loading="lazy" decoding="async">
+   </figure>
+  </div>
+ </section>
+
  <section class="section reviews" id="reviews" aria-labelledby="reviews-title"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Яндекс Карты и Авито</p><h2 id="reviews-title">Что говорят родители</h2><p>Отзывы о праздниках «Нафнафиков» с оригиналами.</p></div><a class="btn btn-outline" href="https://nafnafiki.ru/reviews.html" target="_blank" rel="noopener noreferrer">Все отзывы</a></div>
-  <div class="review-grid">
+  <div class="section-head"><div><p class="eyebrow">Яндекс Карты · Авито · Видео</p><h2 id="reviews-title">Праздники глазами родителей</h2><p>Видео и оригинальные отзывы тех, кто уже отмечал с нами.</p></div><div class="review-controls" role="group" aria-label="Листать отзывы"><button type="button" data-review-step="-1" aria-controls="review-rail">Назад</button><button type="button" data-review-step="1" aria-controls="review-rail">Дальше</button></div></div>
+  <div class="review-grid" id="review-rail" tabindex="0" aria-label="Лента отзывов">
+   <article class="review review-visual video-review">
+    <a class="review-media" href="https://kinescope.io/8cctHDU9FSd61JjXeYLyHH" target="_blank" rel="noopener noreferrer" aria-label="Смотреть видеоотзыв «Нафнафиков»">
+     <img src="https://nafnafiki.ru/otziv/video-8cctHDU9FSd61JjXeYLyHH.webp" alt="" width="360" height="460" loading="lazy" decoding="async"><span class="review-flag">Видеоотзыв</span><span class="review-play" aria-hidden="true">▶</span>
+    </a>
+    <div class="visual-caption">Посмотреть видео</div>
+   </article>
+   <article class="review review-visual">
+    <a class="review-media original-review" href="https://nafnafiki.ru/otziv/yandex-review1.webp" target="_blank" rel="noopener noreferrer" aria-label="Прочитать отзыв Елены целиком">
+     <img src="https://nafnafiki.ru/otziv/yandex-review1-thumb.webp" alt="Отзыв Елены с Яндекс Карт" width="913" height="1200" loading="lazy" decoding="async"><span class="review-flag">Яндекс Карты</span>
+    </a>
+    <div class="visual-caption">Открыть отзыв целиком</div>
+   </article>
    <article class="review">
     <div class="review-source"><span class="review-icon yandex" aria-hidden="true">Я</span><div><h3>Елена</h3><span>Яндекс Карты</span></div></div>
     <p class="stars" aria-label="5 из 5">★★★★★</p>
@@ -154,6 +220,7 @@ dialog{border:none;border-radius:25px;width:min(460px,calc(100% - 24px));max-hei
     <a class="plain-link" href="https://nafnafiki.ru/otziv/yandex-review3.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть оригинал отзыва Амира">Оригинал отзыва</a>
    </article>
   </div>
+  <div class="review-cta"><a class="btn btn-more" href="https://nafnafiki.ru/reviews.html" target="_blank" rel="noopener noreferrer">Смотреть все отзывы</a></div>
  </div></section>
 
  <section class="section package-band" id="packages" aria-labelledby="package-title">
@@ -213,6 +280,33 @@ dialog{border:none;border-radius:25px;width:min(460px,calc(100% - 24px));max-hei
   }
   for (const button of buttons) button.addEventListener('click',() => filter(button.dataset.filter));
   for (const link of document.querySelectorAll('[data-jump-filter]')) link.addEventListener('click',() => filter(link.dataset.jumpFilter));
+
+  const ribbonButton = document.querySelector('.ribbon-toggle');
+  const ribbon = document.querySelector('.party-ribbon');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotionPreference() { ribbonButton.hidden = motion.matches; }
+  setMotionPreference(); motion.addEventListener('change', setMotionPreference);
+  ribbonButton.addEventListener('click', () => {
+    const paused = ribbon.classList.toggle('is-paused');
+    ribbonButton.setAttribute('aria-pressed',String(paused));
+    ribbonButton.textContent = paused ? 'Продолжить' : 'Пауза';
+  });
+  const rail = document.querySelector('#review-rail');
+  const steps = [...document.querySelectorAll('[data-review-step]')];
+  function updateReviewButtons() {
+    steps[0].disabled = rail.scrollLeft <= 2;
+    steps[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+  }
+  for(const button of steps) button.addEventListener('click', () => {
+    const distance = rail.querySelector('.review').getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 0);
+    rail.scrollBy({left: Number(button.dataset.reviewStep) * distance, behavior: motion.matches ? 'instant' : 'smooth'});
+  });
+  rail.addEventListener('scroll', updateReviewButtons, {passive:true});
+  window.addEventListener('resize', updateReviewButtons, {passive:true});
+  updateReviewButtons();
+  const menu = document.querySelector('#mobile-menu');
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {menu.open = false;}));
+  menu.addEventListener('keydown', event => {if (event.key === 'Escape') {menu.open = false; menu.querySelector('summary').focus();}});
 
   const dialog = document.querySelector('#order');
   const form = document.querySelector('#demo-form');
