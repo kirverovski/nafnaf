@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-palette="sunset"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-home-emerald-v3"><meta name="theme-color" content="#003e24">
+<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-home-emerald-footer-v4"><meta name="theme-color" content="#003e24">
 <meta name="description" content="Нафнафики: детские праздники в Сочи, аниматоры, шоу, квесты и оформление. Цены, программы и отзывы родителей.">
 <title>Нафнафики — детские праздники в Сочи</title><link rel="icon" href="/images/logo-banner.webp">
 <style>
@@ -269,6 +269,67 @@ html{overflow-x:clip}
 .actor-superheroes .standee{left:-6%;width:112%;height:94%}
 #hero-rail{overflow-y:hidden}
 .menu-sheet::backdrop{touch-action:none}
+
+/* Branded closing section and preview-only information panels. */
+.contact-ending{color:#351935;margin:clamp(28px,5vw,86px) max(10px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));scroll-margin-top:16px}
+.closing-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;column-gap:clamp(22px,6vw,92px);row-gap:clamp(28px,4vw,48px);max-width:var(--max,1180px);margin:0 auto;border-radius:clamp(26px,4vw,52px);padding:clamp(28px,5.5vw,74px) clamp(18px,6.6vw,86px) clamp(20px,3vw,38px);
+ background:radial-gradient(ellipse at 9% 0%,#ffedab 0%,transparent 54%),radial-gradient(ellipse at 95% 0%,#ffbdda 0%,transparent 60%),linear-gradient(154deg,#ffd499 11%,#fdb680 57%,#ffbb8e 100%);
+ border:1px solid #fff7dbb0;box-shadow:0 12px 35px #852f5220,inset 0 1px #fff3dc}
+.closing-card:after{content:'';position:absolute;inset:auto -12% -168px 39%;height:214px;z-index:-1;background:#ffd082a0;filter:blur(58px);border-radius:50%;pointer-events:none}
+.closing-reach,.closing-info{display:grid;justify-items:center;min-width:0;text-align:center;align-content:center}
+.closing-logo{width:clamp(178px,23vw,245px);max-width:100%;display:block;min-height:44px;background:#321f34;border-radius:24px;padding:12px 15px;box-shadow:0 9px 24px #9f534935}
+.closing-logo img{display:block;width:100%;height:auto}
+.closing-reach h2{color:#351935;font-size:clamp(1.35rem,3.2vw,2.4rem);line-height:1.04;font-weight:840;letter-spacing:-.043em;margin:19px 0 11px;text-wrap:balance}
+.closing-social{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%;margin:1px 0 16px}
+.closing-channel{display:grid;gap:2px;justify-items:center;align-content:center;background:#fffdf6;color:#351935;min-width:54px;min-height:60px;padding:5px 6px;border-radius:16px;font-size:.65rem;line-height:1.1;font-weight:790;text-decoration:none;box-shadow:0 4px 10px #90414216;transition:box-shadow .2s,transform .2s}
+.closing-channel svg{width:24px;height:24px}
+.channel-max svg{color:#5c379c}.channel-tg svg{color:#12669a}.channel-wa svg{color:#126d46}.channel-phone svg{color:#442543}
+.closing-channel:active,.closing-callback:active{transform:translateY(2px)}
+.closing-tel{color:#351935;font-weight:860;font-variant-numeric:tabular-nums;letter-spacing:-.046em;font-size:clamp(1.55rem,4.6vw,2.74rem);line-height:1.07;text-decoration:none;white-space:nowrap}
+.closing-hours{font-size:clamp(.875rem,2.1vw,1.04rem);margin:6px 0 15px;color:#56303c}
+.closing-callback{display:inline-flex;justify-content:center;align-items:center;max-width:100%;padding:12px clamp(19px,5vw,42px);min-height:49px;color:#361933;border:1px solid #fff8f1;background:#fffdf8;box-shadow:0 4px 15px #8f46311c;border-radius:999px;font-size:clamp(1rem,2.5vw,1.16rem);font-weight:860;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.closing-info{gap:17px}
+.closing-docs{display:grid;gap:9px;justify-items:center}
+.closing-doc-group{display:grid;gap:0;justify-items:center}
+.closing-doc-group+.closing-doc-group{padding-top:8px;position:relative}
+.closing-doc-group+.closing-doc-group:before{content:'';position:absolute;top:0;left:calc(50% - 13px);width:26px;height:1px;background:#81586880}
+.closing-link{background:none;border:0;text-decoration:none;color:#351935;padding:5px 1px;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;line-height:1.27;min-height:44px;white-space:normal;text-align:center;font-size:clamp(.96rem,2.1vw,1.11rem);font-weight:730;cursor:pointer;text-underline-offset:.2em}
+.closing-link:hover,.closing-tel:hover{text-decoration:underline}
+.closing-link:focus-visible,.closing-channel:focus-visible,.closing-callback:focus-visible,.closing-rating:focus-visible,.closing-tel:focus-visible,.closing-logo:focus-visible{outline:2px solid #632568;outline-offset:3px}
+.doc-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#963362;align-self:center}
+.closing-note{max-width:36ch;color:#57313e;font-size:clamp(.85rem,2vw,.97rem);line-height:1.42;margin:0;text-wrap:pretty}
+.closing-rating{display:flex;align-items:center;gap:9px;color:#322138;text-decoration:none;line-height:1.17;padding:8px 11px;background:#fffcf6;border:1px solid #fffdf8;border-radius:17px;box-shadow:0 5px 14px #9b55391a;text-align:left;max-width:100%}
+.closing-rating b{display:block;font-size:.91rem}
+.closing-rating small{display:block;color:#614656;font-size:.73rem;margin-top:3px}
+.closing-yandex{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#db334c;color:#fff;font-size:1.35rem;font-weight:850}
+.closing-star{color:#a75c04;padding-left:1px;font-size:.92rem}
+.closing-base{grid-column:1/-1;border-top:1px solid #863d4940;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;font-size:.84rem;line-height:1.26;color:#57313e}
+.closing-base b{color:#b43463;margin-left:4px}
+.closing-sheet{--doc-edge:clamp(16px,4vw,28px);width:min(630px,calc(100vw - 24px));max-height:calc(100dvh - 26px);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #edd6e0;border-radius:25px;background:#fffaf0;color:#351935;box-shadow:0 22px 65px #23122861}
+.closing-sheet::backdrop{background:#24142bc0;touch-action:none}
+.closing-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;background:linear-gradient(135deg,#ffe4b2,#ffd4dc);padding:var(--doc-edge);position:sticky;top:0;z-index:1}
+.closing-sheet-head h2{margin:0;font-size:clamp(1.44rem,5vw,2.4rem);line-height:1.04}
+.closing-sheet-tag{color:#783655;margin:0 0 7px;font-size:.74rem;letter-spacing:.085em;font-weight:850}
+.closing-sheet-head .x{min-width:44px;min-height:44px;background:#fff9f3;color:#452245}
+.closing-sheet-body{padding:var(--doc-edge);line-height:1.55}
+.closing-sheet-body h3{margin:16px 0 3px;font-size:1.04rem;line-height:1.2}
+.closing-sheet-body p{margin:0 0 11px}
+.closing-sheet-body a{color:#852c58;text-underline-offset:.17em}
+.closing-sheet-lead{font-weight:720}
+.closing-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.closing-map h3{margin:0 0 7px}
+.closing-map ul{list-style:none;padding:0;margin:0}
+.closing-map a{display:inline-block;padding-block:4px}
+@media(min-width:721px) and (hover:hover){.closing-channel:hover,.closing-callback:hover{transform:translateY(-2px);box-shadow:0 8px 20px #92413930}}
+@media(max-width:720px){
+ .contact-ending{scroll-margin-top:60px}
+ .closing-card{grid-template-columns:1fr;gap:25px;padding-top:30px}
+ .closing-docs{gap:5px}
+ .closing-base{flex-direction:column;text-align:center;gap:6px;padding-top:13px}
+}
+@media(max-width:360px){.closing-card{padding-inline:13px}.closing-social{gap:5px}.closing-channel{min-width:51px}}
+@media(max-width:420px){.closing-map{grid-template-columns:1fr;gap:15px}}
+@media(prefers-reduced-motion:reduce){.closing-channel,.closing-callback{transition:none!important}}
 </style></head>
 <body id="top"><a href="#heroes" class="skip">Перейти к программам</a>
 <div class="hero" data-green="emerald">
@@ -382,10 +443,41 @@ M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201
 <details><summary>Выезжаете в Адлер и Красную Поляну?</summary><p>Да, такие выезды есть. Стоимость и время приезда уточняются по адресу и выбранному формату.</p></details>
 </div></section>
 </main>
-<footer class="island bottom" id="contacts"><div class="shell">
-<div class="bottom-row"><div><p class="kicker">Нафнафики · Сочи</p><h2>Когда у вас праздник?</h2><p><a class="under" href="tel:+79098261926">+7 909 826-19-26</a></p></div><div class="bottom-actions"><button type="button" class="btn dark" data-order="">Уточнить дату</button><a class="btn" href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer">Telegram</a></div></div>
-<div class="legal"><span>NAF NAFIKI · Организация праздников в Сочи</span><nav aria-label="О сайте"><a href="/">Действующий сайт</a><a href="/privacy.html">Политика конфиденциальности</a></nav></div>
-</div></footer>
+<footer class="contact-ending" id="contacts">
+ <div class="closing-card">
+  <div class="closing-reach">
+   <a class="closing-logo" href="#top" aria-label="Нафнафики, в начало страницы"><img src="/images/logo-banner.webp" width="677" height="199" loading="lazy" decoding="async" alt="Нафнафики Сочи"></a>
+   <h2>Поговорим о празднике?</h2>
+   <nav class="closing-social" aria-label="Мессенджеры и звонок">
+    <a class="closing-channel channel-max" href="https://max.ru/u/f9LHodD0cOL0OJUZMmoUbL_nn3hX7E8AfjA9xqHTZ54bXV3me0yTwdmjR6M" target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.9 2.2c5.62 0 9.75 4.12 9.75 9.48 0 5.71-4.06 9.39-9.78 9.39-1.27 0-2.77-.33-3.85-.95-.25-.14-.53-.1-.76.04l-2.95 1.3c-.91.4-1.55-.17-1.55-1.08v-5.73A10.2 10.2 0 0 1 2.4 11.7c0-5.35 4-9.5 9.5-9.5Z"/><path fill="#fffdf6" d="M12.04 6.11c3.16 0 5.4 2.25 5.4 5.51 0 3.21-2.18 5.35-5.28 5.35-1.35 0-2.38-.4-3.1-1.07l-1.83 1.3c-.51.36-.9.03-.9-.47v-5.1c0-3.37 2.32-5.52 5.71-5.52Z"/></svg><span>MAX</span></a>
+    <a class="closing-channel channel-tg" href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.52 3.51a.87.87 0 0 0-.88-.14L2.79 10.28a.82.82 0 0 0 .04 1.55l4.6 1.51 10.03-6.38c.32-.2.5.22.25.43l-8.2 7.64-.37 4.6c.4.01.58-.18.81-.4l2.26-2.2 4.7 3.47c.86.47 1.44.23 1.65-.82l3.34-15.29a.9.9 0 0 0-.38-.88Z"/></svg><span>Telegram</span></a>
+    <a class="closing-channel channel-wa" href="https://wa.me/79654745262" target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5.2 17.65 4.3 21l3.5-.92a8.6 8.6 0 1 0-2.6-2.43Z" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"/><path fill="currentColor" d="M9.3 7.45c-.3-.02-.55.04-.73.25-.31.34-.72.94-.59 1.83.13.97.72 1.98 1.55 2.92 1.02 1.15 2.11 1.96 3.4 2.45 1.1.43 1.67.35 2.22.1.44-.2.85-.72.97-1.2.07-.31.04-.41-.15-.52l-1.49-.74c-.22-.1-.32-.14-.5.1l-.59.73c-.12.16-.24.17-.48.06-1.1-.48-2.04-1.27-2.67-2.31-.16-.26-.13-.36-.01-.49l.44-.53c.11-.13.13-.27.06-.45L10 7.8c-.14-.36-.41-.34-.7-.35Z"/></svg><span>WhatsApp</span></a>
+    <a class="closing-channel channel-phone" href="tel:+79098261926"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.2c.55-.16 1.1.12 1.33.63l1.33 3.2c.18.42.06.91-.28 1.2L8 9.54c-.16.16-.17.35-.08.53 1.26 2.45 3.01 4.2 5.46 5.46.19.1.39.08.54-.09l1.31-1.49c.3-.34.78-.46 1.22-.28l3.19 1.34c.51.21.79.77.63 1.31l-.54 1.9a2.42 2.42 0 0 1-2.57 1.78C9.04 19.29 4.21 14.45 3.5 6.35A2.4 2.4 0 0 1 5.28 3.8l1.82-.6Z"/></svg><span>Позвонить</span></a>
+   </nav>
+   <a class="closing-tel" href="tel:+79098261926">+7 (909) 826-19-26</a>
+   <p class="closing-hours">На связи каждый день с 9:00 до 21:00</p>
+   <button class="closing-callback" type="button" data-order="" data-order-callback aria-haspopup="dialog" aria-controls="order">Заказать звонок</button>
+  </div>
+  <div class="closing-info">
+   <nav class="closing-docs" aria-label="Условия и навигация">
+    <div class="closing-doc-group">
+     <button class="closing-link" type="button" data-footer-panel="foot-returns" aria-haspopup="dialog" aria-controls="foot-returns">Отмена, перенос и возврат<span class="doc-dot" aria-hidden="true"></span></button>
+     <button class="closing-link" type="button" data-footer-panel="foot-map" aria-haspopup="dialog" aria-controls="foot-map">Карта сайта</button>
+    </div>
+    <div class="closing-doc-group">
+     <a class="closing-link" href="/privacy.html">Политика конфиденциальности</a>
+     <button class="closing-link" type="button" data-footer-panel="foot-consent" aria-haspopup="dialog" aria-controls="foot-consent">Согласие на обработку данных<span class="doc-dot" aria-hidden="true"></span></button>
+     <button class="closing-link" type="button" data-footer-panel="foot-terms" aria-haspopup="dialog" aria-controls="foot-terms">Условия пользования сайтом<span class="doc-dot" aria-hidden="true"></span></button>
+    </div>
+   </nav>
+   <p class="closing-note">Примерные цены не подтверждают заказ. Программу, дату и итоговую стоимость согласуем до оплаты.</p>
+   <a class="closing-rating" href="https://yandex.ru/maps/org/naf_nafiki/196081546627/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Читать отзывы Нафнафиков на Яндекс Картах">
+    <span class="closing-yandex" aria-hidden="true">Я</span><span><b>Отзывы на Яндекс Картах</b><small>Почитать, что пишут о нас</small></span><span class="closing-star" aria-hidden="true">★</span>
+   </a>
+  </div>
+  <div class="closing-base"><span>© 2016–2026 «Нафнафики»</span><span>Делаем праздники в Сочи <b aria-hidden="true">✦</b></span></div>
+ </div>
+</footer>
 <button class="floating btn gold" type="button" data-order="" id="floating" hidden>Обсудить праздник</button>
 <details class="motion-toolbar" hidden><summary><span class="palette-icon" aria-hidden="true"></span>Палитра</summary>
 <div class="tool-panel"><fieldset><legend>Цвет первого экрана</legend><button class="palette-option" type="button" data-green="emerald" aria-pressed="true"><i aria-hidden="true"></i>Сочный изумруд</button><button class="palette-option" type="button" data-green="malachite" aria-pressed="false"><i aria-hidden="true"></i>Яркий малахит</button><button class="palette-option" type="button" data-green="lagoon" aria-pressed="false"><i aria-hidden="true"></i>Зелёная лагуна</button><button class="palette-option" type="button" data-green="classic" aria-pressed="false"><i aria-hidden="true"></i>Прежний изумруд</button></fieldset><small class="palette-help">Ниже остаётся «Сочинский закат».</small><button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true">Анимация включена</button><small id="reduce-label" hidden>На устройстве включено уменьшение движения.</small></div></details>
@@ -415,8 +507,53 @@ M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201
  </div>
 </dialog>
 
+<dialog id="foot-returns" class="closing-sheet" aria-labelledby="foot-returns-heading">
+ <div class="closing-sheet-head"><div><p class="closing-sheet-tag">ПРОЕКТ · НА СОГЛАСОВАНИИ</p><h2 id="foot-returns-heading">Отмена, перенос и возврат</h2></div>
+  <form method="dialog"><button class="x" aria-label="Закрыть" type="submit" autofocus>×</button></form></div>
+ <div class="closing-sheet-body">
+ <p class="closing-sheet-lead">Если планы поменялись, напишите нам в том же чате, где бронировали праздник. Укажите дату и имя, на которое оформлен заказ.</p>
+ <h3>Если отменяете вы</h3>
+ <p>Праздник можно отменить до его проведения. Вернём предоплату за вычетом только подтверждённых расходов, которые уже понесли именно по вашему заказу. Если таких расходов нет, вернём всю предоплату. Фиксированного штрафа за отмену нет. Если есть расходы, объясним, из чего они сложились.</p>
+ <h3>Если отменяем мы</h3>
+ <p>Если мы не можем провести согласованную программу, предложим другой вариант. Если он вам не подойдёт, вернём всю сумму, которую вы заплатили нам за этот праздник.</p>
+ <h3>Если хотите перенести</h3>
+ <p>Проверим, свободна ли новая дата. Дату, программу и возможное изменение цены согласуем с вами до подтверждения переноса.</p>
+ <h3>Если праздник прошёл не по согласованной программе</h3>
+ <p>Расскажите, что именно не совпало. Разберёмся по согласованной программе и предложим решение. Эти условия не ограничивают ваши права по <a href="https://zpp.rospotrebnadzor.ru/npa/federal/192115" target="_blank" rel="noopener noreferrer">закону о защите прав потребителей</a>.</p></div>
+</dialog>
+
+<dialog id="foot-map" class="closing-sheet" aria-labelledby="foot-map-heading">
+ <div class="closing-sheet-head"><div><p class="closing-sheet-tag">НАФНАФИКИ · СОЧИ</p><h2 id="foot-map-heading">Карта сайта</h2></div>
+  <form method="dialog"><button class="x" aria-label="Закрыть" type="submit" autofocus>×</button></form></div>
+ <div class="closing-sheet-body"><nav class="closing-map" aria-label="Разделы сайта"><div><h3>Выбрать программу</h3><ul><li><a href="#heroes">Герои и цены</a></li><li><a href="/animators.html">Все аниматоры</a></li><li><a href="/shows.html">Шоу-программы</a></li><li><a href="/quests.html">Квесты</a></li><li><a href="/masters.html">Мастер-классы</a></li><li><a href="/decor.html">Шары и фотозоны</a></li><li><a href="/services.html">Дополнительные услуги</a></li></ul></div><div><h3>По возрасту и поводу</h3><ul><li><a href="/kids1-6.html">1–6 лет</a></li><li><a href="/kids6-10.html">6–10 лет</a></li><li><a href="/kids10-15.html">10–15 лет</a></li><li><a href="/adults.html">Праздники для взрослых</a></li><li><a href="/newyear.html">Новый год</a></li></ul></div><div><h3>О нас</h3><ul><li><a href="#team">Команда и партнёры</a></li><li><a href="#packages">Пакеты и цены</a></li><li><a href="#gallery">Фотогалерея</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#places">Куда выезжаем</a></li><li><a href="#contacts">Контакты</a></li></ul></div><div><h3>Ещё</h3><ul><li><a href="/preview-adler-a731.html">Аниматоры в Адлере</a></li><li><a href="/discounts.html">Скидки и бонусы</a></li><li><a href="/partners.html">Партнёрам</a></li><li><a href="/">Действующая главная</a></li></ul></div></nav></div>
+</dialog>
+
+<dialog id="foot-consent" class="closing-sheet" aria-labelledby="foot-consent-heading">
+ <div class="closing-sheet-head"><div><p class="closing-sheet-tag">ПРОЕКТ · НА СОГЛАСОВАНИИ</p><h2 id="foot-consent-heading">Согласие на обработку данных</h2></div>
+  <form method="dialog"><button class="x" aria-label="Закрыть" type="submit" autofocus>×</button></form></div>
+ <div class="closing-sheet-body">
+ <p class="closing-sheet-lead">Этот текст относится к будущей рабочей форме обратного звонка. В макете отправки нет и согласие не собирается.</p>
+ <p>Я даю ИП Ливадину Кириллу Эдуардовичу согласие на обработку номера телефона и даты праздника, если я её указал(а) в форме. Цель обработки: связаться со мной по заявке и уточнить условия праздника.</p>
+ <p>Для этого оператор может получить, записать, хранить, уточнять и использовать эти сведения, а после обработки заявки удалить их. Это согласие не распространяется на рекламные рассылки или публикацию моих данных.</p>
+ <p>Я могу отозвать согласие, написав оператору по контактам из <a href="/privacy.html">политики конфиденциальности</a>. После отзыва обработка на основании согласия прекращается, если для неё нет иного законного основания.</p></div>
+</dialog>
+
+<dialog id="foot-terms" class="closing-sheet" aria-labelledby="foot-terms-heading">
+ <div class="closing-sheet-head"><div><p class="closing-sheet-tag">ПРОЕКТ · НА СОГЛАСОВАНИИ</p><h2 id="foot-terms-heading">Условия пользования сайтом</h2></div>
+  <form method="dialog"><button class="x" aria-label="Закрыть" type="submit" autofocus>×</button></form></div>
+ <div class="closing-sheet-body">
+ <h3>Как оформить заказ</h3>
+ <p>На сайте можно выбрать героя, формат и оставить заявку. Заявка сама по себе не бронирует дату и не обязывает к оплате. До бронирования вместе сверяем адрес, состав программы, продолжительность, итоговую стоимость и условия оплаты.</p>
+ <h3>Отмена и перенос</h3>
+ <p>Об отмене, переносе или изменениях можно сообщить менеджеру по контактам на сайте. Применяются согласованные условия заказа и права, предусмотренные законом.</p>
+ <h3>Конфиденциальность</h3>
+ <p>Как обрабатываются данные и куда обратиться с вопросами, указано в <a href="/privacy.html">политике конфиденциальности</a>. Согласие на обработку данных для заявки оформляется отдельно.</p>
+ <h3>Что работает в тестовой версии</h3>
+ <p>Пробная форма не отправляет контакты и не принимает оплату. Ссылки на рабочие контакты ведут в указанные мессенджеры.</p></div>
+</dialog>
+
 <dialog id="order" class="overlay" aria-labelledby="order-title">
-<div class="dialog-head"><h2 id="order-title">Обсудить праздник</h2><button class="x" type="button" aria-label="Закрыть">×</button></div><p class="selection" id="selection" hidden></p>
+<div class="dialog-head"><h2 id="order-title">Обсудить праздник</h2><button class="x" type="button" aria-label="Закрыть">×</button></div><p class="selection" id="selection" hidden></p><p id="callback-intro" hidden>Оставьте номер, чтобы менеджер мог перезвонить. В этом макете звонок не заказывается.</p>
 <form class="sample-form" method="dialog" autocomplete="off"><label>Дата праздника <input type="date"></label><label>Телефон <input type="tel" inputmode="tel" placeholder="+7 999 000-00-00" maxlength="24" autocomplete="off" required></label><small>Это демоформа. Можно ввести вымышленные данные. Запрос не отправится.</small><button class="btn gold" type="submit">Проверить форму</button><output role="status"></output></form>
 </dialog>
 <script>
@@ -463,12 +600,41 @@ for(const el of document.querySelectorAll("[data-pause]")){
 const menu=document.querySelector(".mobile-menu");menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.open=false));
 const order=$("order");let last=null;
 for(const b of document.querySelectorAll("[data-order]"))b.addEventListener("click",()=>{
- last=b;const s=$("selection");s.hidden=!b.dataset.order;s.textContent=b.dataset.order?"Вы выбрали: "+b.dataset.order:"";
+ last=b;const callback=b.hasAttribute("data-order-callback");
+ $("order-title").textContent=callback?"Заказать звонок":"Обсудить праздник";$("callback-intro").hidden=!callback;
+ const s=$("selection");s.hidden=!b.dataset.order;s.textContent=b.dataset.order?"Вы выбрали: "+b.dataset.order:"";
  const f=order.querySelector("form");f.reset();f.querySelector("output").textContent="";f.querySelector("input[type=tel]").setCustomValidity("");
  order.showModal();document.body.style.overflow="hidden";
 });
 order.querySelector(".x").addEventListener("click",()=>order.close());
 order.addEventListener("close",()=>{document.body.style.overflow="";last?.focus({preventScroll:true})});
+
+const footerPanelButtons=[...document.querySelectorAll("button[data-footer-panel]")];
+for(const entry of footerPanelButtons){
+ const panel=$(entry.dataset.footerPanel);
+ if(!panel||typeof panel.showModal!=="function")continue;
+ let nextHash="";
+ entry.addEventListener("click",()=>{
+  nextHash="";panel.scrollTop=0;panel.showModal();document.body.style.overflow="hidden";
+ });
+ panel.addEventListener("close",()=>{
+  document.body.style.overflow="";
+  if(!nextHash){entry.focus({preventScroll:true});return;}
+  const hash=nextHash,next=$(hash.slice(1));nextHash="";
+  if(!next)return;
+  requestAnimationFrame(()=>{
+    if(!next.hasAttribute("tabindex"))next.setAttribute("tabindex","-1");
+    next.focus({preventScroll:true});next.scrollIntoView({behavior:"instant"});
+    history.replaceState(null,"",hash);
+  });
+ });
+ if(panel.id==="foot-map"){
+  panel.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener("click",e=>{
+   const hash=link.getAttribute("href");if(!$(hash.slice(1)))return;
+   e.preventDefault();nextHash=hash;panel.close();
+  }));
+ }
+}
 document.querySelectorAll(".sample-form").forEach(f=>{
  const tel=f.querySelector("input[type=tel]"),output=f.querySelector("output");tel.addEventListener("input",()=>tel.setCustomValidity(""));
  f.addEventListener("submit",e=>{e.preventDefault();if(!/^\d{10,11}$/.test(tel.value.replace(/\D/g,""))){tel.setCustomValidity("Введите номер из 10 или 11 цифр.");tel.reportValidity();return}tel.value="";output.textContent="Форма проверена. Запрос не отправлен.";});
