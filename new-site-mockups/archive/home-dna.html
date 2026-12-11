@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090d1c">
+<meta name="preview-revision" content="naf-home-dna-full-v2">
+<meta name="description" content="ДНК праздника: экспериментальная главная «Нафнафиков» с непрерывной двойной спиралью.">
+<title>Нафнафики · ДНК праздника</title>
+<link rel="icon" href="https://nafnafiki.ru/site-icon.png">
+<style>
+:root{color-scheme:dark;--bg:#090d1c;--fg:#f6fbff;--muted:#c0ccdf;--line:#c4d5ff3b;--active:#9bffe6;--header:60px;--pad:clamp(10px,4vw,48px)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #eeffb0;outline-offset:3px}button,input{font:inherit}button{cursor:pointer}h1,h2,h3,p,blockquote,figure{margin:0}img{display:block;width:100%;height:auto}.skip{position:fixed;top:.5rem;left:.5rem;background:#fff;color:#102637;padding:8px;z-index:20;transform:translateY(-160%)}.skip:focus{transform:none}
+.bar{position:fixed;top:0;left:0;right:0;z-index:8;height:var(--header);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 var(--pad);background:#090d1ce8;border-bottom:1px solid #c4d5ff24;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand{justify-self:start;display:flex;align-items:center;gap:8px}.brand img{width:125px;height:auto}.preview{font-size:.77rem;line-height:1.2;color:#bfd0e7;text-align:center}.preview strong{color:#ffe0a2}.bar-actions{justify-self:end;display:flex;gap:10px;align-items:center;white-space:nowrap}.bar-call{font-size:.83rem;color:#dfeafa;font-weight:730}.jump{position:relative}.jump summary{list-style:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:.81rem;font-weight:790;background:#18263c;color:#fff}.jump summary::-webkit-details-marker{display:none}.jump nav{position:absolute;right:0;top:calc(100% + 9px);display:grid;grid-template-columns:1fr 1fr;width:min(330px,85vw);padding:8px;background:#111b30;box-shadow:0 12px 40px #010613da;border:1px solid var(--line);border-radius:16px;gap:3px;white-space:normal}.jump nav a{padding:8px 9px;border-radius:8px;font-size:.88rem}.jump nav a[aria-current=true],.jump nav a:hover{background:#263754;color:#dbfff6}
+.track{min-height:100svh}.stage{position:relative;min-height:100svh;padding-top:var(--header);isolation:isolate}.track.is-motion{height:var(--track-height,4000px)}.is-motion .stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;padding:0}
+.atmos,.mesh,.wire,.focus,.hold{position:absolute;inset:0;pointer-events:none}.atmos{z-index:-4;background:radial-gradient(ellipse at 68% 47%,var(--sky,#123044) 0%,transparent 60%),linear-gradient(130deg,#070a17,#101b31 72%,#0a1422)}.mesh{z-index:-3;background-image:linear-gradient(90deg,#c7e4ff18 1px,transparent 1px),linear-gradient(0deg,#c7e4ff15 1px,transparent 1px);background-size:49px 49px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}.wire{z-index:-2;width:100%;height:100%;opacity:.94}.focus{z-index:-1;inset:50% auto auto 50%;width:min(88vw,1000px);height:min(64vh,560px);transform:translate(-50%,-50%);background:radial-gradient(ellipse,#adfff21a,transparent 64%)}.focus i{position:absolute;width:18px;height:18px;border-color:#c4fff083;border-style:solid;border-width:0}.focus i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}.focus i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}.focus i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.focus i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.deck{margin:0 auto;width:min(920px,calc(100% - var(--pad)*2));padding:24px 0 42px;display:grid;gap:16px}.is-motion .deck{width:100%;position:absolute;inset:0;padding:0;display:block;perspective:1150px;perspective-origin:50% 50%}.scene{--tint:#9bffe6;position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;grid-template-areas:"copy visual";border:1px solid color-mix(in srgb,var(--tint) 62%,transparent);border-radius:27px;background:linear-gradient(132deg,#182637f7,#0d182bf7 72%);box-shadow:0 18px 70px #030816dc,inset 0 0 35px color-mix(in srgb,var(--tint) 10%,transparent);overflow:hidden}
+.is-motion .scene{position:absolute;top:50%;left:50%;width:min(800px,calc(100vw - var(--pad)*2 - 20px));min-height:min(350px,60svh);max-height:calc(100svh - 154px);transform-origin:center;overflow:auto;will-change:transform,opacity;overscroll-behavior:auto;scrollbar-width:thin}
+.scene:not(.is-focus){--shown:0}.is-motion .scene:not(.is-focus){pointer-events:none}
+.scene-copy{grid-area:copy;position:relative;z-index:1;align-self:center;min-width:0;padding:clamp(19px,4.2vw,45px)}.scene .eyebrow{display:flex;align-items:center;gap:7px;color:var(--tint);font-size:.73rem;font-weight:860;letter-spacing:.135em;text-transform:uppercase;line-height:1.16;margin-bottom:12px}.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--tint);box-shadow:0 0 11px var(--tint);flex:none}.scene h1,.scene h2{color:#fff;font-size:clamp(2rem,4.6vw,4.15rem);font-weight:940;line-height:.96;letter-spacing:-.07em;text-wrap:balance}.scene h1 em,.scene h2 em{color:var(--tint);font-style:normal}.scene-copy p:not(.eyebrow){color:#e1e9fa;font-size:.96rem;line-height:1.47;max-width:38ch;margin-top:12px}.scene-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.scene-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:43px;padding:7px 13px;border:1px solid transparent;border-radius:999px;font-weight:850;font-size:.83rem;line-height:1.15;background:var(--tint);color:#0e1e2b}.scene-btn:hover{filter:brightness(.91)}.scene-btn.ghost{color:#f3f8ff;background:#ffffff0b;border-color:#cadbfc59}
+.scene-visual{grid-area:visual;position:relative;min-width:0;min-height:230px;display:grid;align-content:center;overflow:hidden;background:radial-gradient(ellipse at 60% 48%,color-mix(in srgb,var(--tint) 30%,#20304a),#101a2d 82%)}.scene-visual:before{content:"";position:absolute;inset:13% 13%;border:1px dashed color-mix(in srgb,var(--tint) 38%,transparent);border-radius:50%;pointer-events:none}.scene-visual img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 38%}.scene-visual.is-cutout img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 11px 17px #091528ad)}.scene-visual.hero-visual img{height:96%;top:auto}.scene-visual .badge-photo{position:absolute;z-index:2;bottom:11px;right:11px;padding:5px 8px;background:#0d142cdd;color:#f5fbff;font-size:.73rem;font-weight:780;border-radius:999px;border:1px solid #cedeff39}
+.scene-sec{grid-area:visual;position:relative;display:grid;align-content:center;gap:8px;padding:clamp(13px,3vw,26px);background:#bfddff0b;border-left:1px solid #ccdcf83d;min-width:0}.scene-sec .row{padding:8px 10px;border:1px solid #cdddf433;border-radius:12px;background:#070e1f4a;display:grid;gap:3px;min-width:0}.row-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.89rem}.row-top b{color:var(--tint);white-space:nowrap}.row small{color:#d8e8f4;font-size:.73rem}
+.scene-sec .review-snippet{border-radius:12px;padding:8px 10px;background:#141a36a8;border:1px solid #d5c6e745;font-size:.81rem;line-height:1.35}.review-snippet blockquote{margin:3px 0}.review-snippet figcaption,.review-snippet a{font-size:.73rem;color:var(--tint)}.review-snippet a{text-decoration:underline;text-underline-offset:2px}.stars-review{color:#ffd799;font-size:.69rem;letter-spacing:.12em}
+.partner-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.partner-grid li{border-radius:12px;min-width:0;background:#fff;display:grid;place-items:center;min-height:59px;padding:7px}.partner-grid img{object-fit:contain;height:39px;width:100%;max-width:112px}.service-pills{margin-top:11px;display:flex;gap:6px;flex-wrap:wrap}.service-pills a{border:1px solid var(--line);border-radius:99px;background:#d9eeff15;font-size:.77rem;font-weight:800;padding:4px 8px}.scene-sec details{padding:8px 10px;background:#ffffff07;border:1px solid var(--line);border-radius:11px;font-size:.82rem}.scene-sec details summary{cursor:pointer;font-weight:850}.scene-sec details p{color:#dce7f7;margin-top:5px}.scene-sec .note{font-size:.77rem;color:#c5d6ec}.scene a.under{text-decoration:underline;text-underline-offset:3px;color:var(--tint)}
+.scene-none .scene-copy{grid-area:auto}.scene-none{grid-template-columns:1fr;grid-template-areas:none}
+.hud{display:none}.is-motion .hud{display:grid}.hud{position:absolute;z-index:6;left:var(--pad);right:var(--pad);bottom:clamp(10px,2.1svh,22px);grid-template-columns:auto 1fr auto;align-items:center;gap:9px 13px;pointer-events:none}.hud>*{pointer-events:auto}.hud-status{font-size:.77rem;font-variant-numeric:tabular-nums;letter-spacing:.085em;text-transform:uppercase;color:#cdf8f0;white-space:nowrap}.hud-pips{justify-self:center;display:flex;gap:7px;align-items:center}.hud-pips button{position:relative;width:24px;height:28px;border:none;background:none;border-radius:6px;display:grid;place-items:center}.hud-pips button:before{content:"";width:6px;height:6px;border:1px solid #c0dcfd8c;border-radius:50%;background:#c9e6ff35}.hud-pips button[aria-current=true]:before{width:10px;height:10px;border-color:var(--active);background:var(--active);box-shadow:0 0 13px var(--active)}.hud-hint{grid-column:1/-1;text-align:center;font-size:.74rem;line-height:1.1;color:#d9e7f2}.hud-nav{display:flex;gap:5px;white-space:nowrap}.hud-nav button,.motion-mode{min-height:34px;border-radius:999px;padding:4px 8px;border:1px solid #bad6ff59;background:#0c1a2bee;color:#e8f5ff;font-size:.72rem;font-weight:780}.hud-nav button:disabled{opacity:.42;cursor:default}.motion-mode{position:fixed;z-index:7;right:var(--pad);top:calc(var(--header) + 10px)}.motion-meter{grid-column:1/-1;height:1px;background:#d0eeff36;overflow:hidden}.motion-meter i{display:block;height:100%;width:100%;transform:scaleX(var(--progress,0));transform-origin:left center;background:var(--active)}
+.track:not(.is-motion) .focus,.track:not(.is-motion) .wire,.track:not(.is-motion) .mesh{display:none}.track:not(.is-motion) .scene{scroll-margin-top:calc(var(--header) + 12px)}
+:target{scroll-margin-top:calc(var(--header) + 14px)}
+dialog{background:#112039;color:#fff;border:1px solid var(--line);border-radius:20px;max-width:min(440px,calc(100% - 24px));padding:20px}dialog::backdrop{background:#050a16ba}dialog p{margin:10px 0;color:#d9e5f4}dialog form{display:grid;gap:9px}dialog input{width:100%;border-radius:8px;min-height:43px;padding:7px 9px;border:1px solid #d5eef488;background:#23314c;color:#fff}dialog .scene-btn{--tint:#9bffe6;justify-self:start}dialog .close{float:right;background:none;color:white;border:1px solid var(--line);border-radius:11px;padding:4px 10px}
+@media(max-width:680px){
+ :root{--header:50px;--pad:12px}.bar{grid-template-columns:auto 1fr auto;gap:5px}.brand img{width:82px}.bar-call{display:none}.preview{font-size:.64rem;letter-spacing:0}.jump summary{min-width:46px;padding:6px 8px;font-size:.74rem}.jump nav{right:0}.motion-mode{top:calc(var(--header) + 6px);min-height:30px;font-size:.68rem}
+ .focus{width:calc(100vw - 15px);height:min(72svh,570px)}.is-motion .scene{width:calc(100vw - 28px);max-width:440px;max-height:calc(100svh - 174px);min-height:0;border-radius:19px}
+ .scene{grid-template-columns:1fr;grid-template-areas:"copy" "visual";align-content:start}.scene-copy{padding:13px 15px}.scene .eyebrow{font-size:.64rem;margin-bottom:7px}.scene h1,.scene h2{font-size:clamp(1.65rem,7.2vw,2.72rem);line-height:.98}.scene-copy p:not(.eyebrow){font-size:.86rem;line-height:1.35;margin-top:8px}.scene-actions{margin-top:9px;gap:5px}.scene-btn{min-height:37px;padding:5px 8px;font-size:.75rem}.scene-visual{min-height:clamp(105px,26vh,188px)}.scene-visual.is-cutout{min-height:clamp(125px,25vh,195px)}.scene-visual .badge-photo{bottom:7px;right:7px;font-size:.66rem}.scene-sec{padding:8px 10px;border-left:0;border-top:1px solid #ccdcf83d;gap:5px}.scene-sec .row{padding:5px 6px;gap:2px}.row-top{font-size:.79rem}.row small{font-size:.67rem}.scene-sec .review-snippet,.scene-sec details{padding:5px 7px;font-size:.74rem}.review-snippet figcaption,.review-snippet a{font-size:.68rem}.stars-review{font-size:.63rem}.service-pills{margin-top:7px;gap:4px}.service-pills a{font-size:.69rem;padding:3px 5px}
+ .partner-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.partner-grid li{min-height:43px;padding:4px}.partner-grid img{height:28px}.hud{grid-template-columns:auto 1fr auto;gap:7px 5px;bottom:9px}.hud-status{font-size:.65rem;letter-spacing:.03em}.hud-pips{gap:0}.hud-pips button{width:15px;height:26px}.hud-pips button:before{width:5px;height:5px}.hud-pips button[aria-current=true]:before{width:8px;height:8px}.hud-nav button{font-size:.67rem;min-height:32px;padding:4px 5px}.hud-hint{font-size:.64rem}.deck{padding-top:32px}
+}
+@media(max-height:560px) and (max-width:680px){.is-motion .scene{max-height:calc(100svh - 145px)}.scene-visual,.scene-visual.is-cutout{min-height:104px}.scene-copy{padding:9px 12px}.hud-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#scene-0">К содержанию</a>
+<header class="bar">
+ <a class="brand" data-go="0" href="#scene-0" aria-label="Нафнафики — в начало"><img src="https://nafnafiki.ru/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a>
+ <div class="preview"><strong>ДНК праздника</strong> · дизайн-превью</div>
+ <div class="bar-actions"><a class="bar-call" href="tel:+79098261926">+7 (909) 826-19-26</a><details class="jump"><summary>Разделы</summary><nav aria-label="Разделы страницы">
+  <a data-go="0" href="#scene-0">Начало</a><a data-go="1" href="#scene-1">Аниматоры</a><a data-go="2" href="#scene-2">Шоу</a><a data-go="3" href="#scene-3">Квесты</a><a data-go="4" href="#scene-4">Оформление</a><a data-go="5" href="#scene-5">Пакеты</a><a data-go="6" href="#scene-6">Отзывы</a><a data-go="7" href="#scene-7">Партнёры</a><a data-go="8" href="#scene-8">О нас</a><a data-go="9" href="#scene-9">Контакты</a>
+ </nav></details></div>
+</header>
+<button type="button" class="motion-mode" aria-pressed="false" hidden>Без анимации</button>
+<main class="track" id="track">
+ <div class="stage">
+  <div class="atmos" aria-hidden="true"></div><div class="mesh" aria-hidden="true"></div><canvas class="wire" aria-hidden="true"></canvas>
+  <div class="focus" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="deck">
+   <article id="scene-0" class="scene" style="--tint:#9bffe6" data-name="Начало" data-rgb="143,255,225" data-sky="#133847">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Нафнафики · Сочи</p><h1>ДНК <em>праздника</em></h1><p>Любимые герои, шоу, квесты и оформление. Прокрути: каждый раздел поднимется в центр и раскроется перед тобой.</p><div class="scene-actions"><a class="scene-btn" data-go="1" href="#scene-1">Начать с героев</a><a class="scene-btn ghost" data-go="5" href="#scene-5">Сразу к ценам</a></div></div>
+    <div class="scene-visual is-cutout hero-visual"><img src="./preview-heroes-87c4.webp" width="1080" height="810" alt="Персонажи из каталога «Нафнафиков»" fetchpriority="high"><span class="badge-photo">Сочи · Адлер · Красная Поляна</span></div>
+   </article>
+   <article id="scene-1" class="scene" style="--tint:#acffdf" data-name="Аниматоры" data-rgb="154,255,223" data-sky="#124841">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Аниматоры от 4 500 ₽</p><h2>Герои, которых <em>ждали</em></h2><p>«Щенячий патруль», супергерои, пираты и другие персонажи. Игры и задания подберём под возраст.</p><div class="service-pills"><a href="https://nafnafiki.ru/kids1-6.html">1–6 лет</a><a href="https://nafnafiki.ru/kids6-10.html">6–10 лет</a><a href="https://nafnafiki.ru/kids10-15.html">10–15 лет</a></div><div class="scene-actions"><a class="scene-btn" href="https://nafnafiki.ru/animators.html">Все аниматоры</a></div></div>
+    <div class="scene-visual"><img src="https://nafnafiki.ru/images/anim-pawpatrol.webp" width="377" height="700" alt="Аниматор в костюме из «Щенячьего патруля»" decoding="async" style="object-position:center 24%"><span class="badge-photo">Щенячий патруль</span></div>
+   </article>
+   <article id="scene-2" class="scene" style="--tint:#d9bbff" data-name="Шоу" data-rgb="210,169,255" data-sky="#3a2a57">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Шоу и мастер-классы</p><h2>Пузыри <em>выше роста</em></h2><p>Шоу мыльных пузырей за 6 000 ₽, бумажная дискотека, фокусы и мастер-классы для гостей.</p><div class="scene-actions"><a class="scene-btn" href="https://nafnafiki.ru/shows.html">Выбрать шоу</a><a class="scene-btn ghost" href="https://nafnafiki.ru/masters.html">Мастер-классы</a></div></div>
+    <div class="scene-visual"><img src="https://nafnafiki.ru/images/show-bubbles.webp" width="620" height="440" alt="Ведущий шоу мыльных пузырей" decoding="async"></div>
+   </article>
+   <article id="scene-3" class="scene" style="--tint:#ffd3a0" data-name="Квесты" data-rgb="255,198,142" data-sky="#493250">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Выездные квесты от 10 000 ₽</p><h2>На поиски <em>сокровищ</em></h2><p>«Форт Боярд», шпионская миссия и магический квест. Загадки, подсказки и игра всей командой.</p><div class="scene-actions"><a class="scene-btn" href="https://nafnafiki.ru/quests.html">Все квесты</a></div></div>
+    <div class="scene-visual is-cutout"><img src="./preview-quest-87c4.webp" width="720" height="900" alt="Пиратка с картой сокровищ" decoding="async"></div>
+   </article>
+   <article id="scene-4" class="scene" style="--tint:#ffbfe1" data-name="Оформление" data-rgb="255,156,214" data-sky="#4a284f">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Декор и дополнительные услуги</p><h2>Место для <em>красивых кадров</em></h2><p>Шары, фотозоны и оформление под тему праздника. По желанию добавим фотографа или сладкий стол.</p><div class="scene-actions"><a class="scene-btn" href="https://nafnafiki.ru/decor.html">Оформление</a><a class="scene-btn ghost" href="https://nafnafiki.ru/services.html">Дополнительные услуги</a></div></div>
+    <div class="scene-visual"><img src="https://nafnafiki.ru/images/decor-stars.webp" width="660" height="480" alt="Праздничная фотозона с шарами" decoding="async"></div>
+   </article>
+   <article id="scene-5" class="scene" style="--tint:#ffe38e" data-name="Пакеты" data-rgb="255,211,118" data-sky="#423b48">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Программы с ценами</p><h2>Праздник <em>под ключ</em></h2><p>От дня рождения с одним героем до бумажной вечеринки. Формат и время согласуем заранее.</p><div class="scene-actions"><button type="button" class="scene-btn" data-demo>Узнать стоимость</button><a class="scene-btn ghost" data-go="9" href="#scene-9">Контакты</a></div></div>
+    <div class="scene-sec"><div class="row"><div class="row-top"><strong>Стандарт</strong><b>10 990 ₽</b></div><small>Один аниматор на 2 часа</small></div><div class="row"><div class="row-top"><strong>Супер</strong><b>17 990 ₽</b></div><small>Два аниматора, мыльное или химическое шоу</small></div><div class="row"><div class="row-top"><strong>Мега Пати</strong><b>33 990 ₽</b></div><small>Два аниматора, бумажное шоу, шар-сюрприз</small></div></div>
+   </article>
+   <article id="scene-6" class="scene" style="--tint:#fbc2ef" data-name="Отзывы" data-rgb="248,172,226" data-sky="#432e5e">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Яндекс Карты · Авито · Видео</p><h2>Что говорят <em>родители</em></h2><p>Посмотри, как прошли праздники, и почитай отзывы в оригинале.</p><div class="scene-actions"><a class="scene-btn" href="https://nafnafiki.ru/reviews.html">Все отзывы</a><a class="scene-btn ghost" href="https://kinescope.io/8cctHDU9FSd61JjXeYLyHH" target="_blank" rel="noopener noreferrer">Смотреть видеоотзыв</a></div></div>
+    <div class="scene-sec">
+     <figure class="review-snippet"><div class="stars-review" aria-label="5 из 5">★★★★★</div><blockquote>«Все всегда четко, вовремя, уместно, весело.»</blockquote><figcaption>Елена · <a href="https://nafnafiki.ru/otziv/yandex-review1.webp">Яндекс Карты, оригинал</a></figcaption></figure>
+     <figure class="review-snippet"><div class="stars-review" aria-label="5 из 5">★★★★★</div><blockquote>«Все счастливы. Ребята большие умнички!»</blockquote><figcaption>Лидия · <a href="https://nafnafiki.ru/otziv/avitootziv/1.webp">Авито, оригинал</a></figcaption></figure>
+    </div>
+   </article>
+   <article id="scene-7" class="scene" style="--tint:#b4edff" data-name="Партнёры" data-rgb="149,224,255" data-sky="#1d4058">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Площадки и компании</p><h2>Наши <em>партнёры</em></h2><p>Работаем с кафе, отелями и площадками. Для организаций подбираем программы под гостей и место проведения.</p><div class="scene-actions"><a class="scene-btn" href="https://nafnafiki.ru/partners.html">О сотрудничестве</a></div></div>
+    <div class="scene-sec"><ul class="partner-grid" aria-label="Партнёры «Нафнафиков»">
+     <li><img src="https://nafnafiki.ru/partners/logo1.webp" width="1179" height="503" alt="Моремолл"></li><li><img src="https://nafnafiki.ru/partners/logo2.webp" width="1421" height="728" alt="Мидийное место"></li><li><img src="https://nafnafiki.ru/partners/logo3.webp" width="638" height="351" alt="Санаторий «Сочи»"></li><li><img src="https://nafnafiki.ru/partners/logo4.webp" width="1024" height="441" alt="Парк «Ривьера»"></li><li><img src="https://nafnafiki.ru/partners/logo5.webp" width="1277" height="661" alt="Магнит"></li>
+    </ul></div>
+   </article>
+   <article id="scene-8" class="scene" style="--tint:#b8ffe1" data-name="О нас" data-rgb="145,251,216" data-sky="#1d464f">
+    <div class="scene-copy"><p class="eyebrow"><i></i>В Сочи с 2016 года</p><h2>Праздник там, где <em>вам удобно</em></h2><p>Приедем домой, в кафе, отель или на открытую площадку. Работаем в Сочи, Адлере и Красной Поляне.</p></div>
+    <div class="scene-sec"><details><summary>Можно заказать одного аниматора?</summary><p>Да, один персонаж тоже может провести программу. Шоу и оформление можно добавить отдельно.</p></details><details><summary>От чего зависит стоимость?</summary><p>От программы, длительности, числа артистов и района выезда. Точную цену уточнит менеджер.</p></details><details><summary>Что рассказать о празднике?</summary><p>Начните с даты и возраста детей. Площадку и формат можно обсудить вместе.</p></details></div>
+   </article>
+   <article id="scene-9" class="scene scene-none" style="--tint:#fce0a4" data-name="Контакты" data-rgb="255,220,157" data-sky="#31465c">
+    <div class="scene-copy"><p class="eyebrow"><i></i>Нафнафики · контакты</p><h2>Обсудим <em>ваш праздник?</em></h2><p>Расскажите, когда и для кого готовите праздник. Поможем подобрать программу и уточнить цену.</p><div class="scene-actions"><a class="scene-btn" href="tel:+79098261926">+7 (909) 826-19-26</a><a class="scene-btn ghost" href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer">Telegram</a><a class="scene-btn ghost" data-go="0" href="#scene-0">Вернуться к началу</a></div><p><a class="under" href="https://nafnafiki.ru/">Действующий сайт</a> · <a class="under" href="https://nafnafiki.ru/privacy.html">Политика конфиденциальности</a></p></div>
+   </article>
+  </div>
+  <div class="hud">
+   <div class="hud-status">01 / 10</div><div class="hud-pips" role="group" aria-label="Переход между кадрами"></div>
+   <div class="hud-nav"><button type="button" data-prev aria-label="Предыдущий кадр">Назад</button><button type="button" data-next aria-label="Следующий кадр">Дальше</button></div>
+   <div class="motion-meter" aria-hidden="true"><i></i></div>
+   <p class="hud-hint">Прокрути: новый кадр поднимется снизу</p>
+  </div>
+ </div>
+</main>
+<dialog id="cost-preview" aria-labelledby="modal-heading">
+ <button type="button" class="close" aria-label="Закрыть">×</button><h2 id="modal-heading">Узнать стоимость</h2>
+ <p>Пробная форма: можно ввести вымышленный номер. Мы не отправляем и не храним данные.</p>
+ <form method="dialog" autocomplete="off"><label for="demo-contact">Номер для связи</label><input id="demo-contact" type="tel" inputmode="tel" placeholder="+7 (000) 000-00-00" required><button type="submit" class="scene-btn">Проверить форму</button></form>
+ <p role="status" hidden>Форма проверена. Заявка не отправлена.</p>
+</dialog>
+<script>
+(() => {
+ const track=document.querySelector('.track'), stage=track.querySelector('.stage'), scenes=[...track.querySelectorAll('.scene')];
+ const canvas=stage.querySelector('canvas'), ctx=canvas.getContext('2d',{alpha:true}), wire=canvas;
+ const nav=document.querySelector('.jump'), mode=document.querySelector('.motion-mode'), pipsBox=document.querySelector('.hud-pips'), stepLabel=document.querySelector('.hud-status');
+ const left=document.querySelector('[data-prev]'), right=document.querySelector('[data-next]');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'), total=scenes.length-1, tau=Math.PI*2;
+ const links=[...document.querySelectorAll('[data-go]')], clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+ let manual=reduce.matches||!ctx, active=-1, pos=0, aim=0, rawPos=0, rawAim=0, frame=0, stride=0, w=0,h=0,ratio=1,sceneCache=null;
+ const pips=scenes.map((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'. '+s.dataset.name);b.addEventListener('click',()=>go(i));pipsBox.append(b);return b;});
+ let seed=127;
+ const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ const sparks=Array.from({length:95},()=>[rnd(),rnd(),rnd()]);
+ function asTravel(raw){
+   const section=Math.floor(raw),fraction=raw-section;
+   const q=clamp((fraction-.12)/.76,0,1);
+   return Math.min(total,section+q*q*(3-2*q));
+ }
+ function activate(i){
+   if(i===active)return;active=i;stage.dataset.focus=String(i);
+   const s=scenes[i];sceneCache=s;
+   track.style.setProperty('--active',s.style.getPropertyValue('--tint'));stage.style.setProperty('--sky',s.dataset.sky);
+   stepLabel.textContent=String(i+1).padStart(2,'0')+' / '+String(total+1).padStart(2,'0');
+   left.disabled=i===0;right.disabled=i===total;
+   pips.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+   links.forEach(l=>{if(l.closest('nav'))l.setAttribute('aria-current',String(Number(l.dataset.go)===i));});
+   scenes.forEach((el,j)=>{
+     if(!manual&&j!==i){el.inert=true;el.setAttribute('aria-hidden','true');}
+     else{el.inert=false;el.removeAttribute('aria-hidden');}
+     el.classList.toggle('is-focus',j===i);
+   });
+ }
+ function stageMeasure(){
+   const size=stage.getBoundingClientRect();w=size.width;h=size.height;
+   stride=clamp(innerHeight*(innerWidth<660?.45:.49),245,475);
+   track.style.setProperty('--track-height',(h+stride*total)+'px');
+   if(ctx&&w&&h){ratio=Math.min(devicePixelRatio||1,1.45);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);}
+ }
+ function projection(u,ch,phase,travel,r,ry){
+   const ang=u*3.42+phase+ch*Math.PI,z=Math.cos(ang),k=1/(1-z*.18);
+   return {x:w*.5+Math.sin(ang)*r*k,y:h*.5+(u-travel)*ry*k,z,k};
+ }
+ function drawLine(a,b,c,alpha,width){
+   ctx.strokeStyle='rgba('+c+','+alpha+')';ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+ }
+ function draw(travel,raw){
+   const current=sceneCache||scenes[0],primary=current.dataset.rgb,secondary='173,133,255';
+   const phase=-(3.42+tau)*travel + (raw-travel)*1.25;
+   stage.dataset.depth=travel.toFixed(3);stage.dataset.phase=(phase*180/Math.PI).toFixed(0);
+   stage.style.setProperty('--progress',String(raw/total));
+   if(ctx){
+    ctx.clearRect(0,0,w,h);
+    for(const s of sparks){
+     ctx.fillStyle='rgba('+ (s[2]>.5?primary:secondary) +','+(s[2]*.32+.09)+')';
+     const drift=(s[1]+raw*.045)%1;ctx.beginPath();ctx.arc(s[0]*w,drift*h,.35+s[2]*1.3,0,tau);ctx.fill();
+    }
+    const r=Math.min(w*.39,440),ry=h*.38,lo=travel-1.82,hi=travel+1.82;
+    for(let n=Math.floor(lo*16);n<=hi*16;n++){
+     const u=n/16,A=projection(u,0,phase,travel,r,ry),B=projection(u,1,phase,travel,r,ry);
+     // A luminous wave travels downward along the crossbars as the cards travel up.
+     const downWave=((raw*.39)%1)*h,near=Math.exp(-Math.pow((A.y+B.y)*.5-downWave,2)/(h*h*.009));
+     drawLine(A,B,primary,.085+near*.49,n%4===0?1.8:1);
+    }
+    for(let branch=0;branch<2;branch++){
+     const ink=branch?secondary:primary;
+     const gradients=ctx.createLinearGradient(0,0,0,h);
+     gradients.addColorStop(0,'rgba('+ink+',0)');gradients.addColorStop(.21,'rgba('+ink+',.62)');gradients.addColorStop(.79,'rgba('+ink+',.62)');gradients.addColorStop(1,'rgba('+ink+',0)');
+     ctx.beginPath();for(let i=0;i<=105;i++){const p=projection(lo+(hi-lo)*i/105,branch,phase,travel,r,ry);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
+     ctx.strokeStyle=gradients;ctx.lineWidth=2;ctx.shadowColor='rgb('+ink+')';ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0;
+    }
+   }
+   const pitch=h*.87+70;
+   scenes.forEach((s,i)=>{
+     const q=i-travel,a=Math.abs(q),side=(i%2===0?1:-1);
+     if(a>1.53){s.style.opacity='0';s.style.visibility='hidden';return;}
+     const turn=Math.sin(Math.PI*q)*side,y=q*pitch;
+     const orbit=turn*Math.min(w*.31,270),z=-Math.min(300,a*170);
+     const twist=turn*50,pitchTilt=-q*15,scale=1-Math.min(.25,a*.21);
+     const alpha=clamp(1-(a-.06)*.63,.02,1);
+     s.style.transform='translate3d(-50%,-50%,0) translate3d('+orbit.toFixed(1)+'px,'+y.toFixed(1)+'px,'+z.toFixed(1)+'px) rotateY('+twist.toFixed(1)+'deg) rotateX('+pitchTilt.toFixed(1)+'deg) scale('+scale.toFixed(3)+')';
+     s.style.opacity=alpha.toFixed(3);s.style.visibility='visible';s.style.zIndex=String(10+Math.round((1.6-a)*10));
+   });
+ }
+ function render(){
+   frame=0;if(manual)return;
+   pos=Math.abs(aim-pos)<.002?aim:pos+(aim-pos)*.31;
+   rawPos=Math.abs(rawAim-rawPos)<.004?rawAim:rawPos+(rawAim-rawPos)*.31;
+   activate(clamp(Math.round(pos),0,total));draw(pos,rawPos);
+   if(pos!==aim||rawPos!==rawAim)queue();
+ }
+ function queue(){if(!frame)frame=requestAnimationFrame(render);}
+ function read(){
+   if(manual||!stride)return;
+   rawAim=clamp(-track.getBoundingClientRect().top/stride,0,total);aim=asTravel(rawAim);queue();
+ }
+ function go(i,fast=false){
+   nav.open=false;
+   if(manual){scenes[i].scrollIntoView({block:'start',behavior:'instant'});activate(i);}
+   else{const pageTop=window.scrollY+track.getBoundingClientRect().top;window.scrollTo({top:pageTop+stride*i,behavior:fast?'instant':'smooth'});}
+ }
+ function layout(i,relocate){
+   track.classList.toggle('is-motion',!manual);mode.hidden=reduce.matches||!ctx;mode.setAttribute('aria-pressed',String(manual));mode.textContent=manual?'Включить анимацию':'Без анимации';
+   if(frame){cancelAnimationFrame(frame);frame=0;}
+   if(manual){scenes.forEach(s=>{s.removeAttribute('style-state');s.style.transform='';s.style.opacity='';s.style.visibility='';s.style.zIndex='';});}
+   else{stageMeasure();pos=aim=rawPos=rawAim=i;}
+   active=-1;activate(i);
+   if(!manual){draw(pos,rawPos);if(relocate)go(i,true);}
+   else if(relocate)go(i,true);
+ }
+ links.forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();go(Number(a.dataset.go));}));
+ left.addEventListener('click',()=>go(Math.max(0,active-1)));right.addEventListener('click',()=>go(Math.min(total,active+1)));
+ mode.addEventListener('click',()=>{manual=!manual;layout(Math.max(0,active),true);});
+ reduce.addEventListener('change',()=>{manual=reduce.matches||!ctx;layout(Math.max(0,active),true);});
+ nav.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.open=false;nav.querySelector('summary').focus();}});
+ window.addEventListener('scroll',read,{passive:true});
+ window.addEventListener('resize',()=>{if(!manual){stageMeasure();read();}},{passive:true});
+ const hash=/^#scene-(\d+)$/.exec(location.hash);const first=hash?clamp(Number(hash[1]),0,total):0;
+ layout(first,!!hash);
+ const dialog=document.querySelector('#cost-preview'), form=dialog.querySelector('form'), result=dialog.querySelector('[role=status]');
+ document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{form.reset();form.hidden=false;result.hidden=true;dialog.showModal();}));
+ dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+ form.addEventListener('submit',e=>{e.preventDefault();form.reset();form.hidden=true;result.hidden=false;});
+})();
+</script>
+</body>
+</html>
