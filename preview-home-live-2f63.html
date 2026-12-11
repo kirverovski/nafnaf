@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-palette="sunset"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-home-hybrid-motion-v1"><meta name="theme-color" content="#fac1b9">
+<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-home-emerald-v2"><meta name="theme-color" content="#06382c">
 <meta name="description" content="Нафнафики: детские праздники в Сочи, аниматоры, шоу, квесты и оформление. Цены, программы и отзывы родителей.">
 <title>Нафнафики — детские праздники в Сочи</title><link rel="icon" href="/images/logo-banner.webp">
 <style>
@@ -166,12 +166,115 @@ html.motion-off .ribbon .flow{animation-play-state:paused!important}
 .ribbon.alt{transform:none;clip-path:polygon(0 3%,100% 0,100% 96%,0 100%)}
 .mobile-menu summary,.mobile-menu nav{color:var(--ink)}
 html{overflow-x:clip}
+
+/* Sunset remains the page palette; this selection is scoped to the intro. */
+.hero{
+ --forest:#06382c;--deep:#06483a;--rim:#0a684f;--shine:#49b887;--hero-base:var(--forest);
+ --hero-ink:#f7fff8;--hero-accent:#c2f6d5;
+ background:var(--forest);color:var(--hero-ink);
+}
+.hero[data-green=malachite]{--forest:#032f25;--deep:#07543c;--rim:#117858;--shine:#70bc71}
+.hero[data-green=bottle]{--forest:#122b23;--deep:#1b4434;--rim:#315f49;--shine:#88a578;--hero-accent:#d9f3c7}
+.hero[data-green=jade]{--forest:#074638;--deep:#086757;--rim:#0f866a;--shine:#7dcc9f;--hero-accent:#d2f9e3}
+.hero::before{background:radial-gradient(ellipse at 76% 57%,var(--shine) 0%,transparent 55%),linear-gradient(112deg,var(--forest) 16%,var(--deep) 56%,var(--rim))}
+.hero.copy-op h1,.hero-copy h1{color:var(--hero-ink)}
+.hero-copy h1 span{color:var(--hero-accent)}
+.hero .nav a,.hero .tel{color:var(--hero-ink)}
+.hero .nav a.btn,.hero .head-contact .btn{color:#183d32}
+.hero .mobile-menu summary,.hero .mobile-menu nav{color:#183d32}
+.palette-option[data-green=emerald] i{background:linear-gradient(105deg,#06382c,#0a684f,#49b887)}
+.palette-option[data-green=malachite] i{background:linear-gradient(105deg,#032f25,#117858,#70bc71)}
+.palette-option[data-green=bottle] i{background:linear-gradient(105deg,#122b23,#315f49,#88a578)}
+.palette-option[data-green=jade] i{background:linear-gradient(105deg,#074638,#0f866a,#7dcc9f)}
+.tool-panel .palette-help{font-size:.875rem;color:#624e68;line-height:1.35}
+@media (max-width:720px){
+ .hero::before{background:radial-gradient(ellipse at 71% 75%,var(--shine) 0%,transparent 45%),linear-gradient(155deg,var(--forest) 22%,var(--deep) 61%,var(--rim))}
+ .hero .mobile-menu summary{background:#fffaf0;color:#163d34}
+ .hero .head-row{padding-right:calc(var(--g) + 52px)}
+}
+
+/* Catalog characters occupy their own presentation stages. The photos stay original. */
+#hero-rail .program.actor-card{min-height:0;justify-content:stretch;overflow:hidden;border:1px solid #e6d3e2;border-radius:25px;background:#fffdf9;color:var(--ink);box-shadow:0 6px 15px #47295222}
+#hero-rail .actor-card::after{display:none}
+.actor-card{--actor-a:#eaffff;--actor-b:#b0dce9;--actor-c:#8abadb}
+.actor-card.actor-pirates{--actor-a:#fff2c6;--actor-b:#faddaa;--actor-c:#edb18e}
+.actor-card.actor-superheroes{--actor-a:#dbf8fc;--actor-b:#86d1df;--actor-c:#6da4d7}
+.actor-card.actor-harry{--actor-a:#fff2db;--actor-b:#ead0ff;--actor-c:#c39be0}
+.actor-card.actor-gamers{--actor-a:#fff6ce;--actor-b:#d3f0b4;--actor-c:#8bccb8}
+.actor-card.actor-chemist{--actor-a:#ffeff9;--actor-b:#f3cbe9;--actor-c:#bca2ed}
+.act-scene{position:relative;display:grid;place-items:end center;height:clamp(189px,21.5vw,310px);min-width:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,var(--actor-a) 5%,var(--actor-b) 56%,var(--actor-c) 100%)}
+.act-scene::before{content:"";position:absolute;z-index:-1;inset:10% 12% 9%;border:1.5px dashed #fff9;border-radius:50%;rotate:-11deg}
+.act-scene::after{content:"";position:absolute;z-index:-1;left:15%;right:15%;bottom:4%;height:13%;border-radius:50%;background:#46314033;filter:blur(10px)}
+.act-scene .standee{width:93%;height:96%;overflow:visible;filter:drop-shadow(0 6px 7px #26334c35);transition:transform .28s ease}
+.actor-superheroes .standee{width:109%;height:95%}
+.actor-card:hover .standee,.actor-card:focus-within .standee{transform:translateY(-3px) scale(1.025)}
+.actor-spark{position:absolute;z-index:-1;right:9%;top:9%;color:#fffdf7;line-height:1;font-size:clamp(17px,2.4vw,36px);text-shadow:0 2px 6px #86618552}
+.actor-card .prog-copy{gap:7px;min-width:0;padding:13px 15px 15px;flex:1;align-content:space-between}
+.actor-card .prog-copy p{color:var(--muted)}
+.actor-card .prog-copy .btn{background:var(--gold);max-width:100%}
+.actor-card .prog-copy strong{font-size:clamp(1.07rem,1.9vw,1.35rem)}
+@media(max-width:720px){
+ #hero-rail .program.actor-card{border-radius:17px}
+ .act-scene{height:clamp(165px,47vw,240px)}
+ .actor-card .prog-copy{padding:9px 8px;gap:4px}
+ .actor-card .prog-copy .btn{font-size:.85rem;padding-inline:8px;white-space:normal}
+ .actor-card .prog-copy h3{min-height:2.08em}
+}
+
+/* Menus: persistent mobile trigger and an intentional second level for service selection. */
+.preview-menu-trigger{display:none}
+.menu-sheet{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(470px,100%);height:100dvh;max-height:none;max-width:none;border:0;border-left:1px solid #e9d4db;background:#fff9ee;color:#33253e;overscroll-behavior:contain}
+.menu-sheet[open]{display:flex;flex-direction:column;animation:open-menu .27s cubic-bezier(.16,.76,.32,1) both}
+@keyframes open-menu{from{transform:translateX(42px);opacity:0}to{transform:none;opacity:1}}
+.menu-sheet::backdrop{background:#25172792;backdrop-filter:blur(4px)}
+.menu-sheet .menu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));border-bottom:1px solid #eadcdb;background:linear-gradient(110deg,#fff3d3,#ffeaf2);flex:0 0 auto}
+.menu-sheet .brand img{width:100px}
+.menu-close{flex:none}
+.menu-inner{overflow-y:auto;flex:1;min-height:0;padding:15px max(16px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-main{display:grid;gap:13px}
+.menu-main h2,.menu-services h2{font-size:1.72rem}
+.menu-main nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.menu-main nav a,.menu-links a,.menu-back{padding:9px 11px;text-align:left;border-radius:13px;color:#33253e;border:1px solid #ebd8df;background:#fffcf8;font-weight:770;text-decoration:none}
+.menu-main nav a:hover,.menu-links a:hover{background:#ffe9b0}
+.menu-to-services{display:flex;justify-content:space-between;align-items:center;border:0;cursor:pointer;background:#ffdc76;color:#33253e;border-radius:15px;padding:12px 14px;font-weight:850;font-size:1.02rem;min-height:48px}
+.menu-to-services span,.menu-group summary span{color:#823f62}
+.menu-contacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.menu-contacts .btn{min-height:43px;padding-inline:11px;font-size:.88rem}
+.menu-services{display:grid;gap:8px}
+.menu-services .menu-back{justify-self:start;min-height:42px}
+.menu-group{border-radius:14px;background:#fffaf4;border:1px solid #ead8df}
+.menu-group summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:10px 12px;font-weight:830;cursor:pointer}
+.menu-group summary::-webkit-details-marker{display:none}
+.menu-group[open] summary span{rotate:90deg}
+.menu-links{display:grid;gap:5px;padding:0 7px 8px}
+.menu-links a{font-size:.9375rem;border-color:#efe4e9}
+.menu-links a em{font-size:.8rem;color:#784866;font-style:normal}
+.menu-divider{margin:0;border:0;border-top:1px solid #e8d4e0}
+.menu-sheet .menu-label{font-size:.875rem;color:#644f66;margin:0}
+.menu-sheet .btn.dark{background:#33243b;color:white}
+.review-wall #review-rail.auto-strip{scroll-snap-type:none;scroll-behavior:auto}
+.review-wall .review-state{min-width:4.7ch}
+.review-wall .review-autotext{font-size:.875rem;font-weight:710;color:var(--muted);margin:0}
+@media(max-width:720px){
+ html.menu-ready .hero .mobile-menu{display:none}
+ .preview-menu-trigger{display:grid;place-items:center;position:fixed;z-index:16;right:max(12px,env(safe-area-inset-right));top:max(11px,env(safe-area-inset-top));width:45px;height:45px;background:#fffcf1;color:#422c48;border:1px solid #c6a9c5;border-radius:14px;box-shadow:0 5px 16px #2e143c26}
+ .preview-menu-trigger svg{width:23px;height:23px}
+ .menu-sheet{width:100%;border:0}
+ .menu-sheet .menu-top{padding-top:max(12px,env(safe-area-inset-top))}
+ .review-wall .review-autotext{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){.menu-sheet[open],.act-scene .standee{animation:none;transition:none}}
+.act-scene{display:block}
+.act-scene .standee{position:absolute;left:3.5%;bottom:0;width:93%;height:93%;overflow:hidden}
+.actor-superheroes .standee{left:-6%;width:112%;height:94%}
+#hero-rail{overflow-y:hidden}
+.menu-sheet::backdrop{touch-action:none}
 </style></head>
 <body id="top"><a href="#heroes" class="skip">Перейти к программам</a>
-<div class="hero">
+<div class="hero" data-green="emerald">
 <header class="head"><div class="shell head-row">
 <a class="brand" href="#top" aria-label="Нафнафики — в начало"><img src="/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a>
-<nav class="nav" aria-label="Разделы"><a class="btn compact" href="#heroes">Все услуги</a><a href="#packages">Цены</a><a href="#video">Видео</a><a href="#reviews">Отзывы</a><a href="#places">Куда выезжаем</a><a href="#contacts">Контакты</a></nav>
+<nav class="nav" aria-label="Разделы"><a class="btn compact" href="#heroes" data-preview-menu aria-expanded="false" aria-haspopup="dialog" aria-controls="site-menu">Все услуги</a><a href="#packages">Цены</a><a href="#video">Видео</a><a href="#reviews">Отзывы</a><a href="#places">Куда выезжаем</a><a href="#contacts">Контакты</a></nav>
 <div class="head-contact"><a class="tel" href="tel:+79098261926">+7 909 826-19-26</a><button type="button" class="btn compact" data-order="">Уточнить дату</button></div>
 <details class="mobile-menu"><summary>☰ Меню</summary><nav aria-label="Разделы сайта"><a href="#heroes">Аниматоры</a><a href="#packages">Пакеты и цены</a><a href="#shows">Шоу</a><a href="#quests">Квесты</a><a href="#reviews">Отзывы</a><a href="#places">Куда выезжаем</a><a href="#contacts">Контакты</a></nav></details>
 </div></header>
@@ -186,12 +289,13 @@ html{overflow-x:clip}
 <main><div class="shell tile-row"><a class="jump-tile t1" href="/newyear.html"><span>Дед Мороз и Снегурочка</span><b aria-hidden="true">❄</b></a><a class="jump-tile t2" href="#included"><span>Что входит в программу</span><b aria-hidden="true">✷</b></a><a class="jump-tile t3" href="#reviews"><span>Отзывы и видео</span><b aria-hidden="true">✦</b></a></div>
 <section class="block shell" id="heroes"><div class="heading"><p class="kicker">Персонажи</p><h2>Кого позовём на праздник?</h2><p>Выберите любимого героя или начните с возраста ребёнка.</p></div>
 <div class="filters" role="group" aria-label="Возраст ребёнка"><span>По возрасту</span><button class="chip" type="button" data-age="all" aria-pressed="true">Все</button><button class="chip" type="button" data-age="small" aria-pressed="false">1–6 лет</button><button class="chip" type="button" data-age="mid" aria-pressed="false">6–10 лет</button><button class="chip" type="button" data-age="big" aria-pressed="false">10–15 лет</button></div>
-<div class="rail" id="hero-rail" tabindex="0" aria-label="Персонажи"><article class="program" data-ages="small"><img src="/images/anim-pawpatrol.webp" width="380" height="500" alt="Щенячий патруль" loading="lazy" decoding="async"><div class="prog-copy"><h3>Щенячий патруль</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Щенячий патруль" aria-label="Уточнить дату: Щенячий патруль">Уточнить дату</button></div></article>
-<article class="program" data-ages="small mid"><img src="/images/anim-pirates.webp" width="380" height="500" alt="Пираты" loading="lazy" decoding="async"><div class="prog-copy"><h3>Пираты</h3><p>до 1 часа</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Пираты" aria-label="Уточнить дату: Пираты">Уточнить дату</button></div></article>
-<article class="program" data-ages="small mid"><img src="/images/anim-superheroes.webp" width="380" height="500" alt="Супергерои" loading="lazy" decoding="async"><div class="prog-copy"><h3>Супергерои</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Супергерои" aria-label="Уточнить дату: Супергерои">Уточнить дату</button></div></article>
-<article class="program" data-ages="mid big"><img src="/images/anim-harry-hermione.webp" width="380" height="500" alt="Гарри Поттер и Гермиона" loading="lazy" decoding="async"><div class="prog-copy"><h3>Гарри Поттер и Гермиона</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Гарри Поттер и Гермиона" aria-label="Уточнить дату: Гарри Поттер и Гермиона">Уточнить дату</button></div></article>
-<article class="program" data-ages="mid big"><img src="/images/anim-gamers.webp" width="380" height="500" alt="Геймеры" loading="lazy" decoding="async"><div class="prog-copy"><h3>Геймеры</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Геймеры" aria-label="Уточнить дату: Геймеры">Уточнить дату</button></div></article>
-<article class="program" data-ages="small mid big"><img src="/images/anim-chemist.webp" width="380" height="500" alt="Безумный химик" loading="lazy" decoding="async"><div class="prog-copy"><h3>Безумный химик</h3><p>до 1 часа</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Безумный химик" aria-label="Уточнить дату: Безумный химик">Уточнить дату</button></div></article></div>
+<div class="rail" id="hero-rail" tabindex="0" aria-label="Персонажи"><article class="program actor-card actor-paw" data-ages="small"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="9 20 255 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-paw"><path d="M53 94 Q44 84 32 86 Q22 86 27 106 L34 135 Q42 166 62 180 L73 209 Q71 239 91 252 Q80 270 72 289 L57 324 Q51 348 63 372 L72 381 L67 454 Q66 469 74 478 L56 533 L50 560 H138 L150 518 L164 560 H252 L245 523 L232 481 Q242 467 238 416 L235 351 L240 331 Q236 324 231 319 Q244 291 232 249 Q227 233 214 233 L198 231 Q211 217 213 201 Q211 176 199 164 L188 141 Q199 119 189 93 L181 73 L174 43 Q168 37 165 51 L160 63 Q150 52 132 55 L104 59 Q64 69 54 92Z"/></clipPath></defs><image href="/images/anim-pawpatrol.webp" x="0" y="0" width="302" height="560" preserveAspectRatio="none" clip-path="url(#mask-paw)"/></svg></div><div class="prog-copy"><h3>Щенячий патруль</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Щенячий патруль" aria-label="Уточнить дату: Щенячий патруль">Уточнить дату</button></div></article>
+<article class="program actor-card actor-pirates" data-ages="small mid"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="41 47 315 495" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-pirates"><path d="M74 194 L89 170 Q100 149 108 156 L123 172 L131 184 L125 191 L131 208 L144 221 L149 216 L153 220 L158 205 L169 177 L180 164 L187 170 L182 185 L170 198 L158 220 L166 223 L171 243 L168 259 L155 273 L156 300 L166 323 L174 341 L165 364 L151 383 L145 401 L154 409 L152 429 L145 439 L157 450 L161 458 Q145 468 116 459 L113 451 L119 436 L118 417 L123 398 L116 404 L110 413 L105 412 L96 431 L87 447 L80 455 L82 472 Q91 486 82 490 L64 489 Q52 487 53 478 L54 466 L58 449 L55 438 L66 414 L73 403 L82 377 L75 372 L76 359 L85 318 L83 279 L72 273 L68 252 L68 225 L73 216 L80 213 L81 199Z
+M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201 L314 190 L317 173 L320 158 L317 142 L319 135 L313 123 L302 109 L289 99 L278 89 L268 87 L252 71 L262 63 L281 66 L295 81 L307 98 L318 115 L323 118 L334 117 L344 126 L340 139 L336 144 L338 167 L333 190 L325 204 L316 214 L310 232 L298 249 L287 255 L282 281 L280 318 L294 346 L300 380 L306 393 L316 414 L316 434 L297 437 L298 448 L306 472 L310 489 L316 496 L319 514 L308 524 L291 527 L278 520 L279 511 L286 503 L291 491 L284 479 L272 456 L263 441 L249 446 L236 435 L223 429 L216 442 L216 467 L211 474 L214 490 L210 505 L196 509 L185 505 L184 496 L191 482 L196 473 L193 457 L195 432 L183 417 L170 413 L161 392 L161 371 L169 363 L175 352 L186 332 L196 316 L205 308 L218 296 L205 289 L195 271 L196 260 L209 250 L216 233 L225 214Z"/></clipPath></defs><image href="/images/anim-pirates.webp" x="0" y="0" width="374" height="560" preserveAspectRatio="none" clip-path="url(#mask-pirates)"/></svg></div><div class="prog-copy"><h3>Пираты</h3><p>до 1 часа</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Пираты" aria-label="Уточнить дату: Пираты">Уточнить дату</button></div></article>
+<article class="program actor-card actor-superheroes" data-ages="small mid"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="72 -3 430 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-superheroes"><path d="M0 94 L21 77 L33 74 L32 46 Q30 24 48 22 Q61 18 67 35 L65 60 L61 78 L82 95 L103 77 L116 69 L116 48 Q116 26 132 22 Q146 17 155 25 L150 34 L153 59 L147 71 L165 81 L180 96 L206 96 L212 79 L210 60 Q211 43 226 41 Q244 38 250 51 L251 71 L246 95 L254 102 L276 106 L299 93 L299 81 L296 53 Q296 33 314 32 Q335 28 340 48 L339 68 L336 86 L344 96 L358 108 L377 87 L394 68 L394 39 L396 20 L405 32 L416 32 L424 19 L428 47 L427 71 L442 82 L463 84 L480 65 L477 44 Q480 25 498 22 Q515 18 522 40 L525 57 L541 67 L560 83 V316 H0Z"/></clipPath></defs><image href="/images/anim-superheroes.webp" x="0" y="0" width="560" height="316" preserveAspectRatio="none" clip-path="url(#mask-superheroes)"/></svg></div><div class="prog-copy"><h3>Супергерои</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Супергерои" aria-label="Уточнить дату: Супергерои">Уточнить дату</button></div></article>
+<article class="program actor-card actor-harry" data-ages="mid big"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="79 124 338 436" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-harry"><path d="M98 341 L107 327 Q119 307 131 293 L141 271 L159 250 L165 231 L181 212 L187 201 L200 197 L197 177 Q192 152 215 147 Q233 142 246 153 L255 162 L251 180 L247 200 L235 216 L244 225 L256 227 Q265 205 287 203 Q306 202 315 215 L330 237 L339 260 L348 279 L354 301 L358 328 L365 346 L379 343 L390 333 Q399 329 404 336 L403 355 L392 366 L386 384 L374 403 L359 413 L348 395 L349 423 L358 476 L369 533 L371 560 H124 L127 534 L130 498 L133 444 L136 392 L126 372 L111 368 L102 363 L92 352Z"/></clipPath></defs><image href="/images/anim-harry-hermione.webp" x="0" y="0" width="560" height="560" preserveAspectRatio="none" clip-path="url(#mask-harry)"/></svg></div><div class="prog-copy"><h3>Гарри Поттер и Гермиона</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Гарри Поттер и Гермиона" aria-label="Уточнить дату: Гарри Поттер и Гермиона">Уточнить дату</button></div></article>
+<article class="program actor-card actor-gamers" data-ages="mid big"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="50 84 229 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-gamers"><path d="M124 165 L133 145 L144 132 L144 114 Q143 97 158 95 Q175 91 188 104 L191 124 L190 134 L202 145 L211 163 L224 173 L242 190 L252 205 L263 215 L264 235 L257 247 L252 267 L246 290 L238 296 L230 319 L223 350 L222 381 L217 412 L208 450 L194 476 L196 489 L190 494 L192 506 Q189 518 175 518 L164 515 L159 507 L160 494 L168 479 L167 474 L172 451 L172 426 L175 392 L175 359 L161 347 L153 363 L145 391 L137 418 L122 452 L111 479 L112 488 L103 492 L99 501 Q85 519 67 518 L62 514 L63 505 L80 488 L83 479 L85 465 L94 450 L100 421 L104 402 L116 375 L122 353 L124 315 L123 298 L111 297 L104 293 L92 280 L84 266 L80 249 L80 230 L86 205 L99 189 L110 178Z"/></clipPath></defs><image href="/images/anim-gamers.webp" x="0" y="0" width="316" height="560" preserveAspectRatio="none" clip-path="url(#mask-gamers)"/></svg></div><div class="prog-copy"><h3>Геймеры</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Геймеры" aria-label="Уточнить дату: Геймеры">Уточнить дату</button></div></article>
+<article class="program actor-card actor-chemist" data-ages="small mid big"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="91 76 188 468" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-chemist"><path d="M154 153 L159 142 L159 123 L161 109 Q167 90 183 89 Q199 88 209 101 L207 123 L202 145 L207 153 L227 165 L238 170 L248 192 L254 213 L257 231 L256 246 L249 259 L237 269 L236 284 L237 324 L239 371 L238 402 L246 443 L249 463 L247 476 L254 489 L251 501 L261 507 L268 518 Q271 528 261 528 L246 526 L230 518 L220 510 L215 496 L211 486 L207 471 L204 444 L199 409 L175 407 L171 432 L167 453 L165 474 L160 487 L155 499 L150 506 L151 515 L145 527 Q131 537 119 534 L112 529 L115 514 L121 502 L118 493 L121 483 L124 466 L123 444 L130 410 L127 395 L126 357 L124 322 L125 273 L118 268 L105 255 L103 242 L108 219 L114 198 L121 180 L139 170Z"/></clipPath></defs><image href="/images/anim-chemist.webp" x="0" y="0" width="372" height="560" preserveAspectRatio="none" clip-path="url(#mask-chemist)"/></svg></div><div class="prog-copy"><h3>Безумный химик</h3><p>до 1 часа</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Безумный химик" aria-label="Уточнить дату: Безумный химик">Уточнить дату</button></div></article></div>
 <div class="rail-actions" data-for="hero-rail"><button class="nudge" type="button" data-way="-1" aria-label="Предыдущие герои">‹</button><a class="btn gold" href="/animators.html" data-site-route="animators">Все аниматоры</a><button class="nudge" type="button" data-way="1" aria-label="Следующие герои">›</button></div></section>
 <section class="block services-intro" id="included"><div class="shell"><div class="heading"><p class="kicker">Как проходит праздник</p><h2>Что входит в программу аниматора</h2></div>
 <ul class="icon-list">
@@ -247,7 +351,7 @@ html{overflow-x:clip}
 </section>
 <div class="ribbon alt" id="tape-review"><div class="flow" aria-hidden="true"><span><b>Нафнафики</b><i>✦</i> День рождения<i>✦</i> Шоу и квесты<i>✦</i> Детские праздники в Сочи<i>✦</i> <b>Нафнафики</b><i>✦</i> День рождения<i>✦</i> Шоу и квесты<i>✦</i> Детские праздники в Сочи<i>✦</i></span><span><b>Нафнафики</b><i>✦</i> День рождения<i>✦</i> Шоу и квесты<i>✦</i> Детские праздники в Сочи<i>✦</i> <b>Нафнафики</b><i>✦</i> День рождения<i>✦</i> Шоу и квесты<i>✦</i> Детские праздники в Сочи<i>✦</i></span></div><button type="button" data-pause aria-label="Остановить вторую бегущую ленту" aria-pressed="false">Ⅱ</button></div>
 <section class="island inset review-wall block" id="reviews"><div class="shell">
-<div class="review-head"><div class="heading"><p class="kicker">Яндекс Карты · Авито · Видео</p><h2>Что говорят о нас семьи</h2><p>Нажмите на карточку, чтобы прочитать оригинал или посмотреть видео.</p></div>
+<div class="review-head"><div class="heading"><p class="kicker">Яндекс Карты · Авито · Видео</p><h2>Что говорят о нас семьи</h2><p>Нажмите на карточку, чтобы прочитать оригинал или посмотреть видео.</p><p class="review-autotext" id="review-autotext">Карусель отзывов</p></div>
 <div class="review-controls" role="group" aria-label="Листать отзывы"><button class="nudge" type="button" id="review-prev" aria-label="Предыдущий отзыв">‹</button><span class="review-state" id="review-meter" aria-hidden="true">1 / 8</span><button class="nudge" type="button" id="review-next" aria-label="Следующий отзыв">›</button><button class="nudge autoplay" type="button" id="review-toggle" aria-label="Остановить автопрокрутку отзывов" aria-pressed="true">Ⅱ</button></div></div>
 <div class="rail" id="review-rail" aria-label="Отзывы родителей" tabindex="0">
 <a class="video" href="https://kinescope.io/8cctHDU9FSd61JjXeYLyHH" target="_blank" rel="noopener noreferrer" aria-label="Смотреть видеоотзыв 1"><img src="/otziv/video-8cctHDU9FSd61JjXeYLyHH.webp" width="360" height="460" loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span><strong>Видеоотзыв</strong></a>
@@ -284,7 +388,33 @@ html{overflow-x:clip}
 </div></footer>
 <button class="floating btn gold" type="button" data-order="" id="floating" hidden>Обсудить праздник</button>
 <details class="motion-toolbar" hidden><summary><span class="palette-icon" aria-hidden="true"></span>Палитра</summary>
-<div class="tool-panel"><fieldset><legend>Цвета макета</legend><button class="palette-option" type="button" data-use-palette="sunset" aria-pressed="true"><i aria-hidden="true"></i>Сочинский закат</button><button class="palette-option" type="button" data-use-palette="sea" aria-pressed="false"><i aria-hidden="true"></i>Морская волна</button></fieldset><button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true">Анимация включена</button><small id="reduce-label" hidden>На устройстве включено уменьшение движения.</small></div></details>
+<div class="tool-panel"><fieldset><legend>Цвет первого экрана</legend><button class="palette-option" type="button" data-green="emerald" aria-pressed="true"><i aria-hidden="true"></i>Глубокий изумруд</button><button class="palette-option" type="button" data-green="malachite" aria-pressed="false"><i aria-hidden="true"></i>Малахит</button><button class="palette-option" type="button" data-green="bottle" aria-pressed="false"><i aria-hidden="true"></i>Бутылочный зелёный</button><button class="palette-option" type="button" data-green="jade" aria-pressed="false"><i aria-hidden="true"></i>Морской нефрит</button></fieldset><small class="palette-help">Ниже остаётся «Сочинский закат».</small><button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true">Анимация включена</button><small id="reduce-label" hidden>На устройстве включено уменьшение движения.</small></div></details>
+<button type="button" class="preview-menu-trigger" data-preview-menu aria-expanded="false" aria-haspopup="dialog" aria-controls="site-menu" aria-label="Открыть меню" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<dialog class="menu-sheet" id="site-menu" aria-label="Меню «Нафнафиков»">
+ <div class="menu-top"><a class="brand" href="#top" aria-label="На главную"><img src="/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a><button type="button" class="x menu-close" aria-label="Закрыть меню">×</button></div>
+ <div class="menu-inner">
+  <div class="menu-main" id="menu-first">
+   <h2>Меню</h2>
+   <button type="button" class="menu-to-services" id="menu-all-services">Все услуги <span aria-hidden="true">›</span></button>
+   <nav aria-label="Разделы Нафнафиков">
+    <a href="#team">О нас</a><a href="#packages">Цены</a><a href="#gallery">Фотогалерея</a><a href="#video">Видео</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+   </nav>
+   <hr class="menu-divider"><p class="menu-label">На связи в Сочи</p>
+   <a class="under" href="tel:+79098261926">+7 909 826-19-26</a>
+   <div class="menu-contacts"><a class="btn dark" href="#request">Заказать обратный звонок</a><a class="btn ghost" href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer">Telegram</a></div>
+  </div>
+  <div class="menu-services" id="menu-services" hidden>
+   <button type="button" class="menu-back" id="menu-back">‹ Назад к меню</button>
+   <h2>Все услуги</h2>
+   <details class="menu-group"><summary>Аниматоры <span aria-hidden="true">›</span></summary><div class="menu-links"><a href="#heroes">Герои и цены на главной</a><a href="/animators.html">Все аниматоры</a><a href="/kids1-6.html">Для детей 1–6 лет</a><a href="/kids6-10.html">Для детей 6–10 лет</a><a href="/kids10-15.html">Для детей 10–15 лет</a></div></details>
+   <details class="menu-group"><summary>Шоу и квесты <span aria-hidden="true">›</span></summary><div class="menu-links"><a href="#shows">Подборка шоу</a><a href="/shows.html">Все шоу-программы</a><a href="#quests">Квесты на главной</a><a href="/quests.html">Все квесты</a></div></details>
+   <details class="menu-group"><summary>Оформление и дополнения <span aria-hidden="true">›</span></summary><div class="menu-links"><a href="/decor.html">Шары и фотозоны</a><a href="/masters.html">Мастер-классы</a><a href="/services.html">Прочие услуги</a></div></details>
+   <details class="menu-group"><summary>Взрослые и сезонные праздники <span aria-hidden="true">›</span></summary><div class="menu-links"><a href="/adults.html">Праздники для взрослых</a><a href="/newyear.html">Новый год</a></div></details>
+   <details class="menu-group"><summary>Куда выезжаем <span aria-hidden="true">›</span></summary><div class="menu-links"><a href="#places">Выезд по Сочи</a><a href="/preview-adler-a731.html">Аниматоры в Адлере <em>новая страница</em></a></div></details>
+  </div>
+ </div>
+</dialog>
+
 <dialog id="order" class="overlay" aria-labelledby="order-title">
 <div class="dialog-head"><h2 id="order-title">Обсудить праздник</h2><button class="x" type="button" aria-label="Закрыть">×</button></div><p class="selection" id="selection" hidden></p>
 <form class="sample-form" method="dialog" autocomplete="off"><label>Дата праздника <input type="date"></label><label>Телефон <input type="tel" inputmode="tel" placeholder="+7 999 000-00-00" maxlength="24" autocomplete="off" required></label><small>Это демоформа. Можно ввести вымышленные данные. Запрос не отправится.</small><button class="btn gold" type="submit">Проверить форму</button><output role="status"></output></form>
@@ -353,97 +483,132 @@ if("IntersectionObserver" in window){
  "use strict";
  const html=document.documentElement;
  const mq=matchMedia("(prefers-reduced-motion: reduce)");
- const motionToggle=document.getElementById("motion-toggle");
- const reducedLabel=document.getElementById("reduce-label");
- const toolbox=document.querySelector(".motion-toolbar");
- if(!toolbox)return;
+ const motionToggle=document.getElementById("motion-toggle"), reducedLabel=document.getElementById("reduce-label");
+ const toolbox=document.querySelector(".motion-toolbar"), hero=document.querySelector(".hero");
+ if(!toolbox||!hero)return;
  toolbox.hidden=false;
- let pausedAll=false, manualPause=false, reviewVisible=false, timer=0, interactUntil=0;
+ let pausedAll=false, manualPause=false;
  const allow=()=>!pausedAll&&!mq.matches;
- const paletteButtons=[...document.querySelectorAll("[data-use-palette]")];
+ const paletteButtons=[...document.querySelectorAll(".palette-option[data-green]")];
  const theme=document.querySelector("meta[name=theme-color]");
- const choosePalette=name=>{
-  if(!["sunset","sea"].includes(name))return;
-  html.dataset.palette=name;
-  if(theme)theme.content=name==="sea"?"#174b60":"#fac1b9";
-  paletteButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.usePalette===name)));
+ const shades={emerald:"#06382c",malachite:"#032f25",bottle:"#122b23",jade:"#074638"};
+ const choose=name=>{
+  if(!Object.prototype.hasOwnProperty.call(shades,name))return;
+  hero.dataset.green=name;
+  if(theme)theme.content=shades[name];
+  paletteButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.green===name)));
  };
- paletteButtons.forEach(b=>b.addEventListener("click",()=>choosePalette(b.dataset.usePalette)));
+ paletteButtons.forEach(b=>b.addEventListener("click",()=>choose(b.dataset.green)));
  const ribbonList=[...document.querySelectorAll(".ribbon")];
- const rail=document.getElementById("review-rail"),
-       play=document.getElementById("review-toggle"), meter=document.getElementById("review-meter");
- const prev=document.getElementById("review-prev"), next=document.getElementById("review-next");
+ const rail=document.getElementById("review-rail"), play=document.getElementById("review-toggle"),
+       meter=document.getElementById("review-meter"), prev=document.getElementById("review-prev"),
+       next=document.getElementById("review-next"), status=document.getElementById("review-autotext");
  const cards=rail?[...rail.children]:[];
- const leftList=()=>cards.map(c=>c.offsetLeft-cards[0].offsetLeft);
- const max=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
- function refresh(){
-  if(!rail||!cards.length)return;
-  const x=rail.scrollLeft;
-  const first=leftListCache.reduce((k,val,i)=>Math.abs(val-x)<Math.abs(leftListCache[k]-x)?i:k,0);
-  meter.textContent=(first+1)+" / "+cards.length;
-  prev.disabled=x<=2;
-  next.disabled=x>=max()-2;
+ let offset=[],cycle=0,frame=0,last=0,targetX=0,holdUntil=0,mouseOver=false,keyboardFocus=false,visible=false,resume=0;
+ const model=()=>{
+  if(!cards.length)return;
+  const copy=rail.querySelector("[data-copy]");
+  offset=cards.map(c=>c.offsetLeft-cards[0].offsetLeft);
+  cycle=copy?copy.offsetLeft-cards[0].offsetLeft:rail.scrollWidth;
+ };
+ function current(){
+  const logical=cycle>0?((rail.scrollLeft%cycle)+cycle)%cycle:0;
+  let idx=0; for(let i=1;i<offset.length;i++) if(offset[i]<=logical+20)idx=i;
+  return {logical,idx};
  }
- /* Reuse the offsets within each position read. */
- let leftListCache=cards.length?leftList():[];
- function updateMeter(){
-  if(!rail||!cards.length)return;
-  leftListCache=leftList();
-  refresh();
+ function readPosition(){
+  if(!rail||!offset.length)return;
+  const x=current();meter.textContent=(x.idx+1)+" / "+cards.length;
  }
- function step(dir,loop=false){
-  if(!rail||max()<3)return;
-  const l=leftList(),x=rail.scrollLeft;
-  let to=dir>0?(l.find(n=>n>x+8)??max()):([...l].reverse().find(n=>n<x-8)??0);
-  if(loop&&x>=max()-3&&dir>0)to=0;
-  rail.scrollTo({left:Math.max(0,Math.min(to,max())),behavior:allow()?"smooth":"instant"});
+ function describe(){
+  if(!rail)return;
+  const active=allow()&&!manualPause;
+  const mode=!allow()?"Выключена настройками анимации":manualPause?"Автопрокрутка на паузе":"Автопрокрутка включена";
+  if(status.textContent!==mode)status.textContent=mode;
+  rail.dataset.autoplayState=active&&visible&&!mouseOver&&!keyboardFocus&&performance.now()>=holdUntil?"running":"stopped";
+  play.setAttribute("aria-pressed",String(active));
+  play.setAttribute("aria-label",manualPause?"Запустить автопрокрутку отзывов":"Остановить автопрокрутку отзывов");
+  play.title=play.getAttribute("aria-label");play.textContent=manualPause?"▶":"Ⅱ";play.disabled=!allow();
+ }
+ function getVisible(){
+  if(!rail)return false;
+  const b=rail.getBoundingClientRect(),h=window.visualViewport?.height||window.innerHeight;
+  const inView=Math.min(h,b.bottom)-Math.max(0,b.top);
+  return inView>Math.min(70,b.height*.23);
  }
  function canAuto(){
-  return !!rail&&reviewVisible&&allow()&&!manualPause&&!document.hidden&&max()>3;
+  return !!rail&&visible&&allow()&&!manualPause&&!mouseOver&&!keyboardFocus&&!document.hidden&&cycle>rail.clientWidth&&performance.now()>=holdUntil;
  }
- function queue(){
-  clearTimeout(timer);
-  if(!rail)return;
-  rail.dataset.autoplayState=canAuto()?"running":"stopped";
-  if(canAuto())timer=setTimeout(tick,4300);
+ function stop(){
+  if(frame){cancelAnimationFrame(frame);frame=0}last=0;
  }
- function tick(){
-  if(!canAuto()){queue();return}
-  if(!rail.matches(":hover,:focus-within")&&Date.now()>interactUntil)step(1,true);
-  queue();
+ function maybe(){
+  visible=getVisible();
+  describe();
+  if(canAuto()){
+   if(!frame){targetX=rail.scrollLeft;frame=requestAnimationFrame(loop)}
+  }else if(frame)stop();
  }
- function toggleLabels(){
-  if(!rail)return;
-  play.setAttribute("aria-label",manualPause?"Запустить автопрокрутку отзывов":"Остановить автопрокрутку отзывов");
-  play.setAttribute("aria-pressed",String(!manualPause&&allow()));
-  play.title=manualPause?"Запустить автопрокрутку отзывов":"Остановить автопрокрутку отзывов";
-  play.textContent=manualPause?"▶":"Ⅱ";
-  play.disabled=!allow();
+ function loop(now){
+  frame=0;
+  if(!canAuto()){last=0;describe();return}
+  if(Math.abs(rail.scrollLeft-targetX)>2.25)targetX=rail.scrollLeft;
+  if(last)targetX+=Math.min(now-last,38)*.027;
+  if(targetX>=cycle)targetX-=cycle;
+  rail.scrollLeft=targetX;
+  last=now;frame=requestAnimationFrame(loop);
  }
- if(rail){
-  prev.addEventListener("click",()=>{interactUntil=Date.now()+7200;step(-1);queue()});
-  next.addEventListener("click",()=>{interactUntil=Date.now()+7200;step(1);queue()});
-  play.addEventListener("click",()=>{manualPause=!manualPause;if(manualPause)rail.scrollTo({left:rail.scrollLeft,behavior:"instant"});else interactUntil=0;toggleLabels();queue()});
-  for(const name of ["pointerdown","wheel","touchstart","keydown"]){
-   rail.addEventListener(name,()=>{interactUntil=Date.now()+7200},{passive:true});
+ function temporarilyHold(ms=4200){
+  holdUntil=performance.now()+ms;clearTimeout(resume);resume=setTimeout(maybe,ms+30);maybe();
+ }
+ function go(dir){
+  if(!rail||!cycle)return;
+  temporarilyHold(5300);
+  const x=current(),base=rail.scrollLeft-x.logical;
+  let to=0;
+  if(dir>0)to=base+(offset[x.idx+1]??cycle);
+  else if(x.idx===0&&x.logical<35){
+   rail.scrollTo({left:cycle,behavior:"instant"});
+   to=offset[offset.length-1];
+  }else to=base+(offset[Math.max(0,x.idx-(x.logical-offset[x.idx]<35?1:0))]??0);
+  if(to+rail.clientWidth>rail.scrollWidth)to=Math.max(0,to-cycle);
+  rail.scrollTo({left:to,behavior:allow()?"smooth":"instant"});
+ }
+ if(rail&&cards.length){
+  for(const item of cards){
+   const cl=item.cloneNode(true);cl.dataset.copy="true";cl.setAttribute("aria-hidden","true");cl.tabIndex=-1;
+   cl.querySelectorAll("[tabindex],a,button").forEach(e=>e.tabIndex=-1);
+   rail.append(cl);
   }
-  rail.addEventListener("scroll",updateMeter,{passive:true});
-  window.addEventListener("resize",updateMeter);
-  document.addEventListener("visibilitychange",queue);
-  updateMeter();
+  rail.classList.add("auto-strip");model();readPosition();
+  prev.addEventListener("click",()=>go(-1));next.addEventListener("click",()=>go(1));
+  play.addEventListener("click",()=>{
+   manualPause=!manualPause;holdUntil=0;clearTimeout(resume);
+   rail.scrollTo({left:rail.scrollLeft,behavior:"instant"});maybe();
+  });
+  rail.addEventListener("pointerenter",ev=>{if(ev.pointerType==="mouse"&&matchMedia("(pointer:fine)").matches){mouseOver=true;maybe()}});
+  rail.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse"){mouseOver=false;maybe()}});
+  rail.addEventListener("touchstart",()=>{mouseOver=false;temporarilyHold(5600)},{passive:true});
+  rail.addEventListener("touchend",()=>temporarilyHold(4700),{passive:true});
+  rail.addEventListener("pointerdown",()=>temporarilyHold(4700),{passive:true});
+  rail.addEventListener("wheel",()=>temporarilyHold(4300),{passive:true});
+  rail.addEventListener("focusin",ev=>{keyboardFocus=Boolean(ev.target.matches?.(":focus-visible"));maybe()});
+  rail.addEventListener("focusout",()=>{keyboardFocus=false;maybe()});
+  rail.addEventListener("scroll",readPosition,{passive:true});
+  window.addEventListener("scroll",()=>{if(visible!==getVisible())maybe()},{passive:true});
+  window.addEventListener("resize",()=>{model();readPosition();maybe()},{passive:true});
+  document.addEventListener("visibilitychange",maybe);
  }
  function motionState(){
   html.classList.toggle("motion-off",!allow());
   motionToggle.setAttribute("aria-pressed",String(allow()));
   motionToggle.textContent=allow()?"Анимация включена":"Анимация выключена";
-  motionToggle.disabled=mq.matches;
-  reducedLabel.hidden=!mq.matches;
+  motionToggle.disabled=mq.matches;reducedLabel.hidden=!mq.matches;
   if(!allow()&&rail)rail.scrollTo({left:rail.scrollLeft,behavior:"instant"});
-  toggleLabels();
-  queue();
+  maybe();
  }
  motionToggle.addEventListener("click",()=>{pausedAll=!pausedAll;motionState()});
- if(mq.addEventListener)mq.addEventListener("change",motionState);
+ mq.addEventListener?.("change",motionState);
  const entrances=[
   [".hero-copy > *","up",68],[".hero .cast","picture",110],[".tile-row > a","zoom",67],
   ["main .heading,main .faq > div:first-child,.legal","up",0],
@@ -451,7 +616,7 @@ if("IntersectionObserver" in window){
   [".icon-list > li","zoom",63],[".pack","zoom",96],[".quiz-copy,.quest-copy,.request-copy","left",0],
   [".chooser,.quest img,.request .sample-form,.team-grid > img","picture",0],
   [".cinema .video,.extra-card,.place","zoom",70],["#gallery-rail > *","up",57],
-  [".review-head .review-controls,.review-caption","up",0],["#review-rail > *","side",78],
+  [".review-head .review-controls,.review-caption","up",0],["#review-rail > :not([data-copy])","side",78],
   [".logos > li","zoom",58],[".faq-list > details","up",62],[".bottom-row > *","up",70],
   [".areas-line","left",0]
  ];
@@ -470,17 +635,72 @@ if("IntersectionObserver" in window){
   }
   html.classList.add("motion-ready");
   const work=new IntersectionObserver(events=>{
-   for(const event of events){
-    if(event.target===rail){reviewVisible=event.isIntersecting;queue()}
-    else event.target.classList.toggle("is-visible",event.isIntersecting);
-   }
-  },{threshold:.22});
+   for(const event of events)if(event.target===rail)maybe();else event.target.classList.toggle("is-visible",event.isIntersecting);
+  },{threshold:.09});
   if(rail)work.observe(rail);
   ribbonList.forEach(el=>work.observe(el));
- }else{
-  ribbonList.forEach(el=>el.classList.add("is-visible"));
- }
+ }else ribbonList.forEach(el=>el.classList.add("is-visible"));
  motionState();
+})();
+
+(() => {
+ "use strict";
+ const sheet=document.getElementById("site-menu"),trigger=document.querySelector(".preview-menu-trigger");
+ const first=document.getElementById("menu-first"),services=document.getElementById("menu-services");
+ const all=document.getElementById("menu-all-services"),back=document.getElementById("menu-back");
+ if(!sheet||!trigger||typeof sheet.showModal!=="function")return;
+ let source,prevOverflow="",pendingAnchor="";
+ document.documentElement.classList.add("menu-ready");
+ trigger.hidden=false;
+ function level(two){
+  first.hidden=two;services.hidden=!two;
+  if(two)back.focus({preventScroll:true});else all.focus({preventScroll:true});
+  sheet.querySelector(".menu-inner").scrollTop=0;
+ }
+ for(const b of document.querySelectorAll("[data-preview-menu]")){
+  b.addEventListener("click",e=>{
+   e.preventDefault();source=b;prevOverflow=document.body.style.overflow;
+   sheet.showModal();document.body.style.overflow="hidden";
+   b.setAttribute("aria-expanded","true");level(false);
+  });
+ }
+ all.addEventListener("click",()=>level(true));back.addEventListener("click",()=>level(false));
+ sheet.querySelector(".menu-close").addEventListener("click",()=>sheet.close());
+ sheet.addEventListener("click",e=>{
+  if(e.target===sheet){sheet.close();return}
+  const link=e.target.closest("a");
+  if(!link)return;
+  const href=link.getAttribute("href")||"";
+  if(href.startsWith("#")){
+   e.preventDefault();pendingAnchor=href;sheet.close("anchor");
+  }else sheet.close("link");
+ });
+ sheet.addEventListener("close",()=>{
+  document.body.style.overflow=prevOverflow;
+  source?.setAttribute("aria-expanded","false");
+  if(pendingAnchor){
+   const path=pendingAnchor;pendingAnchor="";
+   const target=document.getElementById(path.slice(1));
+   if(target){
+    history.replaceState(null,"",path);
+    const jump=()=>{
+     const heading=target.querySelector("h1,h2")||target;
+     heading.tabIndex=-1;heading.focus({preventScroll:true});
+     const top=window.scrollY+target.getBoundingClientRect().top-74;
+     window.scrollTo({top:Math.max(0,top),behavior:"instant"});
+    };
+    requestAnimationFrame(()=>requestAnimationFrame(jump));
+    setTimeout(()=>{
+     const pos=target.getBoundingClientRect().top;
+     if(pos>110||pos<-15)jump();
+    },110);
+   }
+  }else if(sheet.returnValue!=="link")source?.focus({preventScroll:true});
+  sheet.returnValue="";
+ });
+ sheet.querySelectorAll(".menu-group").forEach(d=>d.addEventListener("toggle",()=>{
+  if(d.open)for(const other of sheet.querySelectorAll(".menu-group[open]"))if(other!==d)other.open=false;
+ }));
 })();
 </script>
 <noscript><p class="shell">Для выбора по возрасту и пробной формы нужен JavaScript. <a href="/animators.html">Открыть каталог</a> или <a href="tel:+79098261926">позвонить агентству</a>.</p></noscript>
