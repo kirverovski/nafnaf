@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="ru" data-palette="sunset"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-adler-sunset-v2"><meta name="theme-color" content="#003e24">
+<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-adler-true-alpha-v3"><meta name="theme-color" content="#003e24">
 <meta name="description" content="Аниматоры на день рождения в Адлере от 4 500 ₽. Герои «Нафнафиков», готовые пакеты, шоу, отзывы родителей и условия выезда на вашу площадку.">
-<title>Аниматоры на день рождения в Адлере от 4 500 ₽ | Нафнафики</title><link rel="icon" href="./assets/media/images/logo-banner.webp">
+<title>Аниматоры на день рождения в Адлере от 4 500 ₽ | Нафнафики</title>
+<link rel="preload" as="image" href="./assets/animators/transparent/anim-minions-transparent.webp" fetchpriority="high"><link rel="icon" href="./assets/media/images/logo-banner.webp">
 <style>
 :root{color-scheme:light;--ink:#33242b;--muted:#65535c;--paper:#fff9e9;--gold:#ffce32;--light:#fffef9;--pink:#642546;--r:clamp(25px,4vw,62px);--edge:clamp(10px,2.4vw,36px);--g:clamp(16px,4vw,52px)}*,::before,::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}img{display:block;width:100%;height:auto}button,select,input{font:inherit}button{cursor:pointer}a{color:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6129ac;outline-offset:3px}[hidden]{display:none!important}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:860;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}h1{font-size:clamp(2.6rem,4.7vw,5.25rem)}h2{font-size:clamp(2.18rem,4.55vw,4.65rem)}h3{font-size:clamp(1.23rem,2.2vw,2rem)}.kicker{display:flex;gap:8px;align-items:center;font-size:.875rem;letter-spacing:.085em;text-transform:uppercase;font-weight:840}.kicker::before{content:'✦';font-size:1.13em}.intro,.shell{width:min(1370px,100%);margin:auto;padding-inline:var(--g)}.block{padding-block:clamp(47px,7vw,102px)}.island{border-radius:var(--r);isolation:isolate;position:relative;overflow:hidden}.inset{margin-inline:var(--edge)}.heading{text-align:center;max-width:760px;margin:0 auto 28px}.heading .kicker{justify-content:center;margin-bottom:9px}.heading p:not(.kicker){margin:12px auto 0;max-width:55ch;font-size:clamp(1rem,1.55vw,1.17rem)}.subtle{font-size:.92rem;color:var(--muted)}.under{font-weight:780;text-underline-offset:4px}.mid{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}.skip{position:fixed;top:8px;left:8px;background:#fff;z-index:25;padding:10px;transform:translateY(-150%)}.skip:focus{transform:none}
@@ -405,6 +406,62 @@ html{overflow-x:clip}
  .regional .actor-card .act-scene{height:clamp(142px,43vw,205px)}
 }
 @media(max-width:370px){.region-actions{gap:8px 11px}.region-actions .btn{font-size:.9rem}.region-actions .secondary{font-size:.8rem}}
+
+/* Transparent costume files; colour comes from the page, not from clipping paths. */
+.regional .adler-stage{isolation:isolate}
+.regional .adler-stage .region-figure{height:var(--figure-height,80%);width:var(--figure-width,44%);overflow:visible}
+.regional .adler-stage .side-a{--figure-height:76%;--figure-width:34%;left:-1%;bottom:-1%;transform:rotate(-4deg);z-index:2}
+.regional .adler-stage .center-hero{--figure-height:86%;--figure-width:51%;left:14%;bottom:-1%;transform:rotate(-1deg);z-index:4}
+.regional .adler-stage .side-b{--figure-height:77%;--figure-width:48%;right:0;bottom:2%;transform:rotate(3deg);z-index:3}
+.regional .adler-stage .figure-glow{position:absolute;z-index:-1;inset:8% 0 0;background:radial-gradient(ellipse at 42% 48%,#89ef754a,transparent 58%),radial-gradient(ellipse at 87% 57%,#ffbda030,transparent 53%);pointer-events:none}
+.regional .hero-cast-label{font-size:.77rem;letter-spacing:.08em}
+.regional .heroes-catalog{position:relative}
+.regional .catalog-filters{margin:0 auto 15px;justify-content:center;width:fit-content;max-width:100%;padding:8px;gap:7px;box-shadow:0 6px 20px #84436612}
+.regional .catalog-filters .chip{min-height:44px;padding-inline:12px}
+.regional .catalog-filters .chip[aria-pressed=true]{background:#e5f6db;color:#394127;border-color:#94b992}
+.catalog-intro{margin:6px auto 16px;color:#664b62;text-align:center;font-size:.88rem;line-height:1.35}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,1.35vw,16px)}
+.character-card{color:#362039;display:flex;flex-direction:column;min-width:0;background:#fffcf6;border:1px solid #e8d6e5;border-radius:22px;overflow:hidden;box-shadow:0 7px 21px #8e3b6512}
+.character-art{--stage-height:clamp(165px,21vw,278px);position:relative;isolation:isolate;height:var(--stage-height);display:flex;justify-content:center;align-items:end;overflow:hidden;min-width:0;border-bottom:1px solid #fff9f6;background:radial-gradient(ellipse at 58% 36%,var(--t-light,#ffe5a9),transparent 65%),linear-gradient(145deg,var(--t-start,#ffc674),var(--t-end,#f69bb2))}
+.character-art:after{content:"";position:absolute;bottom:-36px;z-index:-1;left:8%;width:84%;height:76px;border-radius:50%;background:#49232e24;filter:blur(16px);pointer-events:none}
+.character-art .photo-frame{display:block;position:relative;flex:none;width:min(92%,calc((var(--stage-height) - 17px) * var(--photo-r)));aspect-ratio:var(--photo-w)/var(--photo-h);max-height:calc(var(--stage-height) - 17px);margin-bottom:5px;filter:drop-shadow(0 6px 5px #4e253441);transition:transform .28s}
+.character-art .photo-frame img{display:block;position:absolute;left:var(--photo-left);top:var(--photo-top);width:var(--photo-allw);height:var(--photo-allh);max-width:none;object-fit:fill}
+.character-art .art-spark{position:absolute;top:11px;right:10px;font-size:1.1rem;color:#663e5880;z-index:-1}
+.tone-mint{--t-light:#fff2b0;--t-start:#c3df8d;--t-end:#7ecbbc}
+.tone-sand{--t-light:#fff2af;--t-start:#f8cf89;--t-end:#f3a185}
+.tone-rose{--t-light:#ffe3cb;--t-start:#ffbfbb;--t-end:#ee91bc}
+.tone-sky{--t-light:#e4ffeb;--t-start:#8edbcf;--t-end:#99b8ed}
+.tone-lilac{--t-light:#ffebff;--t-start:#dfc5fa;--t-end:#b1a3e4}
+.tone-banana{--t-light:#fff2b9;--t-start:#fcd877;--t-end:#f2a977}
+.character-copy{padding:10px 12px 12px;display:grid;grid-template-rows:1fr auto auto auto;gap:5px;flex:1}
+.character-copy h3{margin:0;font-size:clamp(1.05rem,2.1vw,1.43rem);line-height:1.14;letter-spacing:-.025em;text-wrap:pretty}
+.character-copy p{margin:0;color:#6b5268;font-size:.83rem}
+.character-copy strong{font-size:clamp(1.04rem,2vw,1.3rem);line-height:1.2}
+.character-copy .btn{width:100%;min-height:44px;min-width:0;font-weight:840;line-height:1.14;padding:7px 5px;border:1px solid #e3cce4;background:#f9edf7;color:#37203c;font-size:clamp(.8rem,2.9vw,.94rem)}
+.character-copy .btn:hover{background:#ffde8e;border-color:#f8ca6c}
+.catalog-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+.catalog-controls .btn{min-height:44px}
+.catalog-more-hidden .catalog-controls #catalog-expand{display:none}
+.costume-gallery .costume-alt{display:grid;grid-template-rows:auto 1fr;border:1px solid #ebd8df;background:#fffbf6;border-radius:21px;overflow:hidden;text-decoration:none;color:#351c36;box-shadow:0 5px 16px #80436312}
+.costume-gallery .costume-alt .character-art{--stage-height:clamp(140px,18vw,220px)}
+.costume-alt .gallery-label{padding:10px 12px;font-weight:760;text-decoration:underline;text-underline-offset:.2em;font-size:.94rem}
+.character-card:focus-within,.costume-alt:focus-visible{outline:2px solid #91467d;outline-offset:3px}
+@media(min-width:730px) and (hover:hover){.character-card:hover .photo-frame,.costume-alt:hover .photo-frame{transform:translateY(-3px) scale(1.018)}}
+@media(max-width:920px) and (min-width:721px){.catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+ .regional .adler-stage .region-medal{top:3%;right:5%}
+ .regional .adler-stage .side-a{--figure-height:74%;--figure-width:35%;left:-2%;bottom:-1%}
+ .regional .adler-stage .center-hero{--figure-height:88%;--figure-width:51%;left:14%;bottom:-1%}
+ .regional .adler-stage .side-b{--figure-height:80%;--figure-width:49%;right:-2%;bottom:3%}
+ .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .character-card{border-radius:16px}
+ .character-art{--stage-height:clamp(142px,43vw,252px)}
+ .character-copy{padding:8px;gap:4px}
+ .regional .catalog-filters .chip{font-size:.85rem;padding-inline:9px}
+ .catalog-intro{font-size:.8rem;margin-bottom:12px}
+ .costume-gallery .costume-alt .character-art{--stage-height:clamp(132px,41vw,220px)}
+}
+@media(prefers-reduced-motion:reduce){.character-art .photo-frame{transition:none!important}}
 </style></head>
 <body id="top" class="regional"><a href="#heroes" class="skip">Перейти к программам</a>
 <div class="hero region-hero" data-green="emerald">
@@ -426,18 +483,17 @@ html{overflow-x:clip}
   <div class="region-actions"><button class="btn glow" type="button" data-order="">Уточнить дату и цену</button><a class="secondary" href="#heroes">Выбрать героя <span aria-hidden="true">↓</span></a></div>
   <p class="hero-guarantee"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z M14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Стоимость выезда уточним по адресу до бронирования.</p>
  </div>
- <div class="cast adler-stage" role="img" aria-label="Костюмы Нафнафиков: пираты, герой Щенячьего патруля, Гарри Поттер и Гермиона">
+ <div class="cast adler-stage" role="img" aria-label="Костюмы Нафнафиков: Соник, Миньоны, Леди Баг и Супер-Кот">
   <svg class="region-backdraw" viewBox="0 0 640 530" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
    <path opacity=".24" d="M470 25c-91-27-224 3-287 78C90 215 160 374 46 485M491 17c-123-45-246 4-311 68C66 201 138 354 27 468M516 12c-143-64-273-14-342 58C49 192 109 343 9 446" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
    <path d="M120 374C86 293 153 240 162 185s43-99 104-102c64-3 86 55 146 40 115-27 192 65 171 169-10 42-49 90-18 134" stroke="#f8ffd2" stroke-width="4" stroke-linecap="round" opacity=".8"/>
    <path d="M95 191l6 18 18 5-18 6-6 18-5-18-18-6 18-5 5-18Zm437-86 5 15 15 4-15 5-5 15-4-15-15-5 15-4 4-15ZM571 346l4 14 14 4-14 4-4 14-4-14-14-4 14-4 4-14Z" fill="#ffe393"/>
    <path d="m66 285-20-10m23-1-12-19M482 56l10-17m4 26 19-9M589 217l20-13m-12 23 25-2" stroke="#e4ffc3" stroke-width="3" stroke-linecap="round" opacity=".75"/>
   </svg>
-  <span class="region-medal" aria-hidden="true">АДЛЕР · СОЧИ</span>
-  <svg class="region-figure side-a" viewBox="41 47 315 495" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="adler-hero-pirates"><path d="M74 194 L89 170 Q100 149 108 156 L123 172 L131 184 L125 191 L131 208 L144 221 L149 216 L153 220 L158 205 L169 177 L180 164 L187 170 L182 185 L170 198 L158 220 L166 223 L171 243 L168 259 L155 273 L156 300 L166 323 L174 341 L165 364 L151 383 L145 401 L154 409 L152 429 L145 439 L157 450 L161 458 Q145 468 116 459 L113 451 L119 436 L118 417 L123 398 L116 404 L110 413 L105 412 L96 431 L87 447 L80 455 L82 472 Q91 486 82 490 L64 489 Q52 487 53 478 L54 466 L58 449 L55 438 L66 414 L73 403 L82 377 L75 372 L76 359 L85 318 L83 279 L72 273 L68 252 L68 225 L73 216 L80 213 L81 199Z
-M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201 L314 190 L317 173 L320 158 L317 142 L319 135 L313 123 L302 109 L289 99 L278 89 L268 87 L252 71 L262 63 L281 66 L295 81 L307 98 L318 115 L323 118 L334 117 L344 126 L340 139 L336 144 L338 167 L333 190 L325 204 L316 214 L310 232 L298 249 L287 255 L282 281 L280 318 L294 346 L300 380 L306 393 L316 414 L316 434 L297 437 L298 448 L306 472 L310 489 L316 496 L319 514 L308 524 L291 527 L278 520 L279 511 L286 503 L291 491 L284 479 L272 456 L263 441 L249 446 L236 435 L223 429 L216 442 L216 467 L211 474 L214 490 L210 505 L196 509 L185 505 L184 496 L191 482 L196 473 L193 457 L195 432 L183 417 L170 413 L161 392 L161 371 L169 363 L175 352 L186 332 L196 316 L205 308 L218 296 L205 289 L195 271 L196 260 L209 250 L216 233 L225 214Z"/></clipPath></defs><image href="./assets/animators/originals/anim-pirates.webp" x="0" y="0" width="374" height="560" preserveAspectRatio="none" clip-path="url(#adler-hero-pirates)"/></svg>
-  <svg class="region-figure center-hero" viewBox="9 20 255 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="adler-hero-paw"><path d="M53 94 Q44 84 32 86 Q22 86 27 106 L34 135 Q42 166 62 180 L73 209 Q71 239 91 252 Q80 270 72 289 L57 324 Q51 348 63 372 L72 381 L67 454 Q66 469 74 478 L56 533 L50 560 H138 L150 518 L164 560 H252 L245 523 L232 481 Q242 467 238 416 L235 351 L240 331 Q236 324 231 319 Q244 291 232 249 Q227 233 214 233 L198 231 Q211 217 213 201 Q211 176 199 164 L188 141 Q199 119 189 93 L181 73 L174 43 Q168 37 165 51 L160 63 Q150 52 132 55 L104 59 Q64 69 54 92Z"/></clipPath></defs><image href="./assets/animators/originals/anim-pawpatrol.webp" x="0" y="0" width="302" height="560" preserveAspectRatio="none" clip-path="url(#adler-hero-paw)"/></svg>
-  <svg class="region-figure side-b" viewBox="79 124 338 436" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="adler-hero-harry"><path d="M98 341 L107 327 Q119 307 131 293 L141 271 L159 250 L165 231 L181 212 L187 201 L200 197 L197 177 Q192 152 215 147 Q233 142 246 153 L255 162 L251 180 L247 200 L235 216 L244 225 L256 227 Q265 205 287 203 Q306 202 315 215 L330 237 L339 260 L348 279 L354 301 L358 328 L365 346 L379 343 L390 333 Q399 329 404 336 L403 355 L392 366 L386 384 L374 403 L359 413 L348 395 L349 423 L358 476 L369 533 L371 560 H124 L127 534 L130 498 L133 444 L136 392 L126 372 L111 368 L102 363 L92 352Z"/></clipPath></defs><image href="./assets/animators/originals/anim-harry-hermione.webp" x="0" y="0" width="560" height="560" preserveAspectRatio="none" clip-path="url(#adler-hero-harry)"/></svg>
+  <span class="region-medal hero-cast-label" aria-hidden="true">АДЛЕР · СОЧИ</span><span class="figure-glow" aria-hidden="true"></span>
+  <svg class="region-figure side-a" viewBox="197 32 746 1425" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><image href="./assets/animators/transparent/anim-sonic-transparent.webp" x="0" y="0" width="1086" height="1448"/></svg>
+  <svg class="region-figure center-hero" viewBox="126 109 754 1358" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><image href="./assets/animators/transparent/anim-minions-transparent.webp" x="0" y="0" width="1024" height="1536"/></svg>
+  <svg class="region-figure side-b" viewBox="38 89 995 1333" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><image href="./assets/animators/transparent/anim-ladybug-catnoir-transparent.webp" x="0" y="0" width="1024" height="1536"/></svg>
  </div>
 </div></div>
 <main>
@@ -456,16 +512,78 @@ M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201
 <li><img src="./assets/media/images/miniblocks/blok8.webp" alt="" width="100" height="100" loading="lazy">Аквагрим от 1,5 ч</li>
 <li><img src="./assets/media/images/miniblocks/blok5.webp" alt="" width="100" height="100" loading="lazy">Мини-фокусы от 2 ч</li>
 </ul><div class="mid"><strong>от 4 500 ₽</strong><button type="button" class="btn gold" data-order="">Узнать стоимость</button></div></div></section>
-<section class="block shell" id="heroes"><div class="heading"><p class="kicker">Персонажи</p><h2>Кого пригласим на день рождения?</h2><p>Выберите героя или отфильтруйте программы по возрасту ребёнка.</p></div>
-<div class="filters" role="group" aria-label="Возраст ребёнка"><span>По возрасту</span><button class="chip" type="button" data-age="all" aria-pressed="true">Все</button><button class="chip" type="button" data-age="small" aria-pressed="false">1–6 лет</button><button class="chip" type="button" data-age="mid" aria-pressed="false">6–10 лет</button><button class="chip" type="button" data-age="big" aria-pressed="false">10–15 лет</button></div>
-<div class="rail" id="hero-rail" tabindex="0" aria-label="Персонажи"><article class="program actor-card actor-paw" data-ages="small"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="9 20 255 540" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-paw"><path d="M53 94 Q44 84 32 86 Q22 86 27 106 L34 135 Q42 166 62 180 L73 209 Q71 239 91 252 Q80 270 72 289 L57 324 Q51 348 63 372 L72 381 L67 454 Q66 469 74 478 L56 533 L50 560 H138 L150 518 L164 560 H252 L245 523 L232 481 Q242 467 238 416 L235 351 L240 331 Q236 324 231 319 Q244 291 232 249 Q227 233 214 233 L198 231 Q211 217 213 201 Q211 176 199 164 L188 141 Q199 119 189 93 L181 73 L174 43 Q168 37 165 51 L160 63 Q150 52 132 55 L104 59 Q64 69 54 92Z"/></clipPath></defs><image href="./assets/animators/originals/anim-pawpatrol.webp" x="0" y="0" width="302" height="560" preserveAspectRatio="none" clip-path="url(#mask-paw)"/></svg></div><div class="prog-copy"><h3>Щенячий патруль</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Щенячий патруль" aria-label="Уточнить дату: Щенячий патруль">Уточнить дату</button></div></article>
-<article class="program actor-card actor-pirates" data-ages="small mid"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="41 47 315 495" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-pirates"><path d="M74 194 L89 170 Q100 149 108 156 L123 172 L131 184 L125 191 L131 208 L144 221 L149 216 L153 220 L158 205 L169 177 L180 164 L187 170 L182 185 L170 198 L158 220 L166 223 L171 243 L168 259 L155 273 L156 300 L166 323 L174 341 L165 364 L151 383 L145 401 L154 409 L152 429 L145 439 L157 450 L161 458 Q145 468 116 459 L113 451 L119 436 L118 417 L123 398 L116 404 L110 413 L105 412 L96 431 L87 447 L80 455 L82 472 Q91 486 82 490 L64 489 Q52 487 53 478 L54 466 L58 449 L55 438 L66 414 L73 403 L82 377 L75 372 L76 359 L85 318 L83 279 L72 273 L68 252 L68 225 L73 216 L80 213 L81 199Z
-M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201 L314 190 L317 173 L320 158 L317 142 L319 135 L313 123 L302 109 L289 99 L278 89 L268 87 L252 71 L262 63 L281 66 L295 81 L307 98 L318 115 L323 118 L334 117 L344 126 L340 139 L336 144 L338 167 L333 190 L325 204 L316 214 L310 232 L298 249 L287 255 L282 281 L280 318 L294 346 L300 380 L306 393 L316 414 L316 434 L297 437 L298 448 L306 472 L310 489 L316 496 L319 514 L308 524 L291 527 L278 520 L279 511 L286 503 L291 491 L284 479 L272 456 L263 441 L249 446 L236 435 L223 429 L216 442 L216 467 L211 474 L214 490 L210 505 L196 509 L185 505 L184 496 L191 482 L196 473 L193 457 L195 432 L183 417 L170 413 L161 392 L161 371 L169 363 L175 352 L186 332 L196 316 L205 308 L218 296 L205 289 L195 271 L196 260 L209 250 L216 233 L225 214Z"/></clipPath></defs><image href="./assets/animators/originals/anim-pirates.webp" x="0" y="0" width="374" height="560" preserveAspectRatio="none" clip-path="url(#mask-pirates)"/></svg></div><div class="prog-copy"><h3>Пираты</h3><p>до 1 часа</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Пираты" aria-label="Уточнить дату: Пираты">Уточнить дату</button></div></article>
-<article class="program actor-card actor-superheroes" data-ages="small mid"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="72 -3 430 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-superheroes"><path d="M0 94 L21 77 L33 74 L32 46 Q30 24 48 22 Q61 18 67 35 L65 60 L61 78 L82 95 L103 77 L116 69 L116 48 Q116 26 132 22 Q146 17 155 25 L150 34 L153 59 L147 71 L165 81 L180 96 L206 96 L212 79 L210 60 Q211 43 226 41 Q244 38 250 51 L251 71 L246 95 L254 102 L276 106 L299 93 L299 81 L296 53 Q296 33 314 32 Q335 28 340 48 L339 68 L336 86 L344 96 L358 108 L377 87 L394 68 L394 39 L396 20 L405 32 L416 32 L424 19 L428 47 L427 71 L442 82 L463 84 L480 65 L477 44 Q480 25 498 22 Q515 18 522 40 L525 57 L541 67 L560 83 V316 H0Z"/></clipPath></defs><image href="./assets/animators/originals/anim-superheroes.webp" x="0" y="0" width="560" height="316" preserveAspectRatio="none" clip-path="url(#mask-superheroes)"/></svg></div><div class="prog-copy"><h3>Супергерои</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Супергерои" aria-label="Уточнить дату: Супергерои">Уточнить дату</button></div></article>
-<article class="program actor-card actor-harry" data-ages="mid big"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="79 124 338 436" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-harry"><path d="M98 341 L107 327 Q119 307 131 293 L141 271 L159 250 L165 231 L181 212 L187 201 L200 197 L197 177 Q192 152 215 147 Q233 142 246 153 L255 162 L251 180 L247 200 L235 216 L244 225 L256 227 Q265 205 287 203 Q306 202 315 215 L330 237 L339 260 L348 279 L354 301 L358 328 L365 346 L379 343 L390 333 Q399 329 404 336 L403 355 L392 366 L386 384 L374 403 L359 413 L348 395 L349 423 L358 476 L369 533 L371 560 H124 L127 534 L130 498 L133 444 L136 392 L126 372 L111 368 L102 363 L92 352Z"/></clipPath></defs><image href="./assets/animators/originals/anim-harry-hermione.webp" x="0" y="0" width="560" height="560" preserveAspectRatio="none" clip-path="url(#mask-harry)"/></svg></div><div class="prog-copy"><h3>Гарри Поттер и Гермиона</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Гарри Поттер и Гермиона" aria-label="Уточнить дату: Гарри Поттер и Гермиона">Уточнить дату</button></div></article>
-<article class="program actor-card actor-gamers" data-ages="mid big"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="50 84 229 446" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-gamers"><path d="M124 165 L133 145 L144 132 L144 114 Q143 97 158 95 Q175 91 188 104 L191 124 L190 134 L202 145 L211 163 L224 173 L242 190 L252 205 L263 215 L264 235 L257 247 L252 267 L246 290 L238 296 L230 319 L223 350 L222 381 L217 412 L208 450 L194 476 L196 489 L190 494 L192 506 Q189 518 175 518 L164 515 L159 507 L160 494 L168 479 L167 474 L172 451 L172 426 L175 392 L175 359 L161 347 L153 363 L145 391 L137 418 L122 452 L111 479 L112 488 L103 492 L99 501 Q85 519 67 518 L62 514 L63 505 L80 488 L83 479 L85 465 L94 450 L100 421 L104 402 L116 375 L122 353 L124 315 L123 298 L111 297 L104 293 L92 280 L84 266 L80 249 L80 230 L86 205 L99 189 L110 178Z"/></clipPath></defs><image href="./assets/animators/originals/anim-gamers.webp" x="0" y="0" width="316" height="560" preserveAspectRatio="none" clip-path="url(#mask-gamers)"/></svg></div><div class="prog-copy"><h3>Геймеры</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Геймеры" aria-label="Уточнить дату: Геймеры">Уточнить дату</button></div></article>
-<article class="program actor-card actor-chemist" data-ages="small mid big"><div class="act-scene"><span class="actor-spark" aria-hidden="true">✦</span><svg class="standee" viewBox="91 76 188 468" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><clipPath id="mask-chemist"><path d="M154 153 L159 142 L159 123 L161 109 Q167 90 183 89 Q199 88 209 101 L207 123 L202 145 L207 153 L227 165 L238 170 L248 192 L254 213 L257 231 L256 246 L249 259 L237 269 L236 284 L237 324 L239 371 L238 402 L246 443 L249 463 L247 476 L254 489 L251 501 L261 507 L268 518 Q271 528 261 528 L246 526 L230 518 L220 510 L215 496 L211 486 L207 471 L204 444 L199 409 L175 407 L171 432 L167 453 L165 474 L160 487 L155 499 L150 506 L151 515 L145 527 Q131 537 119 534 L112 529 L115 514 L121 502 L118 493 L121 483 L124 466 L123 444 L130 410 L127 395 L126 357 L124 322 L125 273 L118 268 L105 255 L103 242 L108 219 L114 198 L121 180 L139 170Z"/></clipPath></defs><image href="./assets/animators/originals/anim-chemist.webp" x="0" y="0" width="372" height="560" preserveAspectRatio="none" clip-path="url(#mask-chemist)"/></svg></div><div class="prog-copy"><h3>Безумный химик</h3><p>до 1 часа</p><strong>от 4 500 ₽</strong><button class="btn compact" type="button" data-order="Безумный химик" aria-label="Уточнить дату: Безумный химик">Уточнить дату</button></div></article></div>
-<div class="rail-actions" data-for="hero-rail"><button class="nudge" type="button" data-way="-1" aria-label="Предыдущие герои">‹</button><a class="btn gold" href="https://nafnafiki.ru/animators.html" data-site-route="animators">Все аниматоры</a><button class="nudge" type="button" data-way="1" aria-label="Следующие герои">›</button></div></section>
+<section class="block shell heroes-catalog" id="heroes"><div class="heading"><p class="kicker">ГЕРОИ И ЦЕНЫ</p><h2>Кого пригласим на день рождения?</h2><p>Выберите любимого героя. Цена указана за программу с аниматором, стоимость выезда уточним по адресу.</p></div>
+<div class="filters catalog-filters" role="group" aria-label="Тематика персонажей"><button class="chip" type="button" data-genre-filter="all" aria-pressed="true">Все</button><button class="chip" type="button" data-genre-filter="cartoon" aria-pressed="false">Мультгерои</button><button class="chip" type="button" data-genre-filter="story" aria-pressed="false">Сказки и приключения</button><button class="chip" type="button" data-genre-filter="gaming" aria-pressed="false">Герои игр</button><button class="chip" type="button" data-genre-filter="party" aria-pressed="false">Ведущие</button></div>
+<p class="catalog-intro" role="status" id="catalog-count">Показано 8 из 17 программ</p>
+<div class="catalog-grid" id="catalog-grid"><article class="character-card tone-banana" data-genre-card="cartoon">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:750;--photo-h:1354;--photo-r:0.553914;--photo-left:-17.06667%;--photo-top:-8.19793%;--photo-allw:136.53333%;--photo-allh:113.44165%"><img src="./assets/animators/transparent/anim-minions-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Миньоны</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Миньоны" aria-label="Уточнить дату: Миньоны">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-rose" data-genre-card="story">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:902;--photo-h:1019;--photo-r:0.885182;--photo-left:-42.01774%;--photo-top:0.00000%;--photo-allw:170.28825%;--photo-allh:100.49068%"><img src="./assets/animators/transparent/anim-barbie-ken-transparent.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Барби и Кен</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Барби и Кен" aria-label="Уточнить дату: Барби и Кен">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-sky" data-genre-card="gaming">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:742;--photo-h:1414;--photo-r:0.524752;--photo-left:-26.81941%;--photo-top:-2.40453%;--photo-allw:146.36119%;--photo-allh:102.40453%"><img src="./assets/animators/transparent/anim-sonic-transparent.webp" width="1086" height="1448" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Соник</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Соник" aria-label="Уточнить дату: Соник">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-mint" data-genre-card="cartoon">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:735;--photo-h:1629;--photo-r:0.451197;--photo-left:-7.75510%;--photo-top:-4.84960%;--photo-allw:125.17007%;--photo-allh:104.84960%"><img src="./assets/animators/transparent/anim-pawpatrol-transparent.webp" width="920" height="1708" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Щенячий патруль</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Щенячий патруль" aria-label="Уточнить дату: Щенячий патруль">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-rose" data-genre-card="cartoon">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:1057;--photo-h:1102;--photo-r:0.959165;--photo-left:-15.79943%;--photo-top:0.00000%;--photo-allw:135.00473%;--photo-allh:100.00000%"><img src="./assets/animators/transparent/anim-mickey-minnie2-transparent.webp" width="1427" height="1102" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Микки и Минни Маус</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Микки и Минни Маус" aria-label="Уточнить дату: Микки и Минни Маус">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-sand" data-genre-card="story">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:820;--photo-h:1292;--photo-r:0.634675;--photo-left:-17.19512%;--photo-top:-12.46130%;--photo-allw:124.87805%;--photo-allh:118.88545%"><img src="./assets/animators/transparent/anim-pirates-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Пираты</h3><p>до 1 часа · 3–10 лет</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Пираты" aria-label="Уточнить дату: Пираты">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-lilac" data-genre-card="story">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:790;--photo-h:1222;--photo-r:0.646481;--photo-left:-23.16456%;--photo-top:-2.61866%;--photo-allw:158.73418%;--photo-allh:102.61866%"><img src="./assets/animators/transparent/anim-superheroes2-transparent.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Супергерои</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Супергерои" aria-label="Уточнить дату: Супергерои">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-banana" data-genre-card="cartoon">
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:962;--photo-h:1160;--photo-r:0.829310;--photo-left:-2.80665%;--photo-top:-17.24138%;--photo-allw:106.44491%;--photo-allh:132.41379%"><img src="./assets/animators/transparent/anim-mimimishki-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Ми‑ми‑мишки</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Ми‑ми‑мишки" aria-label="Уточнить дату: Ми‑ми‑мишки">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-sand" data-genre-card="story" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:924;--photo-h:1254;--photo-r:0.736842;--photo-left:-10.71429%;--photo-top:0.00000%;--photo-allw:135.71429%;--photo-allh:100.00000%"><img src="./assets/animators/transparent/anim-harry-hermione-transparent.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Гарри Поттер и Гермиона</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Гарри Поттер и Гермиона" aria-label="Уточнить дату: Гарри Поттер и Гермиона">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-sand" data-genre-card="cartoon" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:681;--photo-h:1308;--photo-r:0.520642;--photo-left:-22.46696%;--photo-top:-8.40979%;--photo-allw:150.36711%;--photo-allh:117.43119%"><img src="./assets/animators/transparent/anim-lions-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Львята</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Львята" aria-label="Уточнить дату: Львята">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-lilac" data-genre-card="cartoon" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:826;--photo-h:1493;--photo-r:0.553248;--photo-left:-14.89104%;--photo-top:-0.80375%;--photo-allw:126.02906%;--photo-allh:101.20563%"><img src="./assets/animators/transparent/anim-hedgehog-squirrel-transparent.webp" width="1041" height="1511" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Ёжик и Белочка</h3><p>до 1 часа · 1–6 лет</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Ёжик и Белочка" aria-label="Уточнить дату: Ёжик и Белочка">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-mint" data-genre-card="gaming" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:566;--photo-h:1179;--photo-r:0.480068;--photo-left:-43.28622%;--photo-top:-21.20441%;--photo-allw:180.91873%;--photo-allh:130.27990%"><img src="./assets/animators/transparent/anim-gamers-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Геймеры</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Геймеры" aria-label="Уточнить дату: Геймеры">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-sky" data-genre-card="gaming" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:798;--photo-h:994;--photo-r:0.802817;--photo-left:-45.73935%;--photo-top:-2.11268%;--photo-allw:192.48120%;--photo-allh:103.01811%"><img src="./assets/animators/transparent/anim-rainbow-friends-transparent.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Радужные друзья</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Радужные друзья" aria-label="Уточнить дату: Радужные друзья">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-lilac" data-genre-card="gaming" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:852;--photo-h:1373;--photo-r:0.620539;--photo-left:-7.74648%;--photo-top:-3.64166%;--photo-allw:120.18779%;--photo-allh:111.87181%"><img src="./assets/animators/transparent/anim-huggy-kissy-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Хаги Ваги и Киси Миси</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Хаги Ваги и Киси Миси" aria-label="Уточнить дату: Хаги Ваги и Киси Миси">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-mint" data-genre-card="story" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:578;--photo-h:1526;--photo-r:0.378768;--photo-left:-37.19723%;--photo-top:-0.58978%;--photo-allw:177.16263%;--photo-allh:100.58978%"><img src="./assets/animators/transparent/anim-chemist-transparent.webp" width="1024" height="1535" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Безумный химик</h3><p>до 1 часа · 4–10 лет</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Безумный химик" aria-label="Уточнить дату: Безумный химик">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-banana" data-genre-card="party" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:897;--photo-h:1602;--photo-r:0.559925;--photo-left:-4.79376%;--photo-top:-1.31086%;--photo-allw:104.79376%;--photo-allh:104.43196%"><img src="./assets/animators/transparent/anim-clowns-transparent.webp" width="940" height="1673" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Клоуны</h3><p>до 1 часа · 1–7 лет</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Клоуны" aria-label="Уточнить дату: Клоуны">Уточнить дату</button></div>
+</article>
+<article class="character-card tone-rose" data-genre-card="party" hidden>
+ <div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:620;--photo-h:1490;--photo-r:0.416107;--photo-left:-37.58065%;--photo-top:-3.22148%;--photo-allw:164.67742%;--photo-allh:103.35570%"><img src="./assets/animators/transparent/anim-modern-hosts-transparent.webp" width="1021" height="1540" alt="" loading="lazy" decoding="async"></span></div>
+ <div class="character-copy"><h3>Современные ведущие</h3><p>1 час</p><strong>от 4 500 ₽</strong><button class="btn" type="button" data-order="Современные ведущие" aria-label="Уточнить дату: Современные ведущие">Уточнить дату</button></div>
+</article></div>
+<div class="catalog-controls"><button class="btn gold" type="button" id="catalog-expand" aria-expanded="false" aria-controls="catalog-grid">Показать ещё 9</button><button class="btn ghost" type="button" data-order="">Помогите выбрать героя</button></div></section>
 <section id="packages" class="island tariffs block"><div class="shell"><div class="heading"><p class="kicker">Готовые решения</p><h2>Готовые пакеты для праздника в Адлере</h2><p>Сравните, что входит в каждый пакет. Условия выезда уточним по адресу.</p></div>
 <div class="pricing">
 <article class="pack"><h3>Стандарт</h3><ul><li>1 аниматор на 2 часа</li><li>Игры, реквизит и музыка</li><li>Аквагрим и фигуры из шаров</li><li>Поздравление и вынос торта</li></ul><strong class="sum">10 990 ₽</strong><button type="button" class="btn gold" data-order="Стандарт">Выбрать пакет</button></article>
@@ -488,13 +606,15 @@ M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201
 <article class="program" data-ages="mid big"><img src="./assets/media/images/show-bumblebee.webp" width="380" height="500" alt="Трансформеры: Миссия Бамблби" loading="lazy" decoding="async"><div class="prog-copy"><h3>Трансформеры: Миссия Бамблби</h3><p>1 час · от 4 лет</p><strong>11 000 ₽</strong><button class="btn compact" type="button" data-order="Трансформеры: Миссия Бамблби" aria-label="Уточнить дату: Трансформеры: Миссия Бамблби">Уточнить дату</button></div></article></div><div class="rail-actions" data-for="show-rail"><button class="nudge" type="button" data-way="-1" aria-label="Предыдущие шоу">‹</button><a class="btn gold" href="https://nafnafiki.ru/shows.html" data-site-route="shows">Все шоу-программы</a><button class="nudge" type="button" data-way="1" aria-label="Следующие шоу">›</button></div><div class="mid" id="show-reset" hidden><button type="button" class="btn edge compact">Сбросить возраст</button></div>
 </div></section>
 <div class="ribbon adler-ribbon" id="tape-adler"><div class="flow" aria-hidden="true"><span><b>Нафнафики</b><i>✦</i> День рождения в Адлере<i>✦</i> На вашей площадке<i>✦</i> Игры, шоу и квесты<i>✦</i> <b>Нафнафики</b><i>✦</i> День рождения в Адлере<i>✦</i> На вашей площадке<i>✦</i> Игры, шоу и квесты<i>✦</i> </span><span><b>Нафнафики</b><i>✦</i> День рождения в Адлере<i>✦</i> На вашей площадке<i>✦</i> Игры, шоу и квесты<i>✦</i> <b>Нафнафики</b><i>✦</i> День рождения в Адлере<i>✦</i> На вашей площадке<i>✦</i> Игры, шоу и квесты<i>✦</i> </span></div><button type="button" data-pause aria-pressed="false" aria-label="Остановить бегущую ленту">Ⅱ</button></div>
-<section class="block shell" id="gallery"><div class="heading"><p class="kicker">Идеи оформления</p><h2>Как может выглядеть ваш праздник</h2><p>Примеры программ и оформления «Нафнафиков».</p></div>
-<div class="rail" id="gallery-rail" aria-label="Фотогалерея" tabindex="0"><a class="shot" href="./assets/animators/originals/anim-pirates.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото: Пиратская программа"><img src="./assets/animators/originals/anim-pirates.webp" width="380" height="500" loading="lazy" alt="Пиратская программа"><span class="media-tag">Пиратская программа</span></a>
-<a class="shot" href="./assets/media/images/show-bubbles.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото: Шоу мыльных пузырей"><img src="./assets/media/images/show-bubbles.webp" width="380" height="500" loading="lazy" alt="Шоу мыльных пузырей"><span class="media-tag">Шоу мыльных пузырей</span></a>
-<a class="shot" href="./assets/media/images/cat-decor.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото: Праздничное оформление"><img src="./assets/media/images/cat-decor.webp" width="380" height="500" loading="lazy" alt="Праздничное оформление"><span class="media-tag">Праздничное оформление</span></a>
-<a class="shot" href="./assets/media/images/cat-masters.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото: Творческие мастер-классы"><img src="./assets/media/images/cat-masters.webp" width="380" height="500" loading="lazy" alt="Творческие мастер-классы"><span class="media-tag">Творческие мастер-классы</span></a>
-<a class="shot" href="./assets/animators/originals/anim-superheroes.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото: Костюмы супергероев"><img src="./assets/animators/originals/anim-superheroes.webp" width="380" height="500" loading="lazy" alt="Костюмы супергероев"><span class="media-tag">Костюмы супергероев</span></a>
-<a class="shot" href="./assets/media/images/show-paper.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть фото: Бумажное шоу"><img src="./assets/media/images/show-paper.webp" width="380" height="500" loading="lazy" alt="Бумажное шоу"><span class="media-tag">Бумажное шоу</span></a></div><div class="rail-actions" data-for="gallery-rail"><button class="nudge" type="button" data-way="-1" aria-label="Предыдущие фотографии">‹</button><button class="btn gold" type="button" data-order="">Обсудить свою идею</button><button class="nudge" type="button" data-way="1" aria-label="Следующие фотографии">›</button></div>
+<section class="block shell costume-gallery" id="gallery"><div class="heading"><p class="kicker">НАШИ КОСТЮМЫ</p><h2>Ещё несколько образов</h2><p>Откройте фото, чтобы рассмотреть костюм ближе.</p></div>
+<div class="rail" id="gallery-rail" aria-label="Костюмы крупным планом" tabindex="0">
+<a class="costume-alt tone-lilac" href="./assets/animators/transparent/anim-hedgehog-squirrel2-transparent.webp" target="_blank" rel="noopener noreferrer" aria-label="Рассмотреть: Ёжик"><div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:469;--photo-h:1318;--photo-r:0.355842;--photo-left:-73.34755%;--photo-top:-2.95903%;--photo-allw:239.01919%;--photo-allh:106.44917%"><img src="./assets/animators/transparent/anim-hedgehog-squirrel2-transparent.webp" width="1121" height="1403" alt="" loading="lazy" decoding="async"></span></div><span class="gallery-label">Ёжик</span></a>
+<a class="costume-alt tone-rose" href="./assets/animators/transparent/anim-ladybug-catnoir-transparent.webp" target="_blank" rel="noopener noreferrer" aria-label="Рассмотреть: Леди Баг и Супер-Кот"><div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:984;--photo-h:1329;--photo-r:0.740406;--photo-left:-4.06504%;--photo-top:-6.84725%;--photo-allw:104.06504%;--photo-allh:115.57562%"><img src="./assets/animators/transparent/anim-ladybug-catnoir-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div><span class="gallery-label">Леди Баг и Супер-Кот</span></a>
+<a class="costume-alt tone-sand" href="./assets/animators/transparent/anim-lions2-transparent.webp" target="_blank" rel="noopener noreferrer" aria-label="Рассмотреть: Львята"><div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:821;--photo-h:1331;--photo-r:0.616829;--photo-left:-7.42996%;--photo-top:-8.03907%;--photo-allw:124.72594%;--photo-allh:115.40195%"><img src="./assets/animators/transparent/anim-lions2-transparent.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async"></span></div><span class="gallery-label">Львята</span></a>
+<a class="costume-alt tone-sky" href="./assets/animators/transparent/anim-superheroes3-transparent.webp" target="_blank" rel="noopener noreferrer" aria-label="Рассмотреть: Человек-паук"><div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:1159;--photo-h:1319;--photo-r:0.878696;--photo-left:-1.03538%;--photo-top:-0.75815%;--photo-allw:101.72563%;--photo-allh:101.13723%"><img src="./assets/animators/transparent/anim-superheroes3-transparent.webp" width="1179" height="1334" alt="" loading="lazy" decoding="async"></span></div><span class="gallery-label">Человек-паук</span></a>
+<a class="costume-alt tone-banana" href="./assets/animators/transparent/anim-clowns2-transparent.webp" target="_blank" rel="noopener noreferrer" aria-label="Рассмотреть: Клоуны"><div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:713;--photo-h:1669;--photo-r:0.427202;--photo-left:-17.95231%;--photo-top:-0.23966%;--photo-allw:131.83731%;--photo-allh:100.23966%"><img src="./assets/animators/transparent/anim-clowns2-transparent.webp" width="940" height="1673" alt="" loading="lazy" decoding="async"></span></div><span class="gallery-label">Клоуны</span></a>
+<a class="costume-alt tone-mint" href="./assets/animators/transparent/anim-modern-hosts2-transparent.webp" target="_blank" rel="noopener noreferrer" aria-label="Рассмотреть: Современные ведущие"><div class="character-art"><span class="art-spark" aria-hidden="true">✦</span><span class="photo-frame" style="--photo-w:419;--photo-h:1270;--photo-r:0.329921;--photo-left:-71.83771%;--photo-top:-13.54331%;--photo-allw:243.67542%;--photo-allh:121.25984%"><img src="./assets/animators/transparent/anim-modern-hosts2-transparent.webp" width="1021" height="1540" alt="" loading="lazy" decoding="async"></span></div><span class="gallery-label">Современные ведущие</span></a>
+</div><div class="rail-actions" data-for="gallery-rail"><button class="nudge" type="button" data-way="-1" aria-label="Предыдущие фотографии">‹</button><a class="btn gold" href="#heroes">К выбору героя</a><button class="nudge" type="button" data-way="1" aria-label="Следующие фотографии">›</button></div>
 </section>
 <section class="island inset review-wall block" id="reviews"><div class="shell">
 <div class="review-head"><div class="heading"><p class="kicker">Яндекс Карты · Авито · Видео</p><h2>Что говорят о нас семьи</h2><p>Отзывы о «Нафнафиках»: нажмите на карточку, чтобы прочитать оригинал или посмотреть видео.</p><p class="review-autotext" id="review-autotext">Карусель отзывов</p></div>
@@ -515,7 +635,7 @@ M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201
 <section class="island request inset block" id="request"><div class="shell request-row">
  <div class="request-copy"><p class="kicker">РАССЧИТАЕМ ВЫЕЗД ПО АДЛЕРУ</p><h2>Когда и куда приехать?</h2><p>Дата и район помогут уточнить, свободен ли герой и сколько будет стоить праздник. Если героя ещё не выбрали, так и оставьте.</p></div>
  <form class="sample-form" id="regional-form" method="dialog" autocomplete="off">
- <label>Программа<select id="regional-program"><option value="">Помогите подобрать</option><optgroup label="Герои"><option>Щенячий патруль</option><option>Пираты</option><option>Супергерои</option><option>Гарри Поттер и Гермиона</option><option>Геймеры</option><option>Безумный химик</option></optgroup><optgroup label="Пакеты"><option>Стандарт</option><option>Супер</option><option>Мега Пати</option></optgroup><optgroup label="Шоу"><option>Шоу мыльных пузырей</option><option>Бумажное шоу</option><option>Крио-шоу</option><option>Школа мини-фокусов</option><option>Трансформеры: Миссия Бамблби</option></optgroup></select></label>
+ <label>Программа<select id="regional-program"><option value="">Помогите подобрать</option><optgroup label="Герои"><option>Миньоны</option><option>Барби и Кен</option><option>Соник</option><option>Щенячий патруль</option><option>Микки и Минни Маус</option><option>Пираты</option><option>Супергерои</option><option>Ми‑ми‑мишки</option><option>Гарри Поттер и Гермиона</option><option>Львята</option><option>Ёжик и Белочка</option><option>Геймеры</option><option>Радужные друзья</option><option>Хаги Ваги и Киси Миси</option><option>Безумный химик</option><option>Клоуны</option><option>Современные ведущие</option></optgroup><optgroup label="Пакеты"><option>Стандарт</option><option>Супер</option><option>Мега Пати</option></optgroup><optgroup label="Шоу"><option>Шоу мыльных пузырей</option><option>Бумажное шоу</option><option>Крио-шоу</option><option>Школа мини-фокусов</option><option>Трансформеры: Миссия Бамблби</option></optgroup></select></label>
  <div class="adler-form-row"><label>Дата праздника <input id="regional-date" type="date"></label><label>Район или площадка <input id="regional-area" type="text" maxlength="125" placeholder="Например, Блиново"></label></div>
  <label>Телефон <input type="tel" inputmode="tel" placeholder="+7 999 000-00-00" maxlength="24" autocomplete="off" required></label>
  <small class="adler-form-lead">Тестовый макет: используйте вымышленные данные. Запрос не сохраняется и не отправляется.</small>
@@ -653,12 +773,33 @@ for(const wrap of rails){
  rail.addEventListener("scroll",set,{passive:true});window.addEventListener("resize",set);
  rail.grow=set;set();
 }
-function filter(age){
- document.querySelectorAll("[data-age]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.age===age));
- const el=$("hero-rail");el.querySelectorAll("[data-ages]").forEach(c=>c.hidden=age!=="all"&&!c.dataset.ages.split(" ").includes(age));
- el.scrollTo({left:0,behavior:"instant"});el.grow();
+const genreButtons=[...document.querySelectorAll("[data-genre-filter]")];
+const genreCards=[...document.querySelectorAll("#catalog-grid [data-genre-card]")];
+const expandCatalog=$("catalog-expand");
+const countCatalog=$("catalog-count");
+const firstCatalog=8;
+let currentGenre="all", showFullCatalog=false;
+function refreshCatalog(){
+ const matches=genreCards.filter(c=>currentGenre==="all"||c.dataset.genreCard===currentGenre);
+ const visible=(currentGenre==="all"&&!showFullCatalog)?matches.slice(0,firstCatalog):matches;
+ genreButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.genreFilter===currentGenre)));
+ genreCards.forEach(c=>c.hidden=!visible.includes(c));
+ countCatalog.textContent=currentGenre==="all"?"Показано "+visible.length+" из "+matches.length+" программ":"Программ в подборке: "+matches.length;
+ expandCatalog.hidden=currentGenre!=="all"||matches.length<=firstCatalog;
+ expandCatalog.setAttribute("aria-expanded",String(showFullCatalog));
+ expandCatalog.textContent=showFullCatalog?"Свернуть каталог":"Показать ещё "+Math.max(0,matches.length-firstCatalog);
 }
-document.querySelectorAll("[data-age]").forEach(b=>b.addEventListener("click",()=>filter(b.dataset.age)));
+genreButtons.forEach(b=>b.addEventListener("click",()=>{
+ currentGenre=b.dataset.genreFilter;showFullCatalog=false;refreshCatalog();
+}));
+expandCatalog.addEventListener("click",()=>{
+ showFullCatalog=!showFullCatalog;refreshCatalog();
+ if(!showFullCatalog){
+  $("heroes").scrollIntoView({block:"start",behavior:"instant"});
+  genreButtons.find(b=>b.dataset.genreFilter==="all")?.focus({preventScroll:true});
+ }
+});
+refreshCatalog();
 for(const el of document.querySelectorAll("[data-pause]")){
  const box=el.closest(".ribbon");
  el.hidden=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -847,7 +988,7 @@ if("IntersectionObserver" in window){
  const entrances=[
   [".hero-copy > .kicker,.hero-copy > .hero-guarantee","up",38],[".hero .cast","picture",70],[".tile-row > a","zoom",67],
   ["main .heading,main .faq > div:first-child,.legal","up",0],
-  [".filters,.rail-actions,.show-reset","up",0],[".program","up",55],
+  [".filters,.rail-actions,.show-reset","up",0],[".program,.character-card","up",42],
   [".icon-list > li","zoom",63],[".pack","zoom",96],[".quiz-copy,.quest-copy,.request-copy","left",0],
   [".chooser,.quest img,.request .sample-form,.team-grid > img","picture",0],
   [".cinema .video,.extra-card,.place","zoom",70],["#gallery-rail > *","up",57],
@@ -939,5 +1080,5 @@ if("IntersectionObserver" in window){
 })();
 
 </script>
-<noscript><p class="shell">Чтобы обсудить праздник, <a href="tel:+79098261926">позвоните в агентство</a>. Пробная форма не отправляет сообщения.</p></noscript>
+<noscript><style>.regional .catalog-grid .character-card[hidden]{display:flex!important}.catalog-filters,.catalog-intro,#catalog-expand{display:none!important}</style><p class="shell">Чтобы обсудить праздник, <a href="tel:+79098261926">позвоните в агентство</a>. Пробная форма не отправляет сообщения.</p></noscript>
 </body></html>
