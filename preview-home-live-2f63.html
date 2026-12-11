@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-palette="sunset"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-home-emerald-v2"><meta name="theme-color" content="#06382c">
+<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-home-emerald-v3"><meta name="theme-color" content="#003e24">
 <meta name="description" content="Нафнафики: детские праздники в Сочи, аниматоры, шоу, квесты и оформление. Цены, программы и отзывы родителей.">
 <title>Нафнафики — детские праздники в Сочи</title><link rel="icon" href="/images/logo-banner.webp">
 <style>
@@ -173,22 +173,22 @@ html{overflow-x:clip}
  --hero-ink:#f7fff8;--hero-accent:#c2f6d5;
  background:var(--forest);color:var(--hero-ink);
 }
-.hero[data-green=malachite]{--forest:#032f25;--deep:#07543c;--rim:#117858;--shine:#70bc71}
-.hero[data-green=bottle]{--forest:#122b23;--deep:#1b4434;--rim:#315f49;--shine:#88a578;--hero-accent:#d9f3c7}
-.hero[data-green=jade]{--forest:#074638;--deep:#086757;--rim:#0f866a;--shine:#7dcc9f;--hero-accent:#d2f9e3}
+.hero[data-green=emerald],.palette-option[data-green=emerald]{--forest:#003e24;--deep:#005631;--rim:#00774a;--shine:#1cba68}
+.hero[data-green=malachite],.palette-option[data-green=malachite]{--forest:#003e0a;--deep:#005315;--rim:#037126;--shine:#29bd4b}
+.hero[data-green=lagoon],.palette-option[data-green=lagoon]{--forest:#003e34;--deep:#00554a;--rim:#007460;--shine:#21bca1}
+.hero[data-green=classic],.palette-option[data-green=classic]{--forest:#06382c;--deep:#06483a;--rim:#0a684f;--shine:#49b887}
 .hero::before{background:radial-gradient(ellipse at 76% 57%,var(--shine) 0%,transparent 55%),linear-gradient(112deg,var(--forest) 16%,var(--deep) 56%,var(--rim))}
+.hero:not([data-green=classic])::before{background:radial-gradient(ellipse at 77% 66%,var(--shine) 0%,var(--rim) 29%,transparent 59%),linear-gradient(112deg,var(--forest) 0%,var(--deep) 46%,var(--rim) 100%)}
 .hero.copy-op h1,.hero-copy h1{color:var(--hero-ink)}
 .hero-copy h1 span{color:var(--hero-accent)}
 .hero .nav a,.hero .tel{color:var(--hero-ink)}
 .hero .nav a.btn,.hero .head-contact .btn{color:#183d32}
 .hero .mobile-menu summary,.hero .mobile-menu nav{color:#183d32}
-.palette-option[data-green=emerald] i{background:linear-gradient(105deg,#06382c,#0a684f,#49b887)}
-.palette-option[data-green=malachite] i{background:linear-gradient(105deg,#032f25,#117858,#70bc71)}
-.palette-option[data-green=bottle] i{background:linear-gradient(105deg,#122b23,#315f49,#88a578)}
-.palette-option[data-green=jade] i{background:linear-gradient(105deg,#074638,#0f866a,#7dcc9f)}
+.palette-option[data-green] i{background:linear-gradient(105deg,var(--forest),var(--rim),var(--shine))}
 .tool-panel .palette-help{font-size:.875rem;color:#624e68;line-height:1.35}
 @media (max-width:720px){
  .hero::before{background:radial-gradient(ellipse at 71% 75%,var(--shine) 0%,transparent 45%),linear-gradient(155deg,var(--forest) 22%,var(--deep) 61%,var(--rim))}
+ .hero:not([data-green=classic])::before{background:radial-gradient(ellipse at 64% 77%,var(--shine) 0%,var(--rim) 30%,transparent 57%),linear-gradient(155deg,var(--forest) 0%,var(--deep) 54%,var(--rim) 100%)}
  .hero .mobile-menu summary{background:#fffaf0;color:#163d34}
  .hero .head-row{padding-right:calc(var(--g) + 52px)}
 }
@@ -388,7 +388,7 @@ M220 213 L226 199 L223 190 L239 171 L258 168 L272 176 L282 191 L297 192 L308 201
 </div></footer>
 <button class="floating btn gold" type="button" data-order="" id="floating" hidden>Обсудить праздник</button>
 <details class="motion-toolbar" hidden><summary><span class="palette-icon" aria-hidden="true"></span>Палитра</summary>
-<div class="tool-panel"><fieldset><legend>Цвет первого экрана</legend><button class="palette-option" type="button" data-green="emerald" aria-pressed="true"><i aria-hidden="true"></i>Глубокий изумруд</button><button class="palette-option" type="button" data-green="malachite" aria-pressed="false"><i aria-hidden="true"></i>Малахит</button><button class="palette-option" type="button" data-green="bottle" aria-pressed="false"><i aria-hidden="true"></i>Бутылочный зелёный</button><button class="palette-option" type="button" data-green="jade" aria-pressed="false"><i aria-hidden="true"></i>Морской нефрит</button></fieldset><small class="palette-help">Ниже остаётся «Сочинский закат».</small><button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true">Анимация включена</button><small id="reduce-label" hidden>На устройстве включено уменьшение движения.</small></div></details>
+<div class="tool-panel"><fieldset><legend>Цвет первого экрана</legend><button class="palette-option" type="button" data-green="emerald" aria-pressed="true"><i aria-hidden="true"></i>Сочный изумруд</button><button class="palette-option" type="button" data-green="malachite" aria-pressed="false"><i aria-hidden="true"></i>Яркий малахит</button><button class="palette-option" type="button" data-green="lagoon" aria-pressed="false"><i aria-hidden="true"></i>Зелёная лагуна</button><button class="palette-option" type="button" data-green="classic" aria-pressed="false"><i aria-hidden="true"></i>Прежний изумруд</button></fieldset><small class="palette-help">Ниже остаётся «Сочинский закат».</small><button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true">Анимация включена</button><small id="reduce-label" hidden>На устройстве включено уменьшение движения.</small></div></details>
 <button type="button" class="preview-menu-trigger" data-preview-menu aria-expanded="false" aria-haspopup="dialog" aria-controls="site-menu" aria-label="Открыть меню" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <dialog class="menu-sheet" id="site-menu" aria-label="Меню «Нафнафиков»">
  <div class="menu-top"><a class="brand" href="#top" aria-label="На главную"><img src="/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a><button type="button" class="x menu-close" aria-label="Закрыть меню">×</button></div>
@@ -491,7 +491,7 @@ if("IntersectionObserver" in window){
  const allow=()=>!pausedAll&&!mq.matches;
  const paletteButtons=[...document.querySelectorAll(".palette-option[data-green]")];
  const theme=document.querySelector("meta[name=theme-color]");
- const shades={emerald:"#06382c",malachite:"#032f25",bottle:"#122b23",jade:"#074638"};
+ const shades={"emerald":"#003e24","malachite":"#003e0a","lagoon":"#003e34","classic":"#06382c"};
  const choose=name=>{
   if(!Object.prototype.hasOwnProperty.call(shades,name))return;
   hero.dataset.green=name;
