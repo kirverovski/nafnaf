@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fff9ee">
+<title>Редактор парада героев | Нафнафики</title>
+<meta name="description" content="Соберите композицию из фотографий костюмов: положение, масштаб, наклон, слои и экспорт PNG.">
+<link rel="canonical" href="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/costume-editor.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Редактор парада героев · Нафнафики">
+<meta property="og:description" content="Соберите свой первый экран из реальных фотографий костюмов.">
+<meta property="og:url" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/costume-editor.html">
+<meta property="og:image" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/assets/animators/originals/anim-superheroes.webp">
+<link rel="stylesheet" href="./costume-editor.css?v=1">
+<script defer src="./costume-editor-catalog.js?v=1"></script><script defer src="./costume-editor-model.js?v=1"></script><script defer src="./costume-editor.js?v=1"></script>
+</head>
+<body><a class="skip" href="#studio">К редактору</a>
+<header class="shell top"><a class="logo" href="./" aria-label="Нафнафики"><img src="./assets/media/images/logo-banner.webp" width="677" height="199" alt="Нафнафики Сочи"></a><nav aria-label="Макеты"><a href="./hero-costumes.html?v=15#minions">Готовые парады</a><a href="./rayony.html">Посадочные</a></nav></header>
+<main class="shell">
+<div class="intro"><p class="kicker"><span aria-hidden="true">✦</span> НАФНАФИКИ · СТУДИЯ</p><h1>Собери парад героев</h1><p>Поставь любимых персонажей в кадр: передвинь, увеличь и реши, кто будет на переднем плане.</p></div>
+<div class="workbench" id="studio">
+<section class="stage-card" aria-labelledby="stage-title">
+<div class="stage-header"><div><p class="kicker">СЦЕНА</p><h2 id="stage-title">Первый экран</h2></div>
+<div class="stage-tools"><button class="utility" id="undo" type="button" aria-label="Отменить последнее изменение" title="Отменить" disabled>↶</button><button class="utility" id="redo" type="button" aria-label="Вернуть изменение" title="Вернуть" disabled>↷</button><button class="utility" type="button" id="load-example">Пример</button><button class="utility" type="button" id="clear" disabled>Очистить</button></div></div>
+<div class="canvas-wrap" id="stage-wrap"><canvas id="canvas" width="1520" height="1100" tabindex="0" aria-label="Холст: выбери и перетащи героя; стрелки на клавиатуре перемещают выбранный слой" aria-describedby="canvas-help">Для редактора нужен браузер с поддержкой холста.</canvas>
+<div class="canvas-empty" id="stage-empty" hidden><span aria-hidden="true">✦</span><strong>Сцена свободна</strong><small>Добавь персонажа из каталога.</small></div></div>
+<div class="stage-info"><p id="canvas-help">Перетаскивай одним пальцем. Два пальца меняют размер выбранного героя. Точные значения в настройке.</p><span id="stage-layer-count">0 слоёв</span></div>
+<div class="export-row"><button type="button" class="button primary" id="export-png" disabled>Скачать PNG</button><label class="inline"><input type="checkbox" id="transparent-export" checked> Без фона</label><span class="resolution">1520 × 1100</span></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="panel-title">
+<h2 class="sr" id="panel-title">Инструменты сцены</h2>
+<div class="panel-tabs" role="group" aria-label="Разделы редактора">
+<button type="button" data-tab="catalog" aria-pressed="true" aria-controls="catalog">Герои</button>
+<button type="button" data-tab="inspector" aria-pressed="false" aria-controls="inspector">Настройка</button>
+<button type="button" data-tab="layers" aria-pressed="false" aria-controls="layers">Слои <span id="tab-layer-count">0</span></button>
+</div>
+<div class="panel-content" id="catalog">
+<div class="catalog-head"><label class="sr" for="find">Найти фото по названию</label><input id="find" type="search" placeholder="Например, Миньоны" autocomplete="off"><label class="button upload">Своё фото<input type="file" id="add-image" accept="image/png,image/webp,image/jpeg" aria-label="Добавить своё фото"></label></div>
+<p class="hint" id="catalog-hint"></p><div id="results" class="catalog-grid"></div>
+<p class="hint">Своё фото не отправляется. Для чистого контура выбирай PNG или WebP с прозрачным фоном.</p>
+</div>
+<div class="panel-content" id="inspector" hidden>
+<label class="field">Фон сцены<select id="backdrop"></select></label>
+<p id="selection-empty" class="empty-message">Выбери персонажа на сцене или в списке слоёв.</p>
+<div id="active-tools" hidden>
+<div class="selected"><span class="kicker">ВЫБРАННЫЙ СЛОЙ</span><h3 id="active-name"></h3></div>
+<label class="field" id="angle-picker">Фото костюма<select id="photo"></select></label>
+<p class="hint" id="angle-help">Ракурс зависит от фото. Наклон ниже поворачивает снимок в плоскости экрана.</p>
+<label class="range-field" for="scale"><span>Размер</span><output id="scale-val">50%</output></label><input id="scale" type="range" min="7" max="170" step="1">
+<label class="range-field" for="rotation"><span>Наклон</span><output id="rotation-val">0°</output></label><input id="rotation" type="range" min="-180" max="180" step="1">
+<details class="precise"><summary>Точное положение</summary><div class="columns"><label class="field">По горизонтали, %<input id="pos-x" type="number" step="1" min="-100" max="200"></label><label class="field">По вертикали, %<input id="pos-y" type="number" step="1" min="-100" max="200"></label></div></details>
+<div class="controls"><button type="button" class="small" id="flip" aria-pressed="false">Отразить</button><button type="button" class="small" id="up">Выше</button><button type="button" class="small" id="down">Ниже</button><button type="button" class="small" id="duplicate">Копировать слой</button><button type="button" class="small danger" id="remove">Убрать</button></div>
+</div>
+</div>
+<div class="panel-content" id="layers" hidden><p class="hint">Верхняя строка ближе всего к зрителю. Выбери слой, чтобы менять размер и наклон.</p><ol id="layer-list" class="layer-list"></ol><p id="layer-empty" class="empty-message">Слоёв пока нет.</p></div>
+</section>
+</div>
+<section class="workspace-card" aria-labelledby="project-title"><div><p class="kicker">ПРОЕКТ</p><h2 id="project-title">Продолжи с того же места</h2><p>Черновик сохраняется в этом браузере. Чтобы перенести его или вернуться к нему позже, скачай редактируемый проект.</p></div><div class="project-actions"><button class="button secondary" type="button" id="save-project">Сохранить проект</button><label class="button upload secondary">Открыть проект<input type="file" accept=".json,application/json" id="open-project" aria-label="Открыть сохранённый проект"></label></div></section>
+</main><footer class="shell foot"><span>Нафнафики · редактор первого экрана</span><a href="./hero-costumes.html?v=15#minions">Сравнить парады</a></footer>
+<dialog id="png-dialog" aria-labelledby="png-title"><div class="dialog-body"><div class="dialog-head"><h2 id="png-title">Композиция в PNG</h2><button class="utility" type="button" id="close-png" aria-label="Закрыть">×</button></div><img id="png-preview" alt="Готовая композиция"><p class="hint">На iPhone можно удержать картинку и сохранить её.</p><a id="download" class="button primary" download="nafnafiki-parade.png">Скачать файл</a></div></dialog>
+</body></html>

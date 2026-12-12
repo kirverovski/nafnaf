@@ -1,0 +1,10 @@
+"use strict";
+const a=require("node:assert/strict");const M=require(require("node:fs").existsSync(require("node:path").join(__dirname,"costume-editor-model.js"))?"./costume-editor-model":"../costume-editor-model");
+const A=M.layer({asset:"sonic",x:200,y:90,w:300,angle:90});
+a.ok(Math.abs(M.toLocal(A,{x:200,y:120}).x-30)<1e-6);
+a.ok(Math.abs(M.toLocal({...A,flip:true},{x:200,y:120}).x+30)<1e-6);
+const test=[1,2,3];a.ok(M.reorder(test,0,1));a.deepEqual(test,[2,1,3]);a.equal(M.reorder(test,0,-1),false);
+const p=M.project({version:1,bg:"untrusted",layers:[A,{...A,x:99999,w:-50},{asset:"not-allowed"}]},x=>x==="sonic");
+a.equal(p.bg,"violet");a.equal(p.layers.length,2);a.equal(p.layers[1].x,1520);a.equal(p.layers[1].w,760*.07);a.notEqual(p.layers[0].id,p.layers[1].id);
+a.equal(M.project(JSON.parse(JSON.stringify(p)),()=>true).layers[0].asset,"sonic");
+console.log("Passed geometry, rotation, flip, stacking, import normalization and project round-trip.");
