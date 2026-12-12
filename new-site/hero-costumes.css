@@ -23,8 +23,8 @@
 .parade-glow{position:absolute;z-index:-1;inset:8% 7% 0;background:radial-gradient(ellipse at 50% 45%,#fff5b9 0%,#ffb9efbf 25%,#e487ff12 65%,transparent 77%);border-radius:50%}
 .parade::before{content:"";position:absolute;inset:12% 11% 1%;border:2px solid #fff3f185;border-radius:68% 71% 53% 55%;rotate:-11deg;box-shadow:0 0 0 10px #fff3f12c}
 .parade .pose{position:absolute;bottom:0}
-.parade .left-back{left:8%;width:35%;height:74%;z-index:1;rotate:-6deg;bottom:8%}
-.parade .right-back{right:12%;width:23%;height:72%;z-index:1;rotate:7deg;bottom:9%}
+.parade .left-back{left:8%;width:35%;height:74%;z-index:1;rotate:-6deg;bottom:13%}
+.parade .right-back{right:12%;width:23%;height:72%;z-index:1;rotate:7deg;bottom:19%}
 .parade .left-front{left:-2%;width:33%;height:59%;z-index:2;rotate:-10deg;bottom:-4%}
 .parade .right-front{right:-2%;width:48%;height:57%;z-index:2;rotate:7deg;bottom:-4%}
 .parade .parade-star{left:22%;width:55%;height:91%;z-index:3;bottom:-5%}
@@ -61,7 +61,7 @@
 .reference-foot nav{display:grid;gap:2px 6px}
 .reference-foot nav a{min-height:44px;display:flex;align-items:center;text-underline-offset:.2em;font-weight:760}
 .costumes-reference .foot{margin-bottom:22px}
-@media(min-width:741px) and (prefers-reduced-motion:no-preference){.costume-scene:not([hidden]) .pose,.focus-actor:not([hidden]){animation:appear-cast .36s ease-out both}@keyframes appear-cast{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}}
+@media(min-width:741px) and (prefers-reduced-motion:no-preference){.costume-scene:not([hidden]) .pose,.focus-actor:not([hidden]){animation:appear-cast .36s ease-out both}@keyframes appear-cast{from{translate:0 7px}to{translate:0 0}}}
 @media(max-width:740px){
  .comparison-heading h1{font-size:clamp(2.1rem,9vw,3.8rem)}
  .layout-switcher{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin-inline:-3px;padding:3px 4px;scroll-padding-inline:6px}
