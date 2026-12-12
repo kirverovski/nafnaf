@@ -9,8 +9,8 @@
 <meta property="og:description" content="Соберите свой первый экран из реальных фотографий костюмов.">
 <meta property="og:url" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/costume-editor.html">
 <meta property="og:image" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/assets/animators/originals/anim-superheroes.webp">
-<link rel="stylesheet" href="./costume-editor.css?v=3">
-<script defer src="./costume-editor-catalog.js?v=1"></script><script defer src="./costume-editor-model.js?v=3"></script><script defer src="./costume-editor.js?v=3"></script>
+<link rel="stylesheet" href="./costume-editor.css?v=4">
+<script defer src="./costume-editor-catalog.js?v=1"></script><script defer src="./costume-editor-model.js?v=3"></script><script defer src="./costume-editor.js?v=4"></script>
 </head>
 <body><a class="skip" href="#studio">К редактору</a>
 <header class="shell top"><a class="logo" href="./" aria-label="Нафнафики"><img src="./assets/media/images/logo-banner.webp" width="677" height="199" alt="Нафнафики Сочи"></a><nav aria-label="Макеты"><a href="./hero-costumes.html?v=15#minions">Готовые парады</a><a href="./rayony.html">Посадочные</a></nav></header>
@@ -31,8 +31,9 @@
 <div class="stage-viewport" id="stage-viewport">
 <div class="stage-scroll"><button class="small" type="button" aria-pressed="false" id="scroll-mode">Прокрутка</button></div>
 <div class="canvas-wrap" id="stage-wrap"><canvas id="canvas" width="840" height="984" tabindex="0" aria-label="Холст: выбери и перетащи героя; стрелки на клавиатуре перемещают выбранный слой" aria-describedby="canvas-help">Для редактора нужен браузер с поддержкой холста.</canvas>
+<button class="drag-grip" id="drag-grip" type="button" aria-label="Двигать выбранного героя" hidden><span aria-hidden="true">✥</span> Двигать</button>
 <div class="canvas-empty" id="stage-empty" hidden><span aria-hidden="true">✦</span><strong>Сцена свободна</strong><small>Добавь персонажа из каталога.</small></div></div></div>
-<div class="stage-info"><p id="canvas-help">Перетаскивай одним пальцем. Два пальца меняют размер выбранного героя. Точные значения в настройке.</p><span id="stage-layer-count">0 слоёв</span></div>
+<div class="stage-info"><p id="canvas-help">Перетаскивай героя за фото или за «Двигать» на рамке. Если герой закрыт другим, сначала выбери его в «Слоях».</p><span id="stage-layer-count">0 слоёв</span></div>
 <div class="export-row"><button type="button" class="button primary" id="export-png" disabled>Скачать PNG</button><label class="inline"><input type="checkbox" id="transparent-export" checked> Без фона</label><span class="resolution" id="resolution">840 × 984</span></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 </section>
