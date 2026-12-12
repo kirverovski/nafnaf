@@ -1,10 +1,10 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#906DFF">
-<title>Пять вариантов первого экрана с костюмами | Нафнафики</title>
-<meta name="description" content="Сравните пять компоновок костюмов на фиолетовом первом экране посадочной Нафнафиков.">
+<title>Пять парадов героев | Нафнафики</title>
+<meta name="description" content="Сравните пять парадов героев крупным планом на фиолетовом первом экране посадочной Нафнафиков.">
 <link rel="canonical" href="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/hero-costumes.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Первый экран с костюмами · Нафнафики">
+<meta property="og:type" content="website"><meta property="og:title" content="Пять парадов героев · Нафнафики">
 <meta property="og:url" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/hero-costumes.html">
 <meta property="og:image" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/assets/animators/originals/anim-superheroes.webp">
 <link rel="stylesheet" href="./party-builder.css"><link rel="stylesheet" href="./hero-costumes.css">
@@ -13,24 +13,15 @@
 <a class="skip" href="#compare">К вариантам костюмов</a>
 <header class="shell top"><a href="./" class="brand" aria-label="Нафнафики — вернуться к Адлеру"><img src="./assets/media/images/logo-banner.webp" width="677" height="199" alt="Нафнафики Сочи"></a><nav aria-label="Макеты"><a href="./rayony.html">Посадочные</a><a href="./banana-palettes.html">Палитры</a></nav></header>
 <main class="shell">
-<div class="comparison-heading"><p class="eyebrow">ПЕРВЫЙ ЭКРАН · АНИМАТОРЫ</p><h1>Пять компоновок костюмов</h1><p>Один фиолетовый фон, одни заголовок и цена. Переключай варианты и сравнивай, как в кадре выглядят наши реальные костюмы.</p></div>
+<div class="comparison-heading"><p class="eyebrow">ПЕРВЫЙ ЭКРАН · АНИМАТОРЫ</p><h1>Пять парадов героев</h1><p>Один фиолетовый фон. Пять разных команд, крупные лица и отдельные слои настоящих костюмов. Переключай парады и сравнивай.</p></div>
 <section id="compare" aria-label="Выбрать компоновку костюмов">
 <div class="layout-switcher" role="group" aria-label="Пять вариантов компоновки">@@TABS@@</div>
-<div class="cast-hero" id="costume-preview" data-layout="parade">
-<div class="cast-copy"><p class="eyebrow">✦ НАФНАФИКИ · ДЕТСКИЕ ПРАЗДНИКИ</p><h2>Аниматоры<br> на день рождения <em>в Адлере</em></h2><p class="cast-price">от 4 500 ₽</p><p class="cast-lead">Любимый герой приедет к вам домой, в кафе или отель.</p><a class="button primary" href="./#request">Уточнить дату и цену</a></div>
-<div class="cast-art">
-<div class="costume-scene parade" data-scene="parade" aria-label="Костюмы в параде героев"><i class="parade-glow" aria-hidden="true"></i><span class="spark s-a" aria-hidden="true">✷</span><span class="spark s-b" aria-hidden="true">✧</span>@@PARADE@@</div>
-<div class="costume-scene solo" data-scene="solo" hidden><div class="pop-art" aria-hidden="true"><i></i><i></i><i></i></div><span class="spark s-a" aria-hidden="true">✷</span><span class="spark s-b" aria-hidden="true">✧</span>@@SOLO@@<span class="stage-label">Соник</span></div>
-<div class="costume-scene portals" data-scene="portals" hidden>@@PORTALS@@</div>
-<div class="costume-scene duet" data-scene="duet" hidden><div class="duet-disc" aria-hidden="true"></div><span class="spark s-a" aria-hidden="true">✷</span><span class="spark s-b" aria-hidden="true">✧</span>@@DUET@@<span class="stage-label">Леди Баг и Супер-Кот</span></div>
-<div class="costume-scene showcase" data-scene="showcase" hidden>
-<div class="roll-stage" id="roll-stage"><div class="focus-halo" aria-hidden="true"></div>@@GALLERY@@<span class="stage-label" id="actor-name">Соник</span></div>
-<div class="actor-switcher" role="group" aria-label="Выбрать костюм в витрине">@@GALLERY_BUTTONS@@</div>
+<div class="cast-hero" id="costume-preview" data-layout="patrol">
+<div class="cast-copy"><p class="eyebrow">✦ НАФНАФИКИ · ДЕТСКИЕ ПРАЗДНИКИ</p><h2>Аниматоры на день рождения <em>в Адлере</em></h2><p class="cast-price">от 4 500 ₽</p><p class="cast-lead">Любимый герой приедет к вам домой, в кафе или отель.</p><a class="button primary" href="./#request">Уточнить дату и цену</a></div>
+<div class="cast-art">@@PARADES@@</div>
 </div>
-</div>
-</div>
-<div class="cast-caption" aria-live="polite"><strong id="layout-name">Парад героев</strong><p id="layout-description">Большой центральный персонаж и четыре отдельных образа вокруг. Самая близкая композиция к каталогу и районным страницам Banana Show.</p></div>
+<div class="cast-caption" aria-live="polite"><strong id="layout-name">Патруль в центре</strong><p id="layout-description">Чейз на переднем плане. Справа и слева лица соседних героев видны на разной высоте.</p></div>
 </section>
-<section class="reference-foot"><div><p class="eyebrow">ЧТО ВЗЯЛИ ЗА ОРИЕНТИР</p><h2>Герои выходят на первый план</h2><p>В каталоге и на районной странице Banana Show главный костюм крупнее, остальные стоят за ним отдельными слоями. На странице Соника один костюм вынесен вперёд на фоне крупных цветных фигур. Здесь мы попробовали оба приёма и три свои компоновки с фотографиями «Нафнафиков».</p></div><nav aria-label="Страницы Banana Show"><a href="https://bananashow.ru/animatory/">Каталог аниматоров</a><a href="https://bananashow.ru/animator/krasnogorsk/">Аниматоры в Красногорске</a><a href="https://bananashow.ru/animatory/sonik/">Страница Соника</a></nav></section>
+<section class="reference-foot"><div><p class="eyebrow">ЧТО ВЗЯЛИ ЗА ОРИЕНТИР</p><h2>Герои выходят на первый план</h2><p>В каталоге Banana Show главный герой крупнее остальных, соседние персонажи стоят на разных уровнях, а костюмы заполняют кадр до краёв. В каждом из пяти парадов использовали этот принцип, но состав и расположение героев меняются. Фотографии взяты из каталога «Нафнафиков».</p></div><nav aria-label="Страницы Banana Show"><a href="https://bananashow.ru/animatory/">Каталог аниматоров</a><a href="https://bananashow.ru/animator/krasnogorsk/">Аниматоры в Красногорске</a></nav></section>
 </main><footer class="shell foot"><a href="./">Посадочная Адлера</a><a href="./rayony.html">Список посадочных</a><a href="./banana-palettes.html">Сохранённые цвета</a></footer>
 </body></html>

@@ -45,7 +45,7 @@ def seo(title,desc,url,structured,theme='#003e24'):
     image = absolute(imagepath)
     robots = "index,follow,max-image-preview:large" if args.indexable else "noindex,nofollow"
     return "\n".join([
-        f'<meta name="robots" content="{robots}"><meta name="site-version" content="naf-sochi-regional-v13"><meta name="theme-color" content="{theme}">',
+        f'<meta name="robots" content="{robots}"><meta name="site-version" content="naf-sochi-regional-v14"><meta name="theme-color" content="{theme}">',
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">',
         f'<link rel="canonical" href="{E(url)}">',
         '<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Нафнафики">',
@@ -109,7 +109,7 @@ hub=(src/"rayony-template.html").read_text()
 hub_settings={"SEO":seo(title,desc,url,graph),"SUMMARY":"\n".join(summary),"ADLER":args.adler,
               "NUM":str(len(rows)),"PALETTE":'' if args.indexable else '<a class="quiet" href="./hero-colors.html">Сравнить палитры первого экрана</a>'}
 if not args.indexable:
-    for route,label in (("banana-palettes.html","Фоны по референсу Banana Show"),("party-builder.html","Конструктор праздника"),("hero-costumes.html","Пять вариантов первого экрана")):
+    for route,label in (("banana-palettes.html","Фоны по референсу Banana Show"),("party-builder.html","Конструктор праздника"),("hero-costumes.html","Пять парадов героев")):
         if (out / route).is_file():
             hub_settings["PALETTE"]+=f'<a class="quiet" href="./{route}">{label}</a>'
 hub=re.sub(r'\{\{([A-Z_]+)\}\}',lambda m:hub_settings[m[1]],hub)

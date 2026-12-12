@@ -2,40 +2,56 @@ from pathlib import Path
 from PIL import Image
 import html, sys
 root=Path(sys.argv[1])
-sources={
-"chase":("anim-pawpatrol-transparent.webp","Щенячий патруль"),
-"barbie":("anim-barbie-ken-transparent.webp","Барби и Кен"),
-"super":("anim-superheroes3-transparent.webp","Супергерой"),
-"clown":("anim-clowns-transparent.webp","Клоуны"),
-"harry":("anim-harry-hermione-transparent.webp","Гарри Поттер и Гермиона"),
-"sonic":("anim-sonic-transparent.webp","Соник"),
-"minions":("anim-minions-transparent.webp","Миньоны"),
-"pirates":("anim-pirates-transparent.webp","Пираты"),
-"duet":("anim-ladybug-catnoir-transparent.webp","Леди Баг и Супер-Кот"),
-"hedgehog":("anim-hedgehog-squirrel-transparent.webp","Ёжик и Белочка"),
-"bears":("anim-mimimishki-transparent.webp","Ми-ми-мишки"),
-}
-def figure(key,cls="",lazy=True):
-    fname,name=sources[key]
+# Each actor is an untouched photo in its own rendered layer. Only the framing changes.
+# x center, y of the top of the opaque silhouette, width of the opaque silhouette.
+SCENES=[
+ ("patrol","Патруль в центре", "Чейз доминирует в кадре, а яркие лица на втором плане видны выше его плеч. По краям два отдельных костюма.",
+  ("#ffe7c0","#ff89e3"), [
+   ("modern-hosts",173,106,223),("superheroes2",608,96,272),
+   ("clowns2",67,224,217),("gamers2",703,234,244),("pawpatrol",380,24,342)]),
+ ("sonic","Соник в движении","Соник на переднем плане, вокруг него герои игр и ведущие. Лица идут по диагонали, а не по одной линии.",
+  ("#ceefff","#66afff"), [
+   ("rainbow-friends",175,107,300),("huggy-kissy",629,112,312),
+   ("modern-hosts2",101,263,210),("gamers",680,301,220),("sonic",375,12,357)]),
+ ("minions","Миньоны впереди","Два Миньона крупно в центре, рядом клоун и лесные персонажи. В одном кадре несколько разных образов.",
+  ("#fff4b1","#ffc783"), [
+   ("hedgehog-squirrel2",137,94,215),("clowns2",606,102,218),
+   ("hedgehog-squirrel",66,225,222),("lions2",706,216,240),("minions2",382,40,455)]),
+ ("super-team","Команда супергероев","Леди Баг и Супер-Кот остаются вместе в центре. Халк, Железный человек и Человек-паук образуют отдельные слои вокруг пары.",
+  ("#ffd4da","#ff689c"), [
+   ("superheroes2",58,78,238),("superheroes4",641,109,343),
+   ("superheroes3",96,255,270),("ladybug-catnoir",393,29,486)]),
+ ("magic","Сказочная команда","В центре Гарри и Гермиона, сзади Барби и пираты, у края кадра клоун и Львёнок. Костюмы читаются по цветам и силуэтам.",
+  ("#ffe5f1","#ee8df4"), [
+   ("barbie-ken",183,112,293),("pirates2",616,126,287),
+   ("lions",68,232,218),("clowns",696,237,230),("harry-hermione",388,20,418)]),
+]
+LABEL={
+"pawpatrol":"Чейз","modern-hosts":"Современная ведущая","modern-hosts2":"Современный ведущий","superheroes2":"Железный человек","clowns2":"Клоун","clowns":"Клоун","gamers2":"Ведущая в игровом костюме","gamers":"Ведущая в игровом костюме","rainbow-friends":"Радужные друзья","huggy-kissy":"Хаги Ваги и Киси Миси","sonic":"Соник","hedgehog-squirrel2":"Ёжик","hedgehog-squirrel":"Белочка","lions2":"Львица","lions":"Львёнок","minions2":"Миньоны","superheroes4":"Халк","superheroes3":"Человек-паук","ladybug-catnoir":"Леди Баг и Супер-Кот","barbie-ken":"Барби и Кен","pirates2":"Пираты","harry-hermione":"Гарри Поттер и Гермиона"}
+cache={}
+def cutout(key, cx, y, sw, hero=False):
+    fname="anim-"+key+"-transparent.webp"
     path="assets/animators/transparent/"+fname
-    with Image.open(root/path) as img:
-        w,h=img.size
-        alpha=img.getchannel("A")
-        x0,y0,x1,y1=alpha.point(lambda x:255 if x>35 else 0).getbbox()
-        x0,y0=max(0,x0-7),max(0,y0-7)
-        x1,y1=min(w,x1+7),min(h,y1+7)
-    return f'<svg class="pose {cls}" viewBox="{x0} {y0} {x1-x0} {y1-y0}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="{html.escape(name)}" focusable="false"><image href="./{path}" width="{w}" height="{h}"/></svg>'
-parade=''.join(figure(k,c) for k,c in [("barbie","left-back"),("super","right-back"),("clown","left-front"),("harry","right-front"),("chase","parade-star")])
-portals=''.join(f'<div class="portal {i}"><span class="portal-shape"></span>{figure(k)}<span class="portal-name">{sources[k][1]}</span></div>' for i,k in [("first","barbie"),("second","minions"),("third","pirates")])
-gallery=''.join(f'<div class="focus-actor" data-character="{key}" {"" if i==0 else "hidden"}>{figure(key)}</div>' for i,key in enumerate(["sonic","minions","duet","bears"]))
-gallery_buttons=''.join(f'<button type="button" class="choice-button" data-actor="{key}" aria-pressed="{str(i==0).lower()}" aria-controls="roll-stage">{title}</button>' for i,(key,title) in enumerate([("sonic","Соник"),("minions","Миньоны"),("duet","Леди Баг"),("bears","Ми-ми-мишки")]))
-name_tags=['Парад героев','Сольный постер','Три портала','Дуэт крупным планом','Витрина с выбором']
-keys=['parade','solo','portals','duet','showcase']
-tabs=''.join(f'<button type="button" data-layout="{key}" class="layout-button" aria-pressed="{str(i==0).lower()}" aria-controls="costume-preview">{name}</button>' for i,(key,name) in enumerate(zip(keys,name_tags)))
-htmlstr=Path("hero-costumes.template").read_text()
-for k,v in dict(TABS=tabs,PARADE=parade,SOLO=figure("sonic"),PORTALS=portals,DUET=figure("duet"),GALLERY=gallery,GALLERY_BUTTONS=gallery_buttons).items():
-    assert "@@"+k+"@@" in htmlstr
-    htmlstr=htmlstr.replace("@@"+k+"@@",v)
-assert "@@" not in htmlstr
-(root/"hero-costumes.html").write_text(htmlstr)
+    if key not in cache:
+        with Image.open(root/path) as img:
+            cache[key]=(*img.size,*img.getchannel("A").point(lambda x:255 if x>35 else 0).getbbox())
+    w,h,left,top,right,bottom=cache[key]
+    scale=sw/(right-left)
+    return (f'<g class="parade-layer{" lead-costume" if hero else ""}" transform="translate({cx-sw/2:g} {y}) scale({scale:.6f})">'
+            f'<image href="./{path}" width="{w}" height="{h}" x="{-left}" y="{-top}"/></g>')
+def layout(i, row):
+    key,name,desc,(core,edge),poses=row
+    actors=", ".join(LABEL[k] for k,*_ in poses)
+    art="".join(cutout(*item,hero=j==len(poses)-1) for j,item in enumerate(poses))
+    gradient=f'<defs><radialGradient id="glow-{key}" cx="51%" cy="47%" rx="60%" r="62%"><stop stop-color="{core}" stop-opacity=".95"/><stop offset=".43" stop-color="{edge}" stop-opacity=".64"/><stop offset="1" stop-color="{edge}" stop-opacity="0"/></radialGradient></defs>'
+    return (f'<div class="costume-scene parade-scene" data-scene="{key}" {"hidden" if i else ""}>'
+      f'<svg class="parade-artwork" viewBox="0 0 760 550" role="img" aria-labelledby="cast-{key}" focusable="false"><title id="cast-{key}">{html.escape(actors)}</title>{gradient}'
+      f'<ellipse cx="380" cy="301" rx="395" ry="291" fill="url(#glow-{key})"/>'
+      '<path d="M92 148l5.8 15 15.2 5-15.2 4.7L92 188l-4.9-15.3L72 168l15.1-5L92 148Zm556-44 4 11 11 3-11 3-4 11-3-11-11-3 11-3 3-11Z" fill="#fff3de" opacity=".8"/>'
+      f'{art}</svg></div>')
+tabs="".join(f'<button type="button" class="layout-button" data-layout="{key}" aria-pressed="{str(i==0).lower()}" aria-controls="costume-preview">{name}</button>' for i,(key,name,*_) in enumerate(SCENES))
+s=Path("hero-costumes.template").read_text()
+assert s.count("@@TABS@@")==s.count("@@PARADES@@")==1
+s=s.replace("@@TABS@@",tabs).replace("@@PARADES@@","".join(layout(i,row) for i,row in enumerate(SCENES)))
+(root/"hero-costumes.html").write_text(s)
 

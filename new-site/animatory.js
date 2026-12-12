@@ -110,70 +110,92 @@ if("IntersectionObserver" in window){
  const ribbonList=[...document.querySelectorAll(".ribbon")];
  const rail=document.getElementById("review-rail");
  const cards=rail?[...rail.children]:[];
- let cycle=0,frame=0,last=0,targetX=0,holdUntil=0,mouseOver=false,keyboardFocus=false,visible=false,resume=0;
- const model=()=>{
-  if(!cards.length)return;
-  const copy=rail.querySelector("[data-copy]");
-  cycle=copy?copy.offsetLeft-cards[0].offsetLeft:rail.scrollWidth;
- };
- function describe(){
-  if(!rail)return;
-  rail.dataset.autoplayState=canAuto()?"running":"stopped";
+ let track,group,loopWidth=0,duration=0,timer=0,automatic=false,pressed=false,keyFocus=false,ignoreScrollUntil=0;
+ function currentOffset(){
+  const raw=getComputedStyle(track).transform;
+  // Safari can return a 3D matrix for translate3d, even for an x-only shift.
+  if(raw==="none")return 0;
+  try{return Math.max(0,-new DOMMatrixReadOnly(raw).m41);}
+  catch{
+   const values=raw.slice(raw.indexOf("(")+1,-1).split(",").map(Number);
+   return Math.max(0,-(values[values.length===16?12:4]||0));
+  }
  }
- function getVisible(){
-  if(!rail)return false;
-  const b=rail.getBoundingClientRect(),h=window.visualViewport?.height||window.innerHeight;
-  const inView=Math.min(h,b.bottom)-Math.max(0,b.top);
-  return inView>Math.min(70,b.height*.23);
+ function measure(){
+  loopWidth=group?.offsetWidth||0;
+  duration=loopWidth/49;
  }
- function canAuto(){
-  return !!rail&&visible&&allow()&&!mouseOver&&!keyboardFocus&&!document.hidden&&cycle>rail.clientWidth&&performance.now()>=holdUntil;
+ function state(key){if(rail)rail.dataset.autoplayState=key}
+ function start(){
+  if(!track||!allow()||pressed||keyFocus||document.hidden||automatic)return;
+  measure();
+  if(loopWidth<=rail.clientWidth||!duration)return;
+  const phase=rail.scrollLeft%loopWidth;
+  track.style.setProperty("--review-time",duration+"s");
+  track.style.setProperty("--review-phase",-(phase/49)+"s");
+  ignoreScrollUntil=performance.now()+150;
+  rail.scrollLeft=0;
+  // Restart from the manual scroll position, without jumping when autoplay resumes.
+  rail.classList.add("auto-strip");automatic=true;state("running");
  }
  function stop(){
-  if(frame){cancelAnimationFrame(frame);frame=0}last=0;
+  if(!automatic)return;
+  const phase=loopWidth?currentOffset()%loopWidth:0;
+  automatic=false;
+  rail.classList.remove("auto-strip");
+  ignoreScrollUntil=performance.now()+180;
+  rail.scrollLeft=phase;
+  state("manual");
  }
- function maybe(){
-  visible=getVisible();
-  describe();
-  if(canAuto()){
-   if(!frame){targetX=rail.scrollLeft;frame=requestAnimationFrame(loop)}
-  }else if(frame)stop();
- }
- function loop(now){
-  frame=0;
-  if(!canAuto()){last=0;describe();return}
-  if(Math.abs(rail.scrollLeft-targetX)>2.25)targetX=rail.scrollLeft;
-  if(last)targetX+=Math.min(now-last,38)*.027;
-  if(targetX>=cycle)targetX-=cycle;
-  rail.scrollLeft=targetX;
-  last=now;frame=requestAnimationFrame(loop);
- }
- function temporarilyHold(ms=4200){
-  holdUntil=performance.now()+ms;clearTimeout(resume);resume=setTimeout(maybe,ms+30);maybe();
+ function hold(ms=2700){
+  stop();
+  clearTimeout(timer);
+  timer=setTimeout(start,ms);
  }
  if(rail&&cards.length){
+  track=document.createElement("div");track.className="review-track";
+  group=document.createElement("div");group.className="review-sequence";
+  const replica=document.createElement("div");replica.className="review-sequence review-sequence-copy";
+  replica.setAttribute("aria-hidden","true");
   for(const item of cards){
-   const cl=item.cloneNode(true);cl.dataset.copy="true";cl.setAttribute("aria-hidden","true");cl.tabIndex=-1;
+   const cl=item.cloneNode(true);cl.dataset.copy="true";cl.tabIndex=-1;
    cl.querySelectorAll("[tabindex],a,button").forEach(e=>e.tabIndex=-1);
-   rail.append(cl);
+   group.append(item);replica.append(cl);
   }
-  rail.classList.add("auto-strip");model();
-  rail.addEventListener("pointerenter",ev=>{if(ev.pointerType==="mouse"&&matchMedia("(pointer:fine)").matches){mouseOver=true;maybe()}});
-  rail.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse"){mouseOver=false;maybe()}});
-  rail.addEventListener("touchstart",()=>{mouseOver=false;temporarilyHold(5600)},{passive:true});
-  rail.addEventListener("touchend",()=>temporarilyHold(4700),{passive:true});
-  rail.addEventListener("pointerdown",()=>temporarilyHold(4700),{passive:true});
-  rail.addEventListener("wheel",()=>temporarilyHold(4300),{passive:true});
-  rail.addEventListener("focusin",ev=>{keyboardFocus=Boolean(ev.target.matches?.(":focus-visible"));maybe()});
-  rail.addEventListener("focusout",()=>{keyboardFocus=false;maybe()});
-  window.addEventListener("scroll",()=>{if(visible!==getVisible())maybe()},{passive:true});
-  window.addEventListener("resize",()=>{model();maybe()},{passive:true});
-  document.addEventListener("visibilitychange",maybe);
+  track.append(group,replica);rail.append(track);rail.classList.add("review-strip-ready");
+  const press=()=>{pressed=true;hold()};
+  const release=()=>{if(pressed){pressed=false;hold()}};
+  rail.addEventListener("pointerdown",press,{passive:true});
+  window.addEventListener("pointerup",release,{passive:true});
+  window.addEventListener("pointercancel",release,{passive:true});
+  if(!("PointerEvent" in window)){
+   rail.addEventListener("touchstart",press,{passive:true});
+   window.addEventListener("touchend",release,{passive:true});
+   window.addEventListener("touchcancel",release,{passive:true});
+  }
+  rail.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey)hold()},{passive:true});
+  rail.addEventListener("scroll",()=>{if(!automatic&&allow()&&performance.now()>ignoreScrollUntil)hold()},{passive:true});
+  rail.addEventListener("focusin",ev=>{
+   if(ev.target.matches?.(":focus-visible")){keyFocus=true;hold()}
+  });
+  rail.addEventListener("focusout",ev=>{
+   if(!rail.contains(ev.relatedTarget)&&keyFocus){keyFocus=false;hold(900)}
+  });
+  window.addEventListener("resize",()=>{
+   const before=loopWidth;
+   measure();
+   if(before!==loopWidth&&automatic){stop();start()}
+  },{passive:true});
+  document.addEventListener("visibilitychange",()=>{
+   if(document.hidden){clearTimeout(timer);pressed=false}
+   else start();
+  });
  }
  function motionState(){
   html.classList.toggle("motion-off",!allow());
-  if(!allow()&&rail)rail.scrollTo({left:rail.scrollLeft,behavior:"instant"});
-  maybe();
+  if(!allow()){
+   stop();clearTimeout(timer);state("reduced");
+  }else if(!automatic){state("manual");start()}
  }
  mq.addEventListener?.("change",motionState);
  const entrances=[
@@ -183,7 +205,7 @@ if("IntersectionObserver" in window){
   [".icon-list > li","zoom",63],[".pack","zoom",96],[".quiz-copy,.quest-copy,.request-copy","left",0],
   [".chooser,.quest img,.request .sample-form,.team-grid > img","picture",0],
   [".cinema .video,.extra-card,.place","zoom",70],
-  [".review-caption","up",0],["#review-rail > :not([data-copy])","side",78],
+  [".review-caption","up",0],
   [".logos > li","zoom",58],[".faq-list > details","up",62],[".bottom-row > *","up",70],
   [".adler-zone-list","left",0],[".closing-reach,.closing-info","up",68]
  ];
@@ -202,9 +224,8 @@ if("IntersectionObserver" in window){
   }
   html.classList.add("motion-ready");
   const work=new IntersectionObserver(events=>{
-   for(const event of events)if(event.target===rail)maybe();else event.target.classList.toggle("is-visible",event.isIntersecting);
+   for(const event of events)event.target.classList.toggle("is-visible",event.isIntersecting);
   },{threshold:.09});
-  if(rail)work.observe(rail);
   ribbonList.forEach(el=>work.observe(el));
  }else ribbonList.forEach(el=>el.classList.add("is-visible"));
  motionState();

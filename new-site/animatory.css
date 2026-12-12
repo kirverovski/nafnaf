@@ -599,3 +599,56 @@ html{overflow-x:clip}
 @media(max-width:720px){
  .regional .hero[data-green="catalog-violet"]::before{background:radial-gradient(ellipse at 60% 83%,#f4a8f4,transparent 54%),linear-gradient(155deg,#a58cff,#a485ff 57%,#906dff)}
 }
+
+
+/* Edge-to-edge reviews: compositor animation avoids scrollLeft rounding/snap on iOS. */
+.regional .review-edge #review-rail.review-strip-ready {
+ --review-gap:12px;
+ --review-card:clamp(240px,21vw,322px);
+ display:block;
+ overflow-x:auto;
+ overflow-y:hidden;
+ scroll-snap-type:none;
+ scroll-behavior:auto;
+ scrollbar-width:none;
+}
+.regional .review-edge #review-rail.review-strip-ready::-webkit-scrollbar { display:none }
+.regional .review-edge #review-rail.review-strip-ready.auto-strip { overflow-x:hidden }
+.regional .review-edge .review-track {
+ display:flex;
+ inline-size:max-content;
+ width:max-content;
+ max-width:none;
+}
+.regional .review-edge .review-sequence {
+ display:flex;
+ flex:none;
+ gap:var(--review-gap);
+ padding-inline-end:var(--review-gap);
+}
+.regional .review-edge .review-sequence > a {
+ display:block;
+ flex:0 0 var(--review-card);
+ width:var(--review-card);
+ min-width:0;
+}
+.regional .review-edge #review-rail.auto-strip .review-track {
+ animation:regional-review-marquee var(--review-time,60s) linear infinite;
+ animation-delay:var(--review-phase,0s);
+ will-change:transform;
+}
+@keyframes regional-review-marquee {
+ from { transform:translate3d(0,0,0) }
+ to { transform:translate3d(-50%,0,0) }
+}
+@media(max-width:720px) {
+ .regional .review-edge #review-rail.review-strip-ready {
+  --review-gap:8px;
+  --review-card:clamp(186px,55vw,250px);
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .regional .review-edge #review-rail.review-strip-ready.auto-strip { overflow-x:auto }
+ .regional .review-edge #review-rail .review-track { animation:none!important; transform:none!important }
+ .regional .review-edge #review-rail .review-sequence-copy { display:none }
+}
