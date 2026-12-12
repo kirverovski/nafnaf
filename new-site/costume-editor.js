@@ -4,7 +4,7 @@
   const known=new Map(window.NAF_COSTUMES.map(a=>[a.id,a])), uploads=new Map(), images=new Map();
   const canvas=$("canvas"), ctx=canvas.getContext("2d",{alpha:true}), stage=$("stage-wrap");
   const saveKey="nafnafiki.cast-studio.v3", past=[], future=[];
-  const frameBox=$("stage-viewport"), frameSelect=$("frame-preset");
+  const frameBox=$("stage-viewport"), frameSelect=$("frame-preset"),dragGrip=$("drag-grip");
   let frameLayout="", scrollMode=false;
   const filePattern=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
   let state, selected=null, tab="catalog", queued=false, saveTimer=0, pngURL="", lastFocus, gesture=null, gestureStart=null, sliderStart=null;
@@ -131,9 +131,18 @@
       projection.restore();
     }
   }
+  function renderGrip(){
+    const l=active(),a=l&&get(l.asset);
+    dragGrip.hidden=!a||l.hide;
+    if(dragGrip.hidden)return;
+    const d=M.dims(l,a),t=l.angle*Math.PI/180,{height,top}=M.viewport(state.frame);
+    const x=l.x-Math.cos(t)*d.w/2,y=l.y-Math.sin(t)*d.w/2;
+    dragGrip.style.setProperty("--grip-x",x/W*100+"%");
+    dragGrip.style.setProperty("--grip-y",(y-top)/height*100+"%");
+  }
   function requestDraw(){
     if(queued)return;
-    queued=true;requestAnimationFrame(()=>{queued=false;draw(canvas,ctx,{outline:true});});
+    queued=true;requestAnimationFrame(()=>{queued=false;draw(canvas,ctx,{outline:true});renderGrip();});
   }
   function chooseTab(next,scroll=false){
     tab=next;
@@ -234,11 +243,17 @@
     if(!frame){$("frame-error").textContent="Не удалось применить. "+frameHelp;return;}
     $("frame-error").textContent=frameHelp;useFrame(frame);
   });
+  const mobileViewport=matchMedia("(max-width:850px)");
+  function setScrollMode(on){
+    scrollMode=on;frameBox.classList.toggle("can-scroll",on);
+    $("scroll-mode").setAttribute("aria-pressed",String(on));
+    $("scroll-mode").textContent=on?"Двигать героев":"Прокрутка";
+  }
   $("scroll-mode").addEventListener("click",()=>{
-    scrollMode=!scrollMode;frameBox.classList.toggle("can-scroll",scrollMode);
-    $("scroll-mode").setAttribute("aria-pressed",String(scrollMode));
-    $("scroll-mode").textContent=scrollMode?"Двигать героев":"Прокрутка";
+    setScrollMode(!scrollMode);
+    status(scrollMode?"Режим прокрутки: чтобы снова перетаскивать, нажми «Двигать героев».":"Теперь героев можно перетаскивать.");
   });
+  mobileViewport.addEventListener("change",()=>{if(!mobileViewport.matches)setScrollMode(false);});
   function render(){
     renderFrame();
     if(selected&&!active())selected=null;
@@ -253,7 +268,7 @@
     if(state.layers.length>=32){status("На сцене уже 32 слоя. Убери любой, чтобы добавить фото.");return;}
     const idx=state.layers.length;
     const layer=M.layer({asset:id,x:W*.50+(idx%5-2)*19,y:H*.53+(idx%4-1)*15,w:Math.min(W*.48,M.viewport(state.frame).height*.72*a.box[2]/a.box[3])});
-    change(()=>{state.layers.push(layer);selected=layer.id;});
+    setScrollMode(false);change(()=>{state.layers.push(layer);selected=layer.id;});
     chooseTab("inspector",true);status(a.name+" — на сцене. Можно перетащить или изменить размер.");
   }
   function alter(id,key){
@@ -275,7 +290,7 @@
   $("results").addEventListener("click",event=>{const b=event.target.closest("[data-add]");if(b)add(b.dataset.add);});
   $("layer-list").addEventListener("click",event=>{
     const pick=event.target.closest("[data-select]"), act=event.target.closest("[data-action]");
-    if(pick){select(pick.dataset.select);chooseTab("inspector");}
+    if(pick){setScrollMode(false);select(pick.dataset.select);chooseTab("inspector",mobileViewport.matches);}
     if(act)alter(act.dataset.layer,act.dataset.action);
   });
   for(const id of ["up","down","flip","remove","duplicate"]){$(id).addEventListener("click",()=>{const l=active();if(l)alter(l.id,id);});}
@@ -308,16 +323,25 @@
     const r=canvas.getBoundingClientRect(),{height,top}=M.viewport(state.frame);
     return {x:(e.clientX-r.left)*W/r.width,y:top+(e.clientY-r.top)*height/r.height};
   }
-  function hit(p){
-    for(let i=state.layers.length-1;i>=0;i--){
-      const l=state.layers[i];if(l.hide)continue;
-      const a=get(l.asset), d=M.dims(l,a), q=M.toLocal(l,p), u=q.x/d.w+.5,v=q.y/d.h+.5;
-      if(u<0||u>=1||v<0||v>=1)continue;
-      const rec=imageFor(a);
-      if(rec?.alpha&&rec.alpha[(Math.floor(v*rec.ah)*rec.aw+Math.floor(u*rec.aw))*4+3]<38)continue;
-      return l;
-    }
-    return null;
+  function hitsLayer(l,p,opaque=true){
+    if(!l||l.hide)return false;
+    const a=get(l.asset);if(!a)return false;
+    const d=M.dims(l,a),q=M.toLocal(l,p),u=q.x/d.w+.5,v=q.y/d.h+.5;
+    if(u<0||u>=1||v<0||v>=1)return false;
+    if(!opaque)return true;
+    const r=imageFor(a);
+    return !r?.alpha||r.alpha[(Math.floor(v*r.ah)*r.aw+Math.floor(u*r.aw))*4+3]>=38;
+  }
+  function hit(p,touch){
+    const layers=[...state.layers].reverse();
+    const direct=layers.find(l=>hitsLayer(l,p));if(direct)return direct;
+    const current=active();
+    // In a transparent part of the selection frame, keep dragging the chosen hero.
+    if(hitsLayer(current,p,false))return current;
+    if(!touch)return null;
+    const delta=8*W/canvas.getBoundingClientRect().width;
+    const offsets=[[0,-1],[0,1],[-1,0],[1,0],[-.7,-.7],[.7,-.7],[-.7,.7],[.7,.7]];
+    return layers.find(l=>offsets.some(([x,y])=>hitsLayer(l,{x:p.x+x*delta,y:p.y+y*delta})))??null;
   }
   const center=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
   const gap=(p,q)=>Math.max(3,Math.hypot(p.x-q.x,p.y-q.y));
@@ -327,13 +351,13 @@
     if(b)gesture={kind:"pinch",mid:center(a,b),span:gap(a,b),x:l.x,y:l.y,w:l.w};
     else if(a)gesture={kind:"move",point:a,x:l.x,y:l.y};
   }
-  canvas.addEventListener("pointerdown",e=>{
+  function startPointer(e,forceSelected=false){
     if(scrollMode||(e.pointerType==="mouse"&&e.button!==0))return;
     if(pointers.size>=2)return;
     const p=localPos(e);pointers.set(e.pointerId,p);
     try{canvas.setPointerCapture(e.pointerId);}catch{}
     if(pointers.size===1){
-      const l=hit(p);
+      const l=forceSelected?active():hit(p,e.pointerType!=="mouse");
       if(l)select(l.id);
       // Keep selection when putting a second finger alongside a chosen figure.
       if(!l&&e.pointerType==="mouse")select(null);
@@ -342,6 +366,12 @@
     }else if(!gestureStart)gestureStart=snapshot();
     baseGesture();
     if(gesture)canvas.classList.add("dragging");
+  }
+  canvas.addEventListener("pointerdown",e=>startPointer(e));
+  dragGrip.addEventListener("pointerdown",e=>{e.preventDefault();startPointer(e,true);});
+  dragGrip.addEventListener("click",()=>canvas.focus({preventScroll:true}));
+  dragGrip.addEventListener("keydown",e=>{
+    if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))moveByKey(e);
   });
   canvas.addEventListener("pointermove",e=>{
     if(!pointers.has(e.pointerId))return;
@@ -367,7 +397,7 @@
     }
   }
   for(const name of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(name,release);
-  canvas.addEventListener("keydown",event=>{
+  function moveByKey(event){
     const l=active();if(!l)return;
     if(event.key==="Delete"||event.key==="Backspace"){event.preventDefault();alter(l.id,"remove");return;}
     if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
@@ -378,7 +408,8 @@
       if(event.key==="ArrowUp")l.y=M.posY(l.y-step);
       if(event.key==="ArrowDown")l.y=M.posY(l.y+step);
     });
-  });
+  }
+  canvas.addEventListener("keydown",moveByKey);
   document.addEventListener("keydown",e=>{
     if(!e.ctrlKey&&!e.metaKey||e.target.matches?.("input,textarea,select")||e.key.toLowerCase()!=="z")return;
     e.preventDefault();e.shiftKey?redo():undo();
