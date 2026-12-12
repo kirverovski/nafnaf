@@ -28,7 +28,7 @@ for line in csv.reader((src / "areas.tsv").open(), delimiter="\t"):
     assert re.fullmatch(r"[a-z0-9-]+",item["slug"])
     item["path"] = args.adler if item["slug"] == "adler" else f"animatory/{item['slug']}.html"
     rows.append(item)
-assert len(rows) == 29 and len({r["path"] for r in rows}) == len(rows)
+assert len(rows) == 31 and len({r["path"] for r in rows}) == len(rows)
 variants = {key: [r for r in rows if r["group"] == key] for key in groups}
 assert all(items[0]["name"]==groups[key] for key,items in variants.items())
 imagepath = "assets/animators/originals/anim-superheroes.webp"
@@ -45,7 +45,7 @@ def seo(title,desc,url,structured):
     image = absolute(imagepath)
     robots = "index,follow,max-image-preview:large" if args.indexable else "noindex,nofollow"
     return "\n".join([
-        f'<meta name="robots" content="{robots}"><meta name="site-version" content="naf-sochi-regional-v10"><meta name="theme-color" content="#003e24">',
+        f'<meta name="robots" content="{robots}"><meta name="site-version" content="naf-sochi-regional-v11"><meta name="theme-color" content="#003e24">',
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">',
         f'<link rel="canonical" href="{E(url)}">',
         '<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Нафнафики">',
@@ -77,7 +77,7 @@ for r in rows:
     root = "../" if "/" in r["path"] else "./"
     url = absolute(r["path"])
     title = f"Аниматоры на день рождения {r['loc']} от 4 500 ₽ | Нафнафики"
-    lead_meta = r["tip"].split(". ")[0].rstrip(".")
+    lead_meta = {"roza-khutor":"Выезд в Роза Долину и Горную Олимпийскую деревню согласуем по адресу", "solokhaul":"Подберём программу для гостевого дома или двора и уточним выезд"}.get(r["slug"], r["tip"].split(". ")[0].rstrip("."))
     desc = f"Детские аниматоры {r['loc']} от 4 500 ₽. Герои, фото и пакеты «Нафнафиков». {lead_meta}."
     graph={"@context":"https://schema.org","@graph":[
         {"@type":"Service","name":f"Аниматоры на день рождения {r['loc']}","serviceType":"Выездная организация детских праздников","url":url,"description":desc,

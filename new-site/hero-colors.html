@@ -603,10 +603,67 @@ body{background:#fbf6ee;padding:0!important}
 .tone[data-tone="fuchsia"]{--swatch:linear-gradient(135deg,#48233f,#994161,#f287bf)}
 .hero[data-green="mandarin"]{--forest:#502720;--deep:#703820;--rim:#9b4a2d;--shine:#ff9e67;--variant-accent:#ffebda;--variant-price:#fff0a3;--variant-button:#ffda7c;--variant-text:#fffdf9}
 .tone[data-tone="mandarin"]{--swatch:linear-gradient(135deg,#502720,#9b4a2d,#ff9e67)}
+
+.mode-button{appearance:none;min-height:44px;border:1px solid #d3c7c1;border-radius:999px;background:#fffdfa;color:#41313b;padding:6px 12px;font-size:.86rem;font-weight:720;cursor:pointer}
+.palette-modes{display:flex;flex-wrap:wrap;gap:6px}
+.mode-button[aria-pressed=true]{background:#352638;color:#fff;border-color:#352638}
+.mode-button:focus-visible{outline:2px solid #7d375e;outline-offset:2px}
+.variant-label{align-items:center}
+.variant-label p{display:block}
+.palette-group[hidden]{display:none}
+.palette-toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.tone{font-size:.875rem}
+.palette-hint{margin:0;color:#624e5d;font-size:.81rem}
+.hero[data-tone-mode=light]{--hero-ink:var(--ink-light);color:var(--ink-light);background:var(--forest)}
+.regional .hero[data-tone-mode=light]::before{
+ background:radial-gradient(ellipse at 79% 59%,var(--shine) 0%,transparent 55%),radial-gradient(ellipse at 14% 12%,#fffaffb0 0%,transparent 53%),linear-gradient(125deg,var(--forest),var(--deep) 56%,var(--rim));
+}
+.regional .hero[data-tone-mode=light]::after{background:linear-gradient(transparent,color-mix(in srgb,var(--variant-accent) 9%,transparent))}
+.regional .hero[data-tone-mode=light] .region-crumbs :is(a,span){color:inherit}
+.regional .hero[data-tone-mode=light] .region-backdraw{color:var(--variant-accent)}
+.regional .hero[data-tone-mode=light] .region-backdraw path:nth-child(2){stroke:var(--variant-accent);opacity:.28}
+.regional .hero[data-tone-mode=light] .region-backdraw path:nth-child(3){fill:var(--variant-accent);opacity:.65}
+.regional .hero[data-tone-mode=light] .region-backdraw path:nth-child(4){stroke:var(--variant-accent);opacity:.45}
+.regional .hero[data-tone-mode=light] .region-medal{background:#fffcf2d9;border-color:color-mix(in srgb,var(--variant-accent) 35%,transparent)}
+.regional .hero[data-tone-mode=light] .region-figure{filter:drop-shadow(0 11px 16px #2c224b3d)}
+@media(max-width:720px){
+ .variant-inner{padding-block:8px;gap:4px}
+ .variant-label p,.palette-hint{display:none}
+ .mode-button{padding-inline:10px}
+ .variant-bar .tones{margin-inline:0;padding-inline:3px}
+ .regional .hero[data-tone-mode=light]::before{background:radial-gradient(ellipse at 54% 76%,var(--shine) 0%,transparent 56%),radial-gradient(ellipse at 0% 3%,#fffaffad 0%,transparent 45%),linear-gradient(155deg,var(--forest),var(--deep) 51%,var(--rim))}
+}
+.hero[data-green="mint"]{--forest:#e9fff0;--deep:#c1f3ce;--rim:#9ce5be;--shine:#91efaf;--ink-light:#0d392d;--variant-text:#0d392d;--variant-accent:#006041;--variant-price:#07543c;--variant-button:#fbe089}
+.tone[data-tone="mint"]{--swatch:linear-gradient(138deg,#e9fff0 5%,#c1f3ce 48%,#9ce5be);}
+.hero[data-green="lime"]{--forest:#fbffdc;--deep:#e8f7af;--rim:#cbe889;--shine:#dff678;--ink-light:#263810;--variant-text:#263810;--variant-accent:#3c5814;--variant-price:#40521d;--variant-button:#fee58d}
+.tone[data-tone="lime"]{--swatch:linear-gradient(138deg,#fbffdc 5%,#e8f7af 48%,#cbe889);}
+.hero[data-green="aqua"]{--forest:#eafff8;--deep:#b7f3e7;--rim:#96ded9;--shine:#a2f8e6;--ink-light:#14363c;--variant-text:#14363c;--variant-accent:#0b5660;--variant-price:#104d50;--variant-button:#ffdb83}
+.tone[data-tone="aqua"]{--swatch:linear-gradient(138deg,#eafff8 5%,#b7f3e7 48%,#96ded9);}
+.hero[data-green="sky"]{--forest:#ebfaff;--deep:#c6eaff;--rim:#a3cef8;--shine:#bce9ff;--ink-light:#142f50;--variant-text:#142f50;--variant-accent:#234e8a;--variant-price:#244777;--variant-button:#ffdf86}
+.tone[data-tone="sky"]{--swatch:linear-gradient(138deg,#ebfaff 5%,#c6eaff 48%,#a3cef8);}
+.hero[data-green="lilac"]{--forest:#faf1ff;--deep:#eccfff;--rim:#ccb5f5;--shine:#e5c7ff;--ink-light:#372448;--variant-text:#372448;--variant-accent:#5c3283;--variant-price:#5c3073;--variant-button:#ffe18f}
+.tone[data-tone="lilac"]{--swatch:linear-gradient(138deg,#faf1ff 5%,#eccfff 48%,#ccb5f5);}
+.hero[data-green="pink"]{--forest:#fff1f6;--deep:#ffd1e7;--rim:#ffb5d1;--shine:#ffc7e7;--ink-light:#48243b;--variant-text:#48243b;--variant-accent:#792452;--variant-price:#78274f;--variant-button:#ffdb88}
+.tone[data-tone="pink"]{--swatch:linear-gradient(138deg,#fff1f6 5%,#ffd1e7 48%,#ffb5d1);}
+.hero[data-green="coral"]{--forest:#fff2e9;--deep:#ffcfbd;--rim:#ffae9f;--shine:#ffc1ad;--ink-light:#492b31;--variant-text:#492b31;--variant-accent:#812837;--variant-price:#832f38;--variant-button:#ffe185}
+.tone[data-tone="coral"]{--swatch:linear-gradient(138deg,#fff2e9 5%,#ffcfbd 48%,#ffae9f);}
+.hero[data-green="peach"]{--forest:#fff6e6;--deep:#ffdab7;--rim:#fcc18a;--shine:#ffbd8e;--ink-light:#492b22;--variant-text:#492b22;--variant-accent:#802f24;--variant-price:#783a20;--variant-button:#ffc990}
+.tone[data-tone="peach"]{--swatch:linear-gradient(138deg,#fff6e6 5%,#ffdab7 48%,#fcc18a);}
+.hero[data-green="yellow"]{--forest:#fffbe7;--deep:#ffe7a4;--rim:#ffd169;--shine:#ffe48d;--ink-light:#45341d;--variant-text:#45341d;--variant-accent:#694117;--variant-price:#634012;--variant-button:#ffc954}
+.tone[data-tone="yellow"]{--swatch:linear-gradient(138deg,#fffbe7 5%,#ffe7a4 48%,#ffd169);}
+.hero[data-green="dawn"]{--forest:#fff3df;--deep:#fbd7dd;--rim:#dcc7f4;--shine:#fbc7dc;--ink-light:#432941;--variant-text:#432941;--variant-accent:#773761;--variant-price:#75324f;--variant-button:#ffdc87}
+.tone[data-tone="dawn"]{--swatch:linear-gradient(138deg,#fff3df 5%,#fbd7dd 48%,#dcc7f4);}
+
 </style></head>
 <body class="regional">
-<div class="variant-bar"><div class="variant-inner"><div class="variant-label"><strong>Цвет первого экрана</strong><p>Один дизайн, семь палитр</p></div><div class="tones" aria-label="Выберите палитру" role="group"><button class="tone" type="button" data-tone="emerald" aria-pressed="true" aria-controls="comparison" title="Изумруд"><span class="swatch" aria-hidden="true"></span>Изумруд</button><button class="tone" type="button" data-tone="tropical" aria-pressed="false" aria-controls="comparison" title="Тропики"><span class="swatch" aria-hidden="true"></span>Тропики</button><button class="tone" type="button" data-tone="lagoon" aria-pressed="false" aria-controls="comparison" title="Лагуна"><span class="swatch" aria-hidden="true"></span>Лагуна</button><button class="tone" type="button" data-tone="jade" aria-pressed="false" aria-controls="comparison" title="Нефрит"><span class="swatch" aria-hidden="true"></span>Нефрит</button><button class="tone" type="button" data-tone="ultra" aria-pressed="false" aria-controls="comparison" title="Ультрамарин"><span class="swatch" aria-hidden="true"></span>Ультрамарин</button><button class="tone" type="button" data-tone="fuchsia" aria-pressed="false" aria-controls="comparison" title="Фуксия"><span class="swatch" aria-hidden="true"></span>Фуксия</button><button class="tone" type="button" data-tone="mandarin" aria-pressed="false" aria-controls="comparison" title="Мандарин"><span class="swatch" aria-hidden="true"></span>Мандарин</button></div><p id="tone-label" class="tone-label" aria-live="polite">Текущий цвет. Насыщенный зелёный, тёплое золото.</p></div></div>
-<main id="comparison"><div class="hero region-hero" data-green="emerald">
+<div class="variant-bar"><div class="variant-inner">
+<div class="palette-toolbar"><div class="variant-label"><strong>Цвет первого экрана</strong></div>
+<div class="palette-modes" role="group" aria-label="Группа палитр"><button type="button" class="mode-button" data-mode="light" aria-controls="light-tones" aria-pressed="true">Светлые · 10</button><button type="button" class="mode-button" data-mode="deep" aria-controls="deep-tones" aria-pressed="false">Прежние · 7</button></div>
+</div>
+<div class="tones palette-group" id="light-tones" data-tone-group="light" aria-label="Светлые палитры" role="group"><button class="tone" type="button" data-tone="mint" aria-pressed="true" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Свежая мята</button><button class="tone" type="button" data-tone="lime" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Лаймовый сад</button><button class="tone" type="button" data-tone="aqua" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Морское стекло</button><button class="tone" type="button" data-tone="sky" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Небо над морем</button><button class="tone" type="button" data-tone="lilac" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Лавандовая вата</button><button class="tone" type="button" data-tone="pink" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Розовый лимонад</button><button class="tone" type="button" data-tone="coral" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Коралловое утро</button><button class="tone" type="button" data-tone="peach" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Персиковый сорбет</button><button class="tone" type="button" data-tone="yellow" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Солнечный крем</button><button class="tone" type="button" data-tone="dawn" aria-pressed="false" aria-controls="comparison"><span class="swatch" aria-hidden="true"></span>Розовый рассвет</button></div>
+<div class="tones palette-group" id="deep-tones" data-tone-group="deep" aria-label="Прежние насыщенные палитры" role="group" hidden><button class="tone" type="button" data-tone="emerald" aria-pressed="false" aria-controls="comparison" title="Изумруд"><span class="swatch" aria-hidden="true"></span>Изумруд</button><button class="tone" type="button" data-tone="tropical" aria-pressed="false" aria-controls="comparison" title="Тропики"><span class="swatch" aria-hidden="true"></span>Тропики</button><button class="tone" type="button" data-tone="lagoon" aria-pressed="false" aria-controls="comparison" title="Лагуна"><span class="swatch" aria-hidden="true"></span>Лагуна</button><button class="tone" type="button" data-tone="jade" aria-pressed="false" aria-controls="comparison" title="Нефрит"><span class="swatch" aria-hidden="true"></span>Нефрит</button><button class="tone" type="button" data-tone="ultra" aria-pressed="false" aria-controls="comparison" title="Ультрамарин"><span class="swatch" aria-hidden="true"></span>Ультрамарин</button><button class="tone" type="button" data-tone="fuchsia" aria-pressed="false" aria-controls="comparison" title="Фуксия"><span class="swatch" aria-hidden="true"></span>Фуксия</button><button class="tone" type="button" data-tone="mandarin" aria-pressed="false" aria-controls="comparison" title="Мандарин"><span class="swatch" aria-hidden="true"></span>Мандарин</button></div>
+<p id="tone-label" class="tone-label" aria-live="polite">Светлый изумруд с мятной подсветкой. Сохраняет зелёный характер без тёмного фона.</p></div></div>
+<main id="comparison"><div class="hero region-hero" data-green="mint" data-tone-mode="light">
 <header class="head"><div class="shell head-row">
 <a class="brand" href="./adler.html" aria-label="Нафнафики — в начало"><img src="./assets/media/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a>
 <nav class="nav" aria-label="Разделы"><a href="./adler.html">Страница Адлера</a><a href="./rayony.html">Все районы Сочи</a></nav>
@@ -643,16 +700,28 @@ body{background:#fbf6ee;padding:0!important}
 <script>
 const hero=document.querySelector(".region-hero");
 const buttons=Array.from(document.querySelectorAll(".tone"));
+const modes=Array.from(document.querySelectorAll(".mode-button"));
+const groups=Array.from(document.querySelectorAll(".palette-group"));
 const label=document.getElementById("tone-label");
-const descriptions={"emerald": "Текущий цвет. Насыщенный зелёный, тёплое золото.", "tropical": "Тёплый листовой зелёный с яркой лаймовой подсветкой.", "lagoon": "Глубокая морская бирюза с чистой аквамариновой подсветкой.", "jade": "Более холодный зелёный с мятным светом.", "ultra": "Контрастный синий со светлым фиолетовым ореолом.", "fuchsia": "Насыщенная ягодная палитра с розовым светом за персонажами.", "mandarin": "Тёплый кораллово-оранжевый фон с персиковой подсветкой."};
+const descriptions={"emerald": "Текущий цвет. Насыщенный зелёный, тёплое золото.", "tropical": "Тёплый листовой зелёный с яркой лаймовой подсветкой.", "lagoon": "Глубокая морская бирюза с чистой аквамариновой подсветкой.", "jade": "Более холодный зелёный с мятным светом.", "ultra": "Контрастный синий со светлым фиолетовым ореолом.", "fuchsia": "Насыщенная ягодная палитра с розовым светом за персонажами.", "mandarin": "Тёплый кораллово-оранжевый фон с персиковой подсветкой.", "mint": "Светлый изумруд с мятной подсветкой. Сохраняет зелёный характер без тёмного фона.", "lime": "Листовой зелёный с лаймом и тёплой золотой кнопкой.", "aqua": "Лёгкая бирюза, как морское стекло на солнце.", "sky": "Голубой фон с ясным синим оттенком у персонажей.", "lilac": "Светлая лаванда, фиолетовый заголовок и тёплый акцент.", "pink": "Розовый фон без серого подтона, с малиновым акцентом.", "coral": "Сочный светлый коралл с тёплым белым бликом.", "peach": "Тёплый персик и абрикос. Тёмный текст оставляет фон воздушным.", "yellow": "Солнечный жёлтый, достаточно яркий для праздника и светлый под текстом.", "dawn": "Персиковое начало переходит в розовый и сиреневый, как сочинский рассвет."};
+const light=new Set(["mint", "lime", "aqua", "sky", "lilac", "pink", "coral", "peach", "yellow", "dawn"]);
+const latest={light:"mint",deep:"emerald"};
 function select(key,write){
- if(!Object.prototype.hasOwnProperty.call(descriptions,key))key="emerald";
+ if(!Object.prototype.hasOwnProperty.call(descriptions,key))key="mint";
+ const mode=light.has(key)?"light":"deep";
+ latest[mode]=key;
  hero.dataset.green=key;
+ hero.dataset.toneMode=mode;
+ for(const g of groups)g.hidden=g.dataset.toneGroup!==mode;
+ for(const m of modes)m.setAttribute("aria-pressed",String(m.dataset.mode===mode));
  for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.tone===key));
  label.textContent=descriptions[key];
+ const current=buttons.find(b=>b.dataset.tone===key);
+ current?.scrollIntoView({block:"nearest",inline:"nearest"});
  if(write)try{history.replaceState(null,"","#"+key)}catch(e){}
 }
-for(const button of buttons)button.addEventListener("click",()=>select(button.dataset.tone,true));
+for(const b of buttons)b.addEventListener("click",()=>select(b.dataset.tone,true));
+for(const m of modes)m.addEventListener("click",()=>select(latest[m.dataset.mode],true));
 addEventListener("hashchange",()=>select(location.hash.slice(1),false));
 select(location.hash.slice(1),false);
 </script>
