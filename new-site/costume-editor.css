@@ -22,3 +22,8 @@
   .stage-viewport.can-scroll canvas{touch-action:pan-y pinch-zoom;cursor:default}
 }
 @media(max-width:345px){.frame-custom{grid-template-columns:repeat(2,minmax(0,1fr))}.frame-custom button{grid-column:1/-1;justify-self:start}}
+
+.drag-grip{position:absolute;z-index:2;left:clamp(43px,var(--grip-x,50%),calc(100% - 43px));top:clamp(26px,var(--grip-y,50%),calc(100% - 26px));transform:translate(-50%,-50%);min-height:44px;min-width:82px;padding:4px 8px;white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid #674491;border-radius:12px;background:#fff9ed;color:#41255e;box-shadow:0 2px 6px #35204144;font-size:.81rem;font-weight:840;cursor:grab}
+.drag-grip span{font-size:1.04rem;line-height:1}
+.drag-grip:active{cursor:grabbing}
+@media(max-width:850px){.stage-viewport.can-scroll .drag-grip{display:none}.drag-grip{top:clamp(80px,var(--grip-y,50%),calc(100% - 26px))}}
