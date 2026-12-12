@@ -1,6 +1,6 @@
 "use strict";
 const StudioModel=(()=>{
-  const W=760,H=550, VERSION=1;
+  const W=760,H=W, PNG_SIZE=W*2, VERSION=2, LEGACY_H=550;
   const palettes={
     violet:{name:"Фиолетовый каталога",base:"#906dff",light:"#b59bff",glow:"#ffc6d9"},
     sun:{name:"Жёлтый главной",base:"#ffcf01",light:"#ffe580",glow:"#fff5c3"},
@@ -23,11 +23,14 @@ const StudioModel=(()=>{
       angle:rot(d.angle),flip:d.flip===true,hide:d.hide===true};
   }
   function project(raw,allowed){
-    if(raw?.version!==VERSION||!Array.isArray(raw.layers))throw Error("Некорректный файл проекта.");
+    if(![1,VERSION].includes(raw?.version)||!Array.isArray(raw.layers))throw Error("Некорректный файл проекта.");
     const seen=new Set(), list=[];
     for(const entry of raw.layers.slice(0,32)){
       if(!entry||!allowed(entry.asset))continue;
-      const l=layer(entry);if(seen.has(l.id))l.id=id();seen.add(l.id);list.push(l);
+      // A wider vertical canvas, not a rescaling: keep the original scene centered.
+      const source=raw.version===1?
+        {...entry,y:clamp(num(entry.y,LEGACY_H/2),-LEGACY_H,2*LEGACY_H)+(H-LEGACY_H)/2}:entry;
+      const l=layer(source);if(seen.has(l.id))l.id=id();seen.add(l.id);list.push(l);
     }
     return {version:VERSION,bg:Object.hasOwn(palettes,raw.bg)?raw.bg:"violet",layers:list};
   }
@@ -41,7 +44,7 @@ const StudioModel=(()=>{
     if(from<0||to===from)return false;
     list.splice(to,0,list.splice(from,1)[0]);return true;
   }
-  return {W,H,VERSION,palettes,id,clamp,num,width,rot,clone,layer,project,dims,toLocal,reorder};
+  return {W,H,PNG_SIZE,VERSION,palettes,id,clamp,num,width,rot,clone,layer,project,dims,toLocal,reorder};
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=StudioModel;
 
