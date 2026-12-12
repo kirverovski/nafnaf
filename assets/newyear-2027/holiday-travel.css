@@ -1,0 +1,18 @@
+.travel-quote{border-top:1px solid #ffdcaa65;margin:.38rem 0 0;padding-top:.36rem;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;color:#fff4da}
+.travel-quote div{display:grid;gap:1px}
+.travel-quote dt{font-size:.77rem;line-height:1.15;color:#ffedc4}
+.travel-quote dd{margin:0;font-size:.97rem;font-weight:770;line-height:1.18}
+.travel-quote #holiday-travel-total{color:#ffdc79}
+.travel-select-note{font-size:.83rem;color:#704631;line-height:1.26}
+.travel-panel{background:#591a21;border:1px solid #ffdd9b50;border-radius:20px;padding:clamp(12px,3vw,22px);margin:18px auto 0;color:#fff5e0;max-width:980px}
+.travel-panel summary{cursor:pointer;font-size:clamp(1.02rem,2.4vw,1.35rem);font-weight:780;color:#ffe9ad}
+.travel-panel p{margin:8px 0;line-height:1.42}
+.travel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 15px}
+.travel-grid div{background:#45171b;border-radius:13px;padding:10px 12px}
+.travel-grid h3{margin:0 0 6px;font-size:1rem;color:#ffe3a2}
+.travel-grid dl{margin:0}
+.travel-grid dl>div{background:transparent;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid #ffd99c36;border-radius:0}
+.travel-grid dl>div:last-child{border-bottom:0}
+.travel-grid dt{line-height:1.2}
+.travel-grid dd{margin:0;white-space:nowrap;font-weight:720}
+@media(max-width:720px){.travel-grid{grid-template-columns:1fr}.travel-panel{width:calc(100% - 20px)}}
