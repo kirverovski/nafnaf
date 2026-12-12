@@ -108,6 +108,10 @@ graph={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name
 hub=(src/"rayony-template.html").read_text()
 hub_settings={"SEO":seo(title,desc,url,graph),"SUMMARY":"\n".join(summary),"ADLER":args.adler,
               "NUM":str(len(rows)),"PALETTE":'' if args.indexable else '<a class="quiet" href="./hero-colors.html">Сравнить палитры первого экрана</a>'}
+if not args.indexable:
+    for route,label in (("banana-palettes.html","Фоны по референсу Banana Show"),("party-builder.html","Конструктор праздника")):
+        if (out / route).is_file():
+            hub_settings["PALETTE"]+=f'<a class="quiet" href="./{route}">{label}</a>'
 hub=re.sub(r'\{\{([A-Z_]+)\}\}',lambda m:hub_settings[m[1]],hub)
 (out/"rayony.html").write_text(hub)
 for name in ("animatory.css","animatory.js","hero-colors.html"):

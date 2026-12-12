@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fff9e8">
+<title>Конструктор детского праздника в Сочи | Нафнафики</title>
+<meta name="description" content="Соберите праздник в Сочи: выберите героев, шоу и оформление, сравните стоимость и выгоду.">
+<link rel="canonical" href="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/party-builder.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Нафнафики">
+<meta property="og:title" content="Соберите свой праздник | Нафнафики">
+<meta property="og:description" content="Аниматоры, шоу, оформление и расчёт выгоды.">
+<meta property="og:url" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/party-builder.html">
+<meta property="og:image" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/assets/animators/originals/anim-superheroes.webp">
+<link rel="stylesheet" href="./party-builder.css">
+<script defer src="./party-catalog.js"></script><script defer src="./party-pricing.js"></script><script defer src="./party-builder.js"></script>
+</head>
+<body><a class="skip" href="#details">Перейти к подбору</a>
+<header class="top shell">
+<a class="brand" href="./" aria-label="Нафнафики — вернуться к посадочной"><img src="./assets/media/images/logo-banner.webp" width="677" height="199" alt="Нафнафики Сочи"></a>
+<nav aria-label="Разделы"><a href="./rayony.html">Районы Сочи</a><a href="#packages">Пакеты</a></nav>
+</header>
+<main><section class="builder-hero shell" aria-labelledby="builder-title">
+<div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">✦</span> НАФНАФИКИ · БОЛЬШОЙ СОЧИ</p>
+<h1 id="builder-title">Соберите<br>свой праздник</h1>
+<p>Любимый герой, несколько шоу и всё, что хочется добавить. Стоимость и выгода обновляются сразу.</p>
+<div class="hero-actions"><a class="button primary" href="#details">Подобрать программу</a><button type="button" class="button secondary" id="load-example">Показать пример</button></div>
+</div>
+<div class="hero-figure" aria-hidden="true">
+<svg viewBox="0 0 640 410" preserveAspectRatio="xMidYMid slice" fill="none" focusable="false"><path d="M56 265c5-143 179-203 323-163 109 30 180 153 126 222-53 68-241 79-366 41-53-16-85-56-83-100Z" stroke="#fff9ed" stroke-width="4"/><path d="M33 282c3-154 189-225 345-184 127 33 205 171 146 245-60 77-274 90-411 41" stroke="#ffffff90" stroke-width="2"/><path d="M126 81l5 15 15 5-15 5-5 15-5-15-15-5 15-5 5-15ZM550 199l4 14 14 4-14 4-4 14-4-14-14-4 14-4 4-14ZM471 48l6 19 19 6-19 6-6 19-6-19-19-6 19-6 6-19Z" fill="#fffdf2"/></svg>
+<img class="hero-sonic" src="./assets/animators/transparent/anim-sonic-transparent.webp" alt="" width="1086" height="1448">
+<img class="hero-minions" src="./assets/animators/transparent/anim-minions-transparent.webp" alt="" width="1024" height="1536">
+<img class="hero-pair" src="./assets/animators/transparent/anim-ladybug-catnoir-transparent.webp" alt="" width="1024" height="1536">
+</div>
+</section>
+<div class="builder-shell shell">
+<div class="choices">
+<section class="panel setup" id="details" aria-labelledby="details-title">
+<p class="eyebrow">01 · ДЕТАЛИ</p><h2 id="details-title">Для кого и где?</h2>
+<div class="details-grid">
+<label>Возраст ребёнка<select id="age"><option value="">Не выбран</option></select></label>
+<label>Район выезда<select id="area"><option value="">Выберите район или посёлок</option></select></label>
+<label class="address-label">Адрес или название площадки <span>необязательно</span><input id="address" maxlength="160" placeholder="Например, кафе, улица и дом"></label>
+</div><p class="hint">Если знаете только адрес, укажите его: стоимость выезда нужно будет уточнить.</p>
+</section>
+<section class="panel catalog" id="catalog" aria-labelledby="catalog-title">
+<p class="eyebrow">02 · ПРОГРАММА</p><h2 id="catalog-title">Из чего сложится праздник?</h2>
+<p class="section-copy">Добавляйте героев, несколько шоу и оформление в любом порядке.</p>
+<div class="categories" id="categories" aria-label="Категории услуг" role="group">
+<button type="button" data-kind="anim" aria-pressed="true">Аниматоры</button><button type="button" data-kind="show" aria-pressed="false">Шоу</button><button type="button" data-kind="activity" aria-pressed="false">Мастер-классы и квесты</button><button type="button" data-kind="extras" aria-pressed="false">Дополнения</button>
+</div>
+<p class="filter-note" id="filter-note"></p><label class="age-toggle" id="age-toggle" hidden><input type="checkbox" id="all-ages"> Показывать и другие возрасты</label>
+<div class="cards" id="cards"></div>
+<button class="button secondary show-more" type="button" id="show-more" hidden>Показать ещё</button>
+<p class="hint" id="package-blocked" hidden>Пакет уже включает аниматора. Чтобы выбрать героев отдельно, уберите пакет из расчёта.</p>
+</section>
+<section class="panel package-panel" id="packages" aria-labelledby="packages-title">
+<p class="eyebrow">ИЛИ ГОТОВЫЙ НАБОР</p><h2 id="packages-title">Сравните с пакетами</h2>
+<p class="section-copy">У пакетов свой состав и своя цена. Скидка конструктора с пакетной не складывается.</p>
+<div class="package-grid" id="package-grid"></div>
+<p class="hint">Пакет заменяет отдельно выбранных аниматоров. Выбранные шоу и дополнения остаются, проверьте, не дублируют ли они то, что уже есть в пакете.</p>
+</section>
+</div>
+<aside class="estimate panel" id="estimate" aria-labelledby="estimate-title">
+<p class="eyebrow">03 · РАСЧЁТ</p><h2 id="estimate-title">Ваш праздник</h2>
+<p class="hint" id="estimate-context">Возраст и район пока не указаны.</p>
+<ul class="line-items" id="line-items"></ul>
+<p id="empty" class="empty">Добавьте первую программу, чтобы увидеть расчёт.</p>
+<dl class="breakdown" id="breakdown" hidden>
+<div><dt>По отдельности</dt><dd id="base">—</dd></div>
+<div class="saving-line"><dt id="savings-label">Выгода</dt><dd id="savings">—</dd></div>
+<div><dt>Выезд</dt><dd id="travel">—</dd></div>
+</dl>
+<div class="estimate-total" id="estimate-total" hidden><span>Известная часть расчёта</span><output id="total" aria-live="polite">—</output></div>
+<p class="hint" id="quote-status" aria-live="polite"></p>
+<div class="weight" id="weight" hidden>
+<p id="next-tier"></p>
+<ol class="tiers" aria-label="Ступени примерной скидки"><li data-step="1">1 · 0%</li><li data-step="2">2 · 5%</li><li data-step="3">3 · 10%</li><li data-step="4">4+ · 15%</li></ol>
+</div>
+<label class="example-travel"><input type="checkbox" id="travel-example" checked><span>Считать выезд по примерным ставкам</span></label>
+<p class="hint quote-disclaimer">Скидка считается только на развлекательные программы, не на выезд и дополнения. Ставки выезда и ступени скидки здесь для примерного расчёта. Это не утверждённые тарифы. Оплата и отправка заявки не подключены.</p>
+<div class="summary-actions"><button type="button" class="button primary" id="copy" disabled>Скопировать расчёт</button><button type="button" class="quiet-action" id="reset" disabled>Очистить</button></div>
+<textarea id="copy-fallback" class="copy-fallback" readonly aria-label="Расчёт для копирования" hidden></textarea>
+<p class="hint" id="copy-note" role="status"></p>
+</aside>
+</div><div class="shell foot" aria-label="Источники цен"><span>Цены из каталога:</span><a href="https://nafnafiki.ru/animators.html">Аниматоры</a><a href="https://nafnafiki.ru/shows.html">Шоу</a><a href="https://nafnafiki.ru/masters.html">Мастер-классы</a><a href="https://nafnafiki.ru/decor.html">Оформление</a><a href="https://nafnafiki.ru/services.html">Дополнения</a><a href="https://nafnafiki.ru/index.html">Пакеты</a></div></main>
+<div class="mobile-summary" id="mobile-summary" hidden><a href="#estimate"><span>К расчёту</span><strong id="mobile-total">—</strong></a></div>
+<footer class="shell foot"><span>Нафнафики · детские праздники в Сочи</span> <a href="./rayony.html">Все посадочные</a> <a href="./banana-palettes.html">Палитры по референсу</a></footer>
+</body></html>
