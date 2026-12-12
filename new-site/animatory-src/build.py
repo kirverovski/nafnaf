@@ -86,7 +86,7 @@ for r in rows:
          crumbs([("Главная",args.home),("Аниматоры по районам",absolute("rayony.html")),(r["name"],url)])
     ]}
     settings={"SEO":seo(title,desc,url,graph,theme="#906dff"),"ASSET":root+"assets/","ROOT":root,"HOME":E(args.home),"HUB":root+"rayony.html",
-              "NAME":E(r["name"]),"LOC":E(r["loc"]),"LEAD":E(r["lead"]),"BADGE":E(r["name"].upper()+" · СОЧИ"),
+              "NAME":E(r["name"]),"LOC":E(r["loc"]),"LEAD":E(r["lead"]),
               "REGIONAL_LINKS":place_links(r,root),"LOCAL_TIP":E(r["tip"]),"EXAMPLE":E(r["example"]),
               "FAQ_Q":E(r["question"]),"FAQ_A":E(r["answer"])}
     page=re.sub(r'\{\{([A-Z_]+)\}\}',lambda m:settings[m[1]],template)
