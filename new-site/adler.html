@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru" data-palette="sunset"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-adler-sonic-mesh-v6"><meta name="theme-color" content="#003e24">
+<meta name="robots" content="noindex,nofollow"><meta name="prototype-version" content="naf-adler-sonic-photo-v7"><meta name="theme-color" content="#003e24">
 <meta name="description" content="Аниматоры на день рождения в Адлере от 4 500 ₽. Герои «Нафнафиков», готовые пакеты, шоу, отзывы родителей и условия выезда на вашу площадку.">
 <title>Аниматоры на день рождения в Адлере от 4 500 ₽ | Нафнафики</title>
 <link rel="preload" as="image" href="./assets/animators/transparent/anim-minions-transparent.webp" fetchpriority="high"><link rel="icon" href="./assets/media/images/logo-banner.webp">
@@ -882,7 +882,7 @@ html{overflow-x:clip}
 </dialog>
 
 <dialog id="sonic-model-viewer" aria-labelledby="sonic-model-title">
- <header class="sonic-model-header"><div><span class="sonic-model-kicker">3D · Реконструкция костюма</span><h2 id="sonic-model-title">Соник</h2></div><button type="button" class="look-close" id="sonic-model-close" aria-label="Закрыть 3D-просмотр" autofocus>×</button></header>
+ <header class="sonic-model-header"><div><span class="sonic-model-kicker">3D · По фотографиям костюма</span><h2 id="sonic-model-title">Соник</h2></div><button type="button" class="look-close" id="sonic-model-close" aria-label="Закрыть 3D-просмотр" autofocus>×</button></header>
  <div class="sonic-model-stage">
   <canvas id="sonic-model" tabindex="0" role="img" aria-label="Объёмная модель костюма Соника; стрелки меняют ракурс, плюс и минус приближают и отдаляют" aria-describedby="sonic-model-help"></canvas>
   <div class="sonic-model-status" id="sonic-model-status" role="status">Загружаем 3D-модель…</div>
@@ -896,7 +896,7 @@ html{overflow-x:clip}
    <button type="button" class="look-action" data-sonic-view="reset" disabled>Сбросить</button>
    <button type="button" class="look-action" data-sonic-zoom="out" aria-label="Отдалить 3D-модель" disabled>−</button><button type="button" class="look-action" data-sonic-zoom="in" aria-label="Приблизить 3D-модель" disabled>+</button>
   </div>
-  <p id="sonic-model-help">Потяните, чтобы обойти модель. Приближайте двумя пальцами или колёсиком. Спина, обувь и часть швов дорисованы по предположению.</p>
+  <p id="sonic-model-help">Потяните, чтобы повернуть модель. Спереди и сбоку использованы реальные фото. Вид со спины и обувь предположительные.</p>
  </footer>
 </dialog>
 
@@ -1365,7 +1365,7 @@ function start(){
   if(renderer){renderer.refresh();return;}
   if(pending)return;
   status.hidden=false;status.textContent="Загружаем 3D-модель…";
-  pending=import("./assets/animators/models/sonic-viewer.js").then(m=>m.makeSonicRenderer(stage,"./assets/animators/models/sonic-concept.glb",z=>{
+  pending=import("./assets/animators/models/sonic-photo-viewer.js").then(m=>m.makeSonicRenderer(stage,"./assets/animators/models/sonic-photo.glb",z=>{
     for(const b of controls)if(b.dataset.sonicZoom)b.disabled=(z>=2.4 && b.dataset.sonicZoom==="in")||(z<=.7 && b.dataset.sonicZoom==="out");
   })).then(r=>{
     renderer=r;status.hidden=true;controls.forEach(b=>b.disabled=false);renderer.refresh();
