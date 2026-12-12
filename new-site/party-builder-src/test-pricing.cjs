@@ -1,7 +1,9 @@
 "use strict";
 const vm=require("node:vm"),fs=require("node:fs"),a=require("node:assert/strict");
-const {quote}=require("./party-pricing");
-const {items,packs,areas}=vm.runInNewContext(fs.readFileSync("party-catalog.js","utf8")+"\nPARTY_CATALOG");
+const path=require("node:path");
+const root=fs.existsSync(path.join(__dirname,"party-pricing.js"))?__dirname:path.dirname(__dirname);
+const {quote}=require(path.join(root,"party-pricing.js"));
+const {items,packs,areas}=vm.runInNewContext(fs.readFileSync(path.join(root,"party-catalog.js"),"utf8")+"\nPARTY_CATALOG");
 const id=s=>[...items,...packs].find(x=>x.id===s);
 const sonic=id("anim-sonic"),bubble=id("bubbles"),magic=id("magic"), photo=id("photozone"), photographer=id("photographer"), pack=id("pack-super");
 const base=quote([sonic,bubble,magic],null);
