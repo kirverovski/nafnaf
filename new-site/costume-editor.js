@@ -1,9 +1,11 @@
 "use strict";
 (() => {
-  const M=StudioModel, {W,H,PNG_SIZE,palettes}=M, $=id=>document.getElementById(id);
+  const M=StudioModel, {W,H,palettes,frames}=M, $=id=>document.getElementById(id);
   const known=new Map(window.NAF_COSTUMES.map(a=>[a.id,a])), uploads=new Map(), images=new Map();
   const canvas=$("canvas"), ctx=canvas.getContext("2d",{alpha:true}), stage=$("stage-wrap");
-  const saveKey="nafnafiki.cast-studio.v2", past=[], future=[];
+  const saveKey="nafnafiki.cast-studio.v3", past=[], future=[];
+  const frameBox=$("stage-viewport"), frameSelect=$("frame-preset");
+  let frameLayout="", scrollMode=false;
   const filePattern=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
   let state, selected=null, tab="catalog", queued=false, saveTimer=0, pngURL="", lastFocus, gesture=null, gestureStart=null, sliderStart=null;
   const pointers=new Map();
@@ -15,11 +17,12 @@
   const lower=s=>String(s||"").toLocaleLowerCase("ru").replace(/ё/g,"е");
   const fmtCount=n=>n+" "+((n%100>=11&&n%100<=14)?"слоёв":n%10===1?"слой":n%10>=2&&n%10<=4?"слоя":"слоёв");
 
-  function starter(){
+  function starter(frame=frames.mobile){
     const sample=[["hedgehog-squirrel2",133,53,243],["clowns2",608,75,252],["lions2",98,250,242],["modern-hosts",681,244,221],["minions",381,24,515]];
-    return M.project({version:1,bg:"violet",layers:sample.filter(x=>known.has(x[0])).map(([asset,x,top,w])=>{
+    const p=M.project({version:1,bg:"violet",layers:sample.filter(x=>known.has(x[0])).map(([asset,x,top,w])=>{
       const a=known.get(asset);return {asset,x,y:top+w*a.box[3]/(2*a.box[2]),w};
     })},id=>known.has(id));
+    return {...p,frame:M.cleanFrame(frame.w,frame.h)};
   }
   function parseCustom(item){
     if(!item||typeof item.id!=="string"||!/^local-[A-Za-z0-9_-]{1,60}$/.test(item.id)||typeof item.src!=="string"||item.src.length>1600000||!filePattern.test(item.src))return null;
@@ -39,7 +42,7 @@
     const custom=[...uploads.values()].filter(a=>includeUnused||used.has(a.id));
     return {...state,custom};
   }
-  for(const key of [saveKey,"nafnafiki.cast-studio.v1"]){
+  for(const key of [saveKey,"nafnafiki.cast-studio.v2","nafnafiki.cast-studio.v1"]){
     try{
       const raw=localStorage.getItem(key);if(!raw)continue;
       const restored=parse(JSON.parse(raw));
@@ -92,20 +95,21 @@
     im.src=a.src;
     return record;
   }
-  function sceneBG(c, bg){
+  function sceneBG(c, bg, height){
     const colors=palettes[bg]||palettes.violet;if(!colors.base)return;
-    c.fillStyle=colors.base;c.fillRect(0,0,W,H);
-    const field=c.createLinearGradient(0,0,W,H);
+    c.fillStyle=colors.base;c.fillRect(0,0,W,height);
+    const field=c.createLinearGradient(0,0,W,height);
     field.addColorStop(0,colors.light);field.addColorStop(.64,colors.base);field.addColorStop(1,colors.base);
-    c.fillStyle=field;c.fillRect(0,0,W,H);
-    const light=c.createRadialGradient(W*.55,H*.47,12,W*.55,H*.59,W*.50);
+    c.fillStyle=field;c.fillRect(0,0,W,height);
+    const light=c.createRadialGradient(W*.55,height*.47,12,W*.55,height*.59,W*.50);
     light.addColorStop(0,colors.glow+"cd");light.addColorStop(.52,colors.glow+"54");light.addColorStop(1,colors.glow+"00");
-    c.fillStyle=light;c.fillRect(0,0,W,H);
+    c.fillStyle=light;c.fillRect(0,0,W,height);
   }
   function draw(target,projection,{bg=true,outline=false}={}){
-    const sx=target.width/W,sy=target.height/H;
-    projection.setTransform(sx,0,0,sy,0,0);projection.clearRect(0,0,W,H);
-    if(bg)sceneBG(projection,state.bg);
+    const {height,top}=M.viewport(state.frame),sx=target.width/W,sy=target.height/height;
+    projection.setTransform(sx,0,0,sy,0,0);projection.clearRect(0,0,W,height);
+    if(bg)sceneBG(projection,state.bg,height);
+    projection.translate(0,-top);
     for(const l of state.layers){
       if(l.hide)continue;
       const a=get(l.asset),record=imageFor(a);if(!record?.ready)continue;
@@ -162,7 +166,8 @@
     const pct=Math.round(l.w/W*100),angle=Math.round(l.angle);
     $("scale").value=pct;$("scale-val").value=pct+"%";
     $("rotation").value=angle;$("rotation-val").value=angle+"°";
-    $("pos-x").value=Math.round(l.x/W*100);$("pos-y").value=Math.round(l.y/H*100);
+    const {top,height}=M.viewport(state.frame);
+    $("pos-x").value=Math.round(l.x/W*100);$("pos-y").value=Math.round((l.y-top)/height*100);
   }
   function renderInspector(){
     $("backdrop").value=state.bg;
@@ -192,7 +197,50 @@
       $("layer-list").append(row);
     }
   }
+  function renderFrame(){
+    const {w,h}=state.frame,key=w+"×"+h;
+    if(frameLayout===key)return;
+    frameLayout=key;
+    const dpr=Math.min(1,1520/Math.max(w,h));
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.aspectRatio=w+" / "+h;
+    frameBox.style.setProperty("--frame-ratio",String(w/h));
+    $("resolution").textContent=w+" × "+h;
+    const preset=Object.entries(frames).find(([,f])=>f.w===w&&f.h===h)?.[0]??"custom";
+    frameSelect.value=preset;$("frame-custom").hidden=preset!=="custom";
+    for(const [id,value] of [["frame-width",w],["frame-height",h]]){
+      const input=$(id);input.value=value;input.disabled=preset!=="custom";
+    }
+  }
+  for(const [key,f] of Object.entries(frames))frameSelect.append(option(key,f.label+" · "+f.w+" × "+f.h));
+  frameSelect.append(option("custom","Свой размер"));
+  function useFrame(frame){
+    if(frame.w===state.frame.w&&frame.h===state.frame.h)return;
+    change(()=>{state.frame={w:frame.w,h:frame.h};});
+    status("Размер сцены: "+frame.w+" × "+frame.h+" px.");
+  }
+  const frameHelp="От 240 до 3840 px на сторону, пропорции до 3:1.";
+  frameSelect.addEventListener("change",()=>{
+    const custom=frameSelect.value==="custom";
+    $("frame-custom").hidden=!custom;$("frame-error").textContent=frameHelp;
+    for(const id of ["frame-width","frame-height"])$(id).disabled=!custom;
+    if(custom){
+      $("frame-width").value=state.frame.w;$("frame-height").value=state.frame.h;
+    }else useFrame(frames[frameSelect.value]);
+  });
+  $("frame-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const frame=M.cleanFrame($("frame-width").valueAsNumber,$("frame-height").valueAsNumber);
+    if(!frame){$("frame-error").textContent="Не удалось применить. "+frameHelp;return;}
+    $("frame-error").textContent=frameHelp;useFrame(frame);
+  });
+  $("scroll-mode").addEventListener("click",()=>{
+    scrollMode=!scrollMode;frameBox.classList.toggle("can-scroll",scrollMode);
+    $("scroll-mode").setAttribute("aria-pressed",String(scrollMode));
+    $("scroll-mode").textContent=scrollMode?"Двигать героев":"Прокрутка";
+  });
   function render(){
+    renderFrame();
     if(selected&&!active())selected=null;
     renderInspector();renderLayers();updateBasic();requestDraw();
   }
@@ -204,7 +252,7 @@
     const a=get(id);if(!a)return;
     if(state.layers.length>=32){status("На сцене уже 32 слоя. Убери любой, чтобы добавить фото.");return;}
     const idx=state.layers.length;
-    const layer=M.layer({asset:id,x:W*.50+(idx%5-2)*19,y:H*.53+(idx%4-1)*15,w:Math.min(W*.48,H*.72*a.box[2]/a.box[3])});
+    const layer=M.layer({asset:id,x:W*.50+(idx%5-2)*19,y:H*.53+(idx%4-1)*15,w:Math.min(W*.48,M.viewport(state.frame).height*.72*a.box[2]/a.box[3])});
     change(()=>{state.layers.push(layer);selected=layer.id;});
     chooseTab("inspector",true);status(a.name+" — на сцене. Можно перетащить или изменить размер.");
   }
@@ -244,17 +292,21 @@
     const commit=()=>{if(sliderStart){history(sliderStart);sliderStart=null;}};
     $(name).addEventListener("change",commit);$(name).addEventListener("blur",commit);
   }
-  for(const [key,max] of [["x",W],["y",H]]){
+  for(const key of ["x","y"]){
     $("pos-"+key).addEventListener("change",event=>{
-      const l=active();if(l&&event.target.value!=="")change(()=>{l[key]=M.clamp(Number(event.target.value),-100,200)*max/100;});else values();
+      const l=active(),percent=event.target.valueAsNumber;
+      if(!l||!Number.isFinite(percent)){values();return;}
+      const p=M.clamp(percent,-100,200)/100,{height,top}=M.viewport(state.frame);
+      change(()=>{l[key]=key==="y"?M.posY(top+p*height):p*W;});
     });
   }
   $("undo").addEventListener("click",undo);$("redo").addEventListener("click",redo);
   $("clear").addEventListener("click",()=>{change(()=>{state.layers=[];selected=null;});chooseTab("catalog");status("Сцена очищена. Можно вернуть предыдущую композицию кнопкой «Отменить».");});
-  $("load-example").addEventListener("click",()=>{change(()=>{state=starter();selected=null;});chooseTab("catalog");status("Загружен пример с Миньонами. Предыдущий вариант можно вернуть кнопкой «Отменить».");});
+  $("load-example").addEventListener("click",()=>{change(()=>{state=starter(state.frame);selected=null;});chooseTab("catalog");status("Загружен пример с Миньонами. Предыдущий вариант можно вернуть кнопкой «Отменить».");});
 
   function localPos(e){
-    const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+    const r=canvas.getBoundingClientRect(),{height,top}=M.viewport(state.frame);
+    return {x:(e.clientX-r.left)*W/r.width,y:top+(e.clientY-r.top)*height/r.height};
   }
   function hit(p){
     for(let i=state.layers.length-1;i>=0;i--){
@@ -276,7 +328,7 @@
     else if(a)gesture={kind:"move",point:a,x:l.x,y:l.y};
   }
   canvas.addEventListener("pointerdown",e=>{
-    if(e.pointerType==="mouse"&&e.button!==0)return;
+    if(scrollMode||(e.pointerType==="mouse"&&e.button!==0))return;
     if(pointers.size>=2)return;
     const p=localPos(e);pointers.set(e.pointerId,p);
     try{canvas.setPointerCapture(e.pointerId);}catch{}
@@ -296,12 +348,12 @@
     pointers.set(e.pointerId,localPos(e));const l=active();
     if(!l||!gesture)return;
     if(gesture.kind==="move"){
-      const p=pointers.values().next().value;l.x=M.clamp(gesture.x+p.x-gesture.point.x,-W,W*2);l.y=M.clamp(gesture.y+p.y-gesture.point.y,-H,H*2);
+      const p=pointers.values().next().value;l.x=M.clamp(gesture.x+p.x-gesture.point.x,-W,W*2);l.y=M.posY(gesture.y+p.y-gesture.point.y);
     }else{
       const [a,b]=pointers.values();if(!b)return;
       const mid=center(a,b),next=M.width(gesture.w*gap(a,b)/gesture.span),r=next/gesture.w;
       l.x=M.clamp(mid.x+(gesture.x-gesture.mid.x)*r,-W,W*2);
-      l.y=M.clamp(mid.y+(gesture.y-gesture.mid.y)*r,-H,H*2);l.w=next;
+      l.y=M.posY(mid.y+(gesture.y-gesture.mid.y)*r);l.w=next;
     }
     values();requestDraw();
   });
@@ -323,8 +375,8 @@
     change(()=>{
       if(event.key==="ArrowLeft")l.x=M.clamp(l.x-step,-W,W*2);
       if(event.key==="ArrowRight")l.x=M.clamp(l.x+step,-W,W*2);
-      if(event.key==="ArrowUp")l.y=M.clamp(l.y-step,-H,H*2);
-      if(event.key==="ArrowDown")l.y=M.clamp(l.y+step,-H,H*2);
+      if(event.key==="ArrowUp")l.y=M.posY(l.y-step);
+      if(event.key==="ArrowDown")l.y=M.posY(l.y+step);
     });
   });
   document.addEventListener("keydown",e=>{
@@ -377,7 +429,7 @@
     try{
       const all=await Promise.all(state.layers.filter(l=>!l.hide).map(l=>imageFor(get(l.asset)).promise));
       if(all.some(ok=>!ok))throw Error("Некоторые фото не загрузились. Обнови страницу и попробуй снова.");
-      const out=document.createElement("canvas");out.width=out.height=PNG_SIZE;
+      const out=document.createElement("canvas");out.width=state.frame.w;out.height=state.frame.h;
       draw(out,out.getContext("2d"),{bg:!$("transparent-export").checked});
       const blob=await new Promise(ok=>out.toBlob(ok,"image/png"));if(!blob)throw Error("Не получилось подготовить PNG.");
       if(pngURL)URL.revokeObjectURL(pngURL);pngURL=URL.createObjectURL(blob);
