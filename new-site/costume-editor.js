@@ -1,9 +1,9 @@
 "use strict";
 (() => {
-  const M=StudioModel, {W,H,palettes}=M, $=id=>document.getElementById(id);
+  const M=StudioModel, {W,H,PNG_SIZE,palettes}=M, $=id=>document.getElementById(id);
   const known=new Map(window.NAF_COSTUMES.map(a=>[a.id,a])), uploads=new Map(), images=new Map();
   const canvas=$("canvas"), ctx=canvas.getContext("2d",{alpha:true}), stage=$("stage-wrap");
-  const saveKey="nafnafiki.cast-studio.v1", past=[], future=[];
+  const saveKey="nafnafiki.cast-studio.v2", past=[], future=[];
   const filePattern=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
   let state, selected=null, tab="catalog", queued=false, saveTimer=0, pngURL="", lastFocus, gesture=null, gestureStart=null, sliderStart=null;
   const pointers=new Map();
@@ -17,9 +17,9 @@
 
   function starter(){
     const sample=[["hedgehog-squirrel2",133,53,243],["clowns2",608,75,252],["lions2",98,250,242],["modern-hosts",681,244,221],["minions",381,24,515]];
-    return {version:1,bg:"violet",layers:sample.filter(x=>known.has(x[0])).map(([asset,x,top,w])=>{
-      const a=known.get(asset);return M.layer({asset,x,y:top+w*a.box[3]/(2*a.box[2]),w});
-    })};
+    return M.project({version:1,bg:"violet",layers:sample.filter(x=>known.has(x[0])).map(([asset,x,top,w])=>{
+      const a=known.get(asset);return {asset,x,y:top+w*a.box[3]/(2*a.box[2]),w};
+    })},id=>known.has(id));
   }
   function parseCustom(item){
     if(!item||typeof item.id!=="string"||!/^local-[A-Za-z0-9_-]{1,60}$/.test(item.id)||typeof item.src!=="string"||item.src.length>1600000||!filePattern.test(item.src))return null;
@@ -39,10 +39,13 @@
     const custom=[...uploads.values()].filter(a=>includeUnused||used.has(a.id));
     return {...state,custom};
   }
-  try{
-    const raw=localStorage.getItem(saveKey);
-    if(raw){const restored=parse(JSON.parse(raw));restored.custom.forEach(a=>uploads.set(a.id,a));state=restored.project;}
-  }catch{}
+  for(const key of [saveKey,"nafnafiki.cast-studio.v1"]){
+    try{
+      const raw=localStorage.getItem(key);if(!raw)continue;
+      const restored=parse(JSON.parse(raw));
+      restored.custom.forEach(a=>uploads.set(a.id,a));state=restored.project;break;
+    }catch{}
+  }
   if(!state)state=starter();
   function persist(){
     clearTimeout(saveTimer);
@@ -374,7 +377,7 @@
     try{
       const all=await Promise.all(state.layers.filter(l=>!l.hide).map(l=>imageFor(get(l.asset)).promise));
       if(all.some(ok=>!ok))throw Error("Некоторые фото не загрузились. Обнови страницу и попробуй снова.");
-      const out=document.createElement("canvas");out.width=1520;out.height=1100;
+      const out=document.createElement("canvas");out.width=out.height=PNG_SIZE;
       draw(out,out.getContext("2d"),{bg:!$("transparent-export").checked});
       const blob=await new Promise(ok=>out.toBlob(ok,"image/png"));if(!blob)throw Error("Не получилось подготовить PNG.");
       if(pngURL)URL.revokeObjectURL(pngURL);pngURL=URL.createObjectURL(blob);
