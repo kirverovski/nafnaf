@@ -7,4 +7,10 @@ const test=[1,2,3];a.ok(M.reorder(test,0,1));a.deepEqual(test,[2,1,3]);a.equal(M
 const p=M.project({version:1,bg:"untrusted",layers:[A,{...A,x:99999,w:-50},{asset:"not-allowed"}]},x=>x==="sonic");
 a.equal(p.bg,"violet");a.equal(p.layers.length,2);a.equal(p.layers[1].x,1520);a.equal(p.layers[1].w,760*.07);a.notEqual(p.layers[0].id,p.layers[1].id);
 a.equal(M.project(JSON.parse(JSON.stringify(p)),()=>true).layers[0].asset,"sonic");
-console.log("Passed geometry, rotation, flip, stacking, import normalization and project round-trip.");
+a.equal(M.W,M.H);a.equal(M.PNG_SIZE,1520);
+a.equal(p.version,2);a.equal(p.layers[0].x,A.x);a.equal(p.layers[0].y,A.y+105);
+a.equal(p.layers[0].w,A.w);a.equal(p.layers[0].angle,A.angle);
+const newProject=M.project(JSON.parse(JSON.stringify(p)),()=>true);
+a.deepEqual(newProject,p);
+a.throws(()=>M.project({version:3,layers:[]},()=>true));
+console.log("Passed square canvas geometry, centered v1 migration, unchanged scale and stacking, v2 round-trip, rotation and flip.");
