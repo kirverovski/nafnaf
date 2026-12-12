@@ -1,0 +1,22 @@
+.focus-crumbs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.45rem;color:#ffe9ce;font-size:.86rem;line-height:1.45;margin:0 auto .6rem}
+.focus-crumbs a,.focus-home a{text-decoration:underline;text-underline-offset:.2em;color:inherit}
+.holiday-intent-page .hero-copy h1{font-size:clamp(2rem,4.7vw,4.55rem);text-wrap:balance;overflow-wrap:anywhere}
+.holiday-intent-page .hero-cta .pill{white-space:normal;text-align:center;max-width:100%}
+.focus-heading{margin:0 auto 1.15rem;max-width:46rem;text-align:center;color:#fff4db}
+.focus-heading h2{margin:.26rem 0 0;text-wrap:balance;font-size:clamp(1.7rem,4vw,2.85rem);line-height:1.1}
+.focus-heading .eyebrow{color:#ffd985}
+.intent-tiles,.focus-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.05rem)}
+.intent-tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.intent-tiles article,.focus-link{min-width:0;background:#fff2d6;color:#43251d;border:1px solid #ffda92;padding:clamp(.85rem,2.5vw,1.25rem);border-radius:1.12rem}
+.intent-tiles article h3{margin:0;font-size:1.09rem;line-height:1.25}
+.intent-tiles article p{margin:.5rem 0 0;line-height:1.45}
+.intent-tiles article .pill{margin-top:.85rem}
+.focus-link{display:flex;flex-direction:column;justify-content:space-between;gap:.55rem;text-decoration:none}
+.focus-link strong{font-size:1.07rem;line-height:1.22}
+.focus-link span{font-size:.92rem;line-height:1.28;color:#684438}
+.focus-link:hover,.focus-link:focus-visible{background:#ffe5a0}
+.focus-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.focus-home{margin:1rem auto 0;text-align:center;color:#fff4d8}
+.focus-single-period .solo-rates table th:first-child{width:53%}
+.focus-single-period .solo-rates table :is(th,td):last-child{text-align:right}
+@media(max-width:720px){.intent-tiles,.intent-tiles.two,.focus-link-grid{grid-template-columns:minmax(0,1fr)}.focus-link{min-height:4rem}.holiday-intent-page .hero-copy h1{font-size:clamp(2.05rem,7.8vw,3rem)}}
