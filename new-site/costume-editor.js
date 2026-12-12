@@ -343,7 +343,7 @@
   }
   $("add-image").addEventListener("change",async e=>{
     const file=e.target.files?.[0];e.target.value="";if(!file)return;
-    if(!["image/png","image/webp","image/jpeg"].includes(file.type)||file.size>12*1024*1024){status("Выбери PNG, WebP или JPG размером до 12 МБ.");return;}
+    if(!(["image/png","image/webp","image/jpeg"].includes(file.type)||((!file.type||file.type==="application/octet-stream")&&/\.(?:png|webp|jpe?g)$/i.test(file.name)))||file.size>12*1024*1024){status("Выбери PNG, WebP или JPG размером до 12 МБ.");return;}
     if(uploads.size>=8){status("В проекте уже восемь своих фото. Начни новый проект для других снимков.");return;}
     try{
       const im=await readImage(file), panel=document.createElement("canvas"), factor=Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight));
