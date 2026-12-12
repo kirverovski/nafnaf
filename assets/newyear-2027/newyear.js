@@ -1,0 +1,226 @@
+"use strict";
+const $=id=>document.getElementById(id);
+const menu=$("menu"),order=$("order"),viewer=$("photo-dialog"),program=$("program-dialog"),choose=$("choose"),request=$("request-form");
+const dateField=$("date"),timeField=$("holiday-time"),timeLabel=$("holiday-time-label");
+const amount=$("order-amount"),priceNote=$("order-price-note");
+const soloCharacter=$("solo-character"),soloLabel=$("solo-character-label");
+const pricing=JSON.parse($("holiday-prices").textContent);
+const money=new Intl.NumberFormat("ru-RU");
+const isSoloProgram=code=>Object.hasOwn(pricing.soloRates,code);
+const visitRates=code=>isSoloProgram(code)?pricing.soloRates[code]:pricing.duoRates[code];
+const rub=price=>money.format(price)+" ₽";
+const travel="Выезд уточним по адресу.";
+const sale=price=>price*(100-pricing.discount)/100;
+function visitPeriod(date){
+ if(date>="2026-12-01"&&date<="2026-12-29")return 1;
+ if(date>="2026-12-30"&&date<="2026-12-31")return 2;
+ if(date>="2027-01-01"&&date<="2027-01-07")return 3;
+ return 0;
+}
+function syncTime(){
+ const code=choose.value,rows=visitRates(code),band=visitPeriod(dateField.value);
+ timeLabel.hidden=!rows;
+ timeField.disabled=!rows;
+ if(!rows){timeField.value="";return;}
+ const signature=code+":"+band;
+ if(timeField.dataset.prices===signature)return;
+ const previous=timeField.value;
+ timeField.replaceChildren(new Option("Выберите время",""), ...rows.map(([t,...rates])=>{
+  const price=rates[band-1], label=band?t+" · "+(price==null?"по запросу":rub(price)):t;
+  return new Option(label,t);
+ }));
+ timeField.dataset.prices=signature;
+ timeField.value=rows.some(([t])=>t===previous)?previous:"";
+}
+function showPrice(value,note){
+ if(amount.textContent!==value)amount.textContent=value;
+ if(priceNote.textContent!==note)priceNote.textContent=note;
+}
+function syncEstimate(){
+ const code=choose.value,date=dateField.value,band=visitPeriod(date),rows=visitRates(code);
+ if(!code){showPrice("Выберите программу","Покажем цену по дате и времени.");return;}
+ if(rows){
+  const single=isSoloProgram(code), slot=rows.find(([t])=>t===timeField.value);
+  const minAt=period=>Math.min(...rows.map(row=>row[period]).filter(Number.isFinite));
+  if(!date){
+   showPrice("от "+rub(minAt(1)),slot?"Выберите дату для выбранного времени.":"Выберите дату и время для точной цены.");
+   return;
+  }
+  if(!band){showPrice("По запросу","На эту дату нет опубликованного тарифа.");return;}
+  if(!slot){showPrice("от "+rub(minAt(band)),"Выберите время. "+travel);return;}
+  const price=slot[band];
+  if(price==null){showPrice("По запросу","Цену на это время уточнит менеджер.");return;}
+  const discount=!single&&band!==2?"Со скидкой "+pricing.discount+"%. ":"";
+  showPrice(rub(price),discount+travel);
+  return;
+ }
+ const base=pricing.base[code];
+ if(!date){showPrice("от "+rub(sale(base)),"Выберите дату праздника.");return;}
+ if(band!==1&&band!==2){showPrice("По запросу","На эту дату нет опубликованного тарифа.");return;}
+ if(code==="spectacle"&&band===2){
+  showPrice(rub(base),"Нужно уточнить, доступен ли спектакль на эту дату. "+travel);
+  return;
+ }
+ showPrice(rub(band===1?sale(base):base),travel+" Цена не зависит от времени.");
+}
+function syncForm(){
+ const isSolo=isSoloProgram(choose.value);
+ soloLabel.hidden=!isSolo;soloCharacter.disabled=!isSolo;
+ if(!isSolo)soloCharacter.value="";
+ syncTime();syncEstimate();
+}
+for(const input of [choose,dateField,timeField]){
+ input.addEventListener("input",syncForm);
+ input.addEventListener("change",syncForm);
+}
+syncForm();
+const returnFocus=new WeakMap(), sheets=[menu,order,viewer,program];
+function open(sheet, trigger){
+ returnFocus.set(sheet,trigger);
+ sheet.showModal();sheet.scrollTop=0;
+ document.body.style.overflow="hidden";
+}
+for(const sheet of sheets){
+ sheet.querySelector("[data-close]").addEventListener("click",()=>sheet.close());
+ sheet.addEventListener("click",e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();}});
+ sheet.addEventListener("close",()=>{
+   if(sheets.some(item=>item.open))return;
+   document.body.style.overflow="";
+   returnFocus.get(sheet)?.focus({preventScroll:true});
+ });
+}
+$("open-menu").addEventListener("click",e=>open(menu,e.currentTarget));
+menu.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>menu.close()));
+document.addEventListener("click",e=>{
+ const detail=e.target.closest("[data-details]");
+ if(detail){
+  const source=$("details-"+detail.dataset.details);
+  if(!source)return;
+  $("detail-title").textContent=source.dataset.title;
+  $("detail-category").textContent=source.dataset.category;
+  $("detail-content").replaceChildren(source.content.cloneNode(true));
+  open(program,detail);
+  return;
+ }
+ const b=e.target.closest("[data-book]");
+ if(!b)return;
+ if(b.dataset.book!==choose.value){choose.value=b.dataset.book;hide();}
+ syncTime();
+ if(b.dataset.time){
+  timeField.value=b.dataset.time;
+  hide();
+ }
+ syncForm();
+ const trigger=program.open?returnFocus.get(program):b;
+ if(program.open)program.close();
+ open(order,trigger);
+});
+const photoLarge=$("photo-large"),costumeLarge=$("costume-large"),costumeCredit=$("costume-credit");
+for(const b of document.querySelectorAll("[data-view], [data-costume-view]")){
+ b.addEventListener("click",e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  $("photo-title").textContent=b.dataset.caption;
+  const stage=b.querySelector(".costume-stage");
+  photoLarge.hidden=!!stage;costumeLarge.hidden=!stage;
+  costumeCredit.hidden=!b.dataset.credit;
+  if(stage){
+   const enlarged=stage.cloneNode(true);
+   enlarged.querySelectorAll("img").forEach(img=>{img.loading="eager";img.alt=img.dataset.figure;});
+   costumeLarge.replaceChildren(enlarged);
+   if(b.dataset.credit)costumeCredit.querySelector("a").href=b.dataset.credit;
+  }else{
+   costumeLarge.replaceChildren();
+   photoLarge.src=b.dataset.view;photoLarge.alt=b.dataset.caption;
+  }
+  open(viewer,b);
+ });
+}
+const costumeRail=$("costume-rail");
+if(costumeRail){
+ const carousel=costumeRail.closest(".costume-carousel");
+ const slides=Array.from(costumeRail.querySelectorAll(".costume-slide"));
+ const dots=Array.from(carousel.querySelectorAll(".costume-dot"));
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+ let active=-1, raf=null, pointer=null, suppressClick=false;
+ const stop=i=>slides[i].offsetLeft+(slides[i].offsetWidth-costumeRail.clientWidth)/2;
+ function update(){
+  raf=null;
+  const left=costumeRail.scrollLeft;
+  const nearest=slides.reduce((best,_,i)=>Math.abs(stop(i)-left)<Math.abs(stop(best)-left)?i:best,0);
+  if(active===nearest)return;
+  active=nearest;
+  slides.forEach((s,i)=>{
+   s.toggleAttribute("data-current",i===active);
+   if(i===active-1||i===active+1)s.dataset.neighbor=i<active?"prev":"next";
+   else delete s.dataset.neighbor;
+   s.tabIndex=i===active?0:-1;
+  });
+  dots.forEach((dot,i)=>{
+   if(i===active)dot.setAttribute("aria-current","true");
+   else dot.removeAttribute("aria-current");
+  });
+ }
+ function go(i,instant=false){
+  const index=Math.max(0,Math.min(slides.length-1,i));
+  const snapNow=instant||reduced.matches;
+  costumeRail.scrollTo({left:stop(index),behavior:snapNow?"instant":"smooth"});
+  if(snapNow)update();
+ }
+ carousel.dataset.ready="";
+ update();
+ costumeRail.addEventListener("scroll",()=>{if(raf===null)raf=requestAnimationFrame(update);},{passive:true});
+ dots.forEach((dot,i)=>dot.addEventListener("click",()=>go(i,true)));
+ costumeRail.addEventListener("click",event=>{
+  if(suppressClick){suppressClick=false;event.stopImmediatePropagation();event.preventDefault();return;}
+  const index=slides.indexOf(event.target.closest(".costume-slide"));
+  if(index<0||index===active)return;
+  event.preventDefault();event.stopPropagation();go(index);
+ },true);
+ carousel.addEventListener("keydown",event=>{
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+  event.preventDefault();
+  const origin=dots.indexOf(document.activeElement);
+  const from=origin<0?active:origin;
+  const target=event.key==="Home"?0:event.key==="End"?slides.length-1:from+(event.key==="ArrowLeft"?-1:1);
+  go(target,true);
+  if(origin>=0)dots[Math.max(0,Math.min(slides.length-1,target))].focus({preventScroll:true});
+  else if(event.target.matches(".costume-slide"))costumeRail.focus({preventScroll:true});
+ });
+ costumeRail.addEventListener("pointerdown",event=>{
+  suppressClick=false;
+  if(event.pointerType!=="mouse"||event.button!==0)return;
+  pointer={id:event.pointerId,x:event.clientX,left:costumeRail.scrollLeft,from:active,dragged:false};
+ });
+ costumeRail.addEventListener("pointermove",event=>{
+  if(!pointer||event.pointerId!==pointer.id||event.buttons!==1)return;
+  const delta=event.clientX-pointer.x;
+  if(!pointer.dragged&&Math.abs(delta)<8)return;
+  if(!pointer.dragged){
+   pointer.dragged=true;
+   costumeRail.setPointerCapture(event.pointerId);
+   costumeRail.classList.add("is-dragging");
+  }
+  costumeRail.scrollLeft=pointer.left-delta;
+ });
+ function finish(event){
+  if(!pointer||event.pointerId!==pointer.id)return;
+  if(pointer.dragged){
+   suppressClick=true;
+   const delta=event.clientX-pointer.x;
+   const to=Math.abs(delta)>32&&active===pointer.from?pointer.from+(delta<0?1:-1):active;
+   costumeRail.classList.remove("is-dragging");
+   go(to);
+  }
+  pointer=null;
+ }
+ costumeRail.addEventListener("pointerup",finish);
+ costumeRail.addEventListener("pointercancel",finish);
+ if("ResizeObserver" in window)new ResizeObserver(()=>go(Math.max(0,active),true)).observe(costumeRail);
+}
+function hide(){request.dispatchEvent(new Event("naf-lead-reset"));}
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const io=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add("shown");io.unobserve(item.target);}}),{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
+ document.documentElement.classList.add("has-reveal");
+}
