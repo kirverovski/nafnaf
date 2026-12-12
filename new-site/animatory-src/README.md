@@ -18,3 +18,5 @@ python3 animatory-src/build.py --out . --origin https://example.com --home https
 
 - https://rosakhutor.ru/what-to-do/gornaya-olimpiyskaya-derevnya/
 - https://sochi.ru/upload/iblock/23e/ibgaovq6jth7i9uz1kd5k56rcoa9mp49.pdf#page=6
+
+[Решение о палитрах и компоновках](../../new-site-mockups/animator-hero-palettes.md): первый экран посадочных использует фиолетовый #906DFF.

@@ -577,3 +577,25 @@ html{overflow-x:clip}
 .regional-links h3{margin:0 auto 5px}
 .regional-links .adler-zone-list a[aria-current=page]{background:#e5f6db;border-color:#94b992;text-decoration:none}
 .regional-links .region-hub-link{display:inline-flex;margin-top:12px;text-underline-offset:.2em;font-weight:780;min-height:44px;align-items:center}
+
+/* Regional animator first screen: catalog violet approved 2026-12-12. */
+.regional .hero[data-green="catalog-violet"]{
+ --forest:#906dff;--deep:#ab92ff;--rim:#906dff;--shine:#f1adff;
+ --hero-ink:#211337;--hero-accent:#331759;
+ background:#906dff;color:var(--hero-ink)
+}
+.regional .hero[data-green="catalog-violet"]::before{
+ background:radial-gradient(ellipse at 75% 65%,#f8b8fb 0%,#b58aff 29%,transparent 59%),linear-gradient(112deg,#a389ff,#ab91ff 50%,#906dff)
+}
+.regional .hero[data-green="catalog-violet"]::after{background:linear-gradient(transparent,#6436c53d)}
+.regional .hero[data-green="catalog-violet"] .hero-copy h1 .region-name{color:#28124c}
+.regional .hero[data-green="catalog-violet"] :is(.hero-copy p:not(.kicker),.region-crumbs,.region-crumbs a,.region-crumbs span[aria-hidden],.region-price strong,.region-price span,.region-actions .secondary){color:#24163b}
+.regional .hero[data-green="catalog-violet"] .hero-guarantee{color:#24163b!important}
+.regional .hero[data-green="catalog-violet"] :is(.head-contact .btn,.nav .btn,.mobile-menu summary){color:#37204f}
+.regional .hero[data-green="catalog-violet"] .region-medal{background:#3a215bdc;border-color:#fff8;color:#fff9e6}
+.regional .hero[data-green="catalog-violet"] .region-backdraw{color:#fff3ff}
+.regional .hero[data-green="catalog-violet"] .region-figure{filter:drop-shadow(0 11px 15px #3a195d5c)}
+.regional .hero[data-green="catalog-violet"] .figure-glow{background:radial-gradient(ellipse at 47% 54%,#ffe4d567,transparent 58%),radial-gradient(ellipse at 89% 51%,#eebcf25c,transparent 62%)}
+@media(max-width:720px){
+ .regional .hero[data-green="catalog-violet"]::before{background:radial-gradient(ellipse at 60% 83%,#f4a8f4,transparent 54%),linear-gradient(155deg,#a58cff,#a485ff 57%,#906dff)}
+}

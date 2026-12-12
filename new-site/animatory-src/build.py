@@ -41,11 +41,11 @@ def json_script(obj):
     j=json.dumps(obj,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     return '<script type="application/ld+json">'+j+"</script>"
 
-def seo(title,desc,url,structured):
+def seo(title,desc,url,structured,theme='#003e24'):
     image = absolute(imagepath)
     robots = "index,follow,max-image-preview:large" if args.indexable else "noindex,nofollow"
     return "\n".join([
-        f'<meta name="robots" content="{robots}"><meta name="site-version" content="naf-sochi-regional-v11"><meta name="theme-color" content="#003e24">',
+        f'<meta name="robots" content="{robots}"><meta name="site-version" content="naf-sochi-regional-v13"><meta name="theme-color" content="{theme}">',
         f'<title>{E(title)}</title><meta name="description" content="{E(desc)}">',
         f'<link rel="canonical" href="{E(url)}">',
         '<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Нафнафики">',
@@ -85,7 +85,7 @@ for r in rows:
          "provider":{"@type":"Organization","name":"Нафнафики","url":"https://nafnafiki.ru/","telephone":"+79098261926"}},
          crumbs([("Главная",args.home),("Аниматоры по районам",absolute("rayony.html")),(r["name"],url)])
     ]}
-    settings={"SEO":seo(title,desc,url,graph),"ASSET":root+"assets/","ROOT":root,"HOME":E(args.home),"HUB":root+"rayony.html",
+    settings={"SEO":seo(title,desc,url,graph,theme="#906dff"),"ASSET":root+"assets/","ROOT":root,"HOME":E(args.home),"HUB":root+"rayony.html",
               "NAME":E(r["name"]),"LOC":E(r["loc"]),"LEAD":E(r["lead"]),"BADGE":E(r["name"].upper()+" · СОЧИ"),
               "REGIONAL_LINKS":place_links(r,root),"LOCAL_TIP":E(r["tip"]),"EXAMPLE":E(r["example"]),
               "FAQ_Q":E(r["question"]),"FAQ_A":E(r["answer"])}
@@ -109,7 +109,7 @@ hub=(src/"rayony-template.html").read_text()
 hub_settings={"SEO":seo(title,desc,url,graph),"SUMMARY":"\n".join(summary),"ADLER":args.adler,
               "NUM":str(len(rows)),"PALETTE":'' if args.indexable else '<a class="quiet" href="./hero-colors.html">Сравнить палитры первого экрана</a>'}
 if not args.indexable:
-    for route,label in (("banana-palettes.html","Фоны по референсу Banana Show"),("party-builder.html","Конструктор праздника")):
+    for route,label in (("banana-palettes.html","Фоны по референсу Banana Show"),("party-builder.html","Конструктор праздника"),("hero-costumes.html","Пять вариантов первого экрана")):
         if (out / route).is_file():
             hub_settings["PALETTE"]+=f'<a class="quiet" href="./{route}">{label}</a>'
 hub=re.sub(r'\{\{([A-Z_]+)\}\}',lambda m:hub_settings[m[1]],hub)
