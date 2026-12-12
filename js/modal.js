@@ -284,6 +284,7 @@ if (!videoModal) {
 // Открыть модальное окно с видео (поддержка YouTube, Rutube и Kinescope)
 // isVertical = true — открывает модалку в вертикальном формате (9:16) для видеоотзывов
 function openVideoModal(videoUrl, isVertical) {
+    if (window.NafVideoPlayer && window.NafVideoPlayer.open(videoUrl)) return;
     const modal = document.getElementById('videoModal');
     const iframe = document.getElementById('videoFrame');
     
