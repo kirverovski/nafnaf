@@ -1,14 +1,5 @@
 (() => {
  "use strict";
- const prices=document.getElementById("travel-prices");
- if(prices){
-  const showFromHash=()=>{if(location.hash==="#travel-prices")prices.open=true;};
-  showFromHash();
-  window.addEventListener("hashchange",showFromHash);
-  document.querySelectorAll('a[href="#travel-prices"]').forEach(link=>{
-   link.addEventListener("click",()=>{prices.open=true;});
-  });
- }
  const f=document.getElementById("request-form");
  const area=document.getElementById("holiday-travel-zone");
  const program=document.getElementById("order-amount");

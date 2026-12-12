@@ -15,7 +15,7 @@
 <link rel="icon" href="https://nafnafiki.ru/favicon.ico"><link rel="apple-touch-icon" href="https://nafnafiki.ru/site-icon.png">
 <meta name="geo.region" content="RU-KDA"><meta name="geo.placename" content="Сочи">
 
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/newyear-2027/regions.css?v=ad1"><script defer src="/assets/newyear-2027/leads-regional.js?v=ad1"></script><link rel="stylesheet" href="/assets/newyear-2027/holiday-travel.css?v=2"><script defer src="/assets/newyear-2027/holiday-travel.js?v=2"></script></head><body class="newyear-regional" data-area="Хоста">
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/newyear-2027/regions.css?v=ad1"><script defer src="/assets/newyear-2027/leads-regional.js?v=ad1"></script><link rel="stylesheet" href="/assets/newyear-2027/holiday-travel.css?v=3"><script defer src="/assets/newyear-2027/holiday-travel.js?v=3"></script></head><body class="newyear-regional" data-area="Хоста">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -99,17 +99,6 @@
 </section>
 <section id="schedule" class="section holiday-schedule" aria-labelledby="schedule-title">
  <div class="heading shell"><p class="eyebrow">НОВОГОДНИЕ ВИЗИТЫ НА ДОМ</p><h2 id="schedule-title">Расписание и цены</h2><p>Выберите, кого пригласить: одного героя или Деда Мороза со Снегурочкой. Выезд в Хосту стоит 700 ₽. Свободное время и точную сумму подтвердим по адресу.</p><nav class="program-jumps schedule-jumps" aria-label="Формат поздравления"><a href="#solo-schedule">Один персонаж</a><a href="#duo-schedule">Два персонажа</a></nav></div>
- <details class="travel-disclosure shell" id="travel-prices">
-  <summary class="pill travel-toggle"><span>Стоимость выезда</span><span class="travel-chevron" aria-hidden="true"></span></summary>
-  <div class="travel-panel" id="travel-prices-table">
-   <p>К цене программы один раз добавляется выезд. Если вашего адреса нет в таблице, стоимость уточним отдельно. На западном направлении выезжаем до Вардане включительно.</p>
-   <div class="travel-grid">
-<section class="travel-group"><h3 id="travel-group-0">Сочи</h3><table aria-labelledby="travel-group-0"><tbody><tr><th scope="row">Центр Сочи</th><td>250 ₽</td></tr><tr><th scope="row">Бытха</th><td>400 ₽</td></tr><tr><th scope="row">КСМ</th><td>400 ₽</td></tr><tr><th scope="row">Верхний Юрт</th><td>500 ₽</td></tr><tr><th scope="row">Мамайка</th><td>400 ₽</td></tr><tr><th scope="row">Верхняя Мамайка</th><td>500 ₽</td></tr><tr><th scope="row">Хоста</th><td>700 ₽</td></tr><tr><th scope="row">Мацеста</th><td>700 ₽</td></tr><tr><th scope="row">Кудепста</th><td>700 ₽</td></tr></tbody></table></section>
-<section class="travel-group"><h3 id="travel-group-1">Западное направление</h3><table aria-labelledby="travel-group-1"><tbody><tr><th scope="row">Дагомыс</th><td>800 ₽</td></tr><tr><th scope="row">Лоо</th><td>1 800 ₽</td></tr><tr><th scope="row">Вардане</th><td>1 800 ₽</td></tr></tbody></table></section>
-<section class="travel-group"><h3 id="travel-group-2">Адлер и горы</h3><table aria-labelledby="travel-group-2"><tbody><tr><th scope="row">Начало Адлера</th><td>1 200 ₽</td></tr><tr><th scope="row">Центр Адлера</th><td>1 500 ₽</td></tr><tr><th scope="row">Сириус</th><td>1 500 ₽</td></tr><tr><th scope="row">Весёлое</th><td>1 700 ₽</td></tr><tr><th scope="row">Между Весёлым и Красной Поляной</th><td>2 000 ₽</td></tr><tr><th scope="row">Красная Поляна</th><td>2 500 ₽</td></tr></tbody></table></section>
-   </div>
-  </div>
- </details>
  <div class="shell holiday-tickets">
   <article class="holiday-ticket solo-ticket" id="solo-schedule" aria-labelledby="solo-title">
    <div class="ticket-head"><p class="eyebrow">ОДИН ПЕРСОНАЖ</p><h3 id="solo-title">Дед Мороз или Снегурочка</h3></div>
@@ -131,7 +120,7 @@
    </table>
   </section></div>
     <p class="ticket-note">Нажмите на время, чтобы уточнить свободную дату и стоимость выезда.</p>
-    <button class="pill primary" type="button" data-book="solo">Выбрать героя и дату</button>
+    <div class="schedule-order"><button class="pill primary" type="button" data-book="solo">Заказать Деда Мороза</button></div>
    </div>
   </article>
   <article class="holiday-ticket duo-ticket" id="duo-schedule" aria-labelledby="duo-title">
@@ -154,10 +143,21 @@
    </table>
   </section></div>
     <p class="ticket-note">Нажмите на время, чтобы уточнить свободную дату и стоимость выезда.</p>
-    <button class="pill primary" type="button" data-book="express">Выбрать дату для двоих</button>
+    <div class="schedule-order"><button class="pill primary" type="button" data-book="express">Заказать Деда Мороза</button></div>
    </div>
   </article>
  </div>
+ <details class="travel-disclosure shell" id="travel-prices">
+  <summary class="pill travel-toggle"><span>Стоимость выезда</span><span class="travel-chevron" aria-hidden="true"></span></summary>
+  <div class="travel-panel" id="travel-prices-table">
+   <p>К цене программы один раз добавляется выезд. Если вашего адреса нет в таблице, стоимость уточним отдельно. На западном направлении выезжаем до Вардане включительно.</p>
+   <div class="travel-grid">
+<section class="travel-group"><h3 id="travel-group-0">Сочи</h3><table aria-labelledby="travel-group-0"><tbody><tr><th scope="row">Центр Сочи</th><td>250 ₽</td></tr><tr><th scope="row">Бытха</th><td>400 ₽</td></tr><tr><th scope="row">КСМ</th><td>400 ₽</td></tr><tr><th scope="row">Верхний Юрт</th><td>500 ₽</td></tr><tr><th scope="row">Мамайка</th><td>400 ₽</td></tr><tr><th scope="row">Верхняя Мамайка</th><td>500 ₽</td></tr><tr><th scope="row">Хоста</th><td>700 ₽</td></tr><tr><th scope="row">Мацеста</th><td>700 ₽</td></tr><tr><th scope="row">Кудепста</th><td>700 ₽</td></tr></tbody></table></section>
+<section class="travel-group"><h3 id="travel-group-1">Западное направление</h3><table aria-labelledby="travel-group-1"><tbody><tr><th scope="row">Дагомыс</th><td>800 ₽</td></tr><tr><th scope="row">Лоо</th><td>1 800 ₽</td></tr><tr><th scope="row">Вардане</th><td>1 800 ₽</td></tr></tbody></table></section>
+<section class="travel-group"><h3 id="travel-group-2">Адлер и горы</h3><table aria-labelledby="travel-group-2"><tbody><tr><th scope="row">Начало Адлера</th><td>1 200 ₽</td></tr><tr><th scope="row">Центр Адлера</th><td>1 500 ₽</td></tr><tr><th scope="row">Сириус</th><td>1 500 ₽</td></tr><tr><th scope="row">Весёлое</th><td>1 700 ₽</td></tr><tr><th scope="row">Между Весёлым и Красной Поляной</th><td>2 000 ₽</td></tr><tr><th scope="row">Красная Поляна</th><td>2 500 ₽</td></tr></tbody></table></section>
+   </div>
+  </div>
+ </details>
 </section>
 
 <section class="section holiday-costumes" id="costumes" aria-labelledby="costumes-title">

@@ -4,7 +4,7 @@
 .travel-quote dd{margin:0;font-size:.97rem;font-weight:770;line-height:1.18}
 .travel-quote #holiday-travel-total{color:#ffdc79}
 .travel-select-note{font-size:.83rem;color:#704631;line-height:1.26}
-.travel-disclosure{width:min(980px,calc(100% - 24px));margin:0 auto clamp(18px,3vw,28px);text-align:center;scroll-margin-top:80px}
+.travel-disclosure{width:min(980px,calc(100% - 24px));margin:clamp(18px,3vw,28px) auto 0;text-align:center;scroll-margin-top:80px}
 .travel-disclosure>.travel-toggle{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:.8rem;margin:0;padding:.72rem 1.22rem;cursor:pointer;list-style:none;background:linear-gradient(110deg,#fff1ad,#ffd35d);border:1px solid #fff0a9;color:#3f221b;font:inherit;font-weight:800;line-height:1.2}
 .travel-disclosure>.travel-toggle::-webkit-details-marker{display:none}
 .travel-disclosure>.travel-toggle::marker{content:""}
@@ -23,3 +23,4 @@
 .travel-group td{padding-left:10px;text-align:right;white-space:nowrap;font-weight:750}
 @media(max-width:720px){.travel-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.travel-chevron{transition:none}}
+.holiday-tickets .schedule-order{display:flex;justify-content:center;text-align:center}
