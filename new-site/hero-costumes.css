@@ -42,3 +42,9 @@
  .reference-foot{grid-template-columns:minmax(0,1fr)}
 }
 
+.parade-polish{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;color:#614673;font-size:.88rem;font-weight:740}
+.contrast-button{min-height:44px;padding:6px 12px;border:1px solid #d5bdde;border-radius:20px;background:#fffdf6;color:#432764;font-weight:780}
+.contrast-button[aria-pressed=true]{background:#e8dcff;border-color:#a98cda;color:#351c55}
+.studio-layout{position:absolute;inset:0}
+.studio-scene .parade-layer{filter:drop-shadow(0 2px 6px #37134c39)}
+.studio-scene .lead-costume{filter:drop-shadow(-4px 5px 14px #40154a52)}

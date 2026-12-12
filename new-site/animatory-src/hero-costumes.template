@@ -7,8 +7,8 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Пять парадов героев · Нафнафики">
 <meta property="og:url" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/hero-costumes.html">
 <meta property="og:image" content="https://nafnafiki-adler-preview.ornatekayak2.chatgpt.site/assets/animators/originals/anim-superheroes.webp">
-<link rel="stylesheet" href="./party-builder.css"><link rel="stylesheet" href="./hero-costumes.css?v=14">
-<script defer src="./hero-costumes.js?v=14"></script>
+<link rel="stylesheet" href="./party-builder.css"><link rel="stylesheet" href="./hero-costumes.css?v=15">
+<script defer src="./hero-costumes.js?v=15"></script>
 </head><body class="costumes-reference">
 <a class="skip" href="#compare">К вариантам костюмов</a>
 <header class="shell top"><a href="./" class="brand" aria-label="Нафнафики — вернуться к Адлеру"><img src="./assets/media/images/logo-banner.webp" width="677" height="199" alt="Нафнафики Сочи"></a><nav aria-label="Макеты"><a href="./rayony.html">Посадочные</a><a href="./banana-palettes.html">Палитры</a></nav></header>
@@ -16,6 +16,7 @@
 <div class="comparison-heading"><p class="eyebrow">ПЕРВЫЙ ЭКРАН · АНИМАТОРЫ</p><h1>Пять парадов героев</h1><p>Один фиолетовый фон. Пять разных команд, крупные лица и отдельные слои настоящих костюмов. Переключай парады и сравнивай.</p></div>
 <section id="compare" aria-label="Выбрать компоновку костюмов">
 <div class="layout-switcher" role="group" aria-label="Пять вариантов компоновки">@@TABS@@</div>
+<div class="parade-polish" id="parade-polish" role="group" aria-label="Сравнить компоновку с Миньонами" hidden><span>Миньоны:</span><button type="button" class="contrast-button" data-polish-toggle="new" aria-pressed="true" aria-controls="costume-preview">Доработано</button><button type="button" class="contrast-button" data-polish-toggle="previous" aria-pressed="false" aria-controls="costume-preview">Как было</button></div>
 <div class="cast-hero" id="costume-preview" data-layout="patrol">
 <div class="cast-copy"><p class="eyebrow">✦ НАФНАФИКИ · ДЕТСКИЕ ПРАЗДНИКИ</p><h2>Аниматоры на день рождения <em>в Адлере</em></h2><p class="cast-price">от 4 500 ₽</p><p class="cast-lead">Любимый герой приедет к вам домой, в кафе или отель.</p><a class="button primary" href="./#request">Уточнить дату и цену</a></div>
 <div class="cast-art">@@PARADES@@</div>

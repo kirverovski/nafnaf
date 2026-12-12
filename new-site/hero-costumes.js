@@ -11,6 +11,21 @@
   const stage=document.getElementById("costume-preview");
   const controls=[...document.querySelectorAll(".layout-button")];
   const scenes=[...document.querySelectorAll("[data-scene]")];
+  const polish=document.getElementById("parade-polish");
+  const toggles=[...polish.querySelectorAll("button")];
+  const alternatives=[...document.querySelectorAll("[data-polish]")];
+  let view="new";
+  function pickView(key){
+    view=key;
+    for(const a of alternatives)a.hidden=a.dataset.polish!==key;
+    for(const b of toggles)b.setAttribute("aria-pressed",b.dataset.polishToggle===key?"true":"false");
+    if(stage.dataset.layout==="minions"){
+      document.getElementById("layout-description").textContent=key==="new"
+       ?"Миньоны в одном переднем плане, лица остальных выше плеч и у краёв. Костюмы и лица не перерисованы."
+       :"Прежняя расстановка: ростовые фотографии разного масштаба, по краям больше свободного пространства.";
+    }
+  }
+  for(const toggle of toggles)toggle.addEventListener("click",()=>pickView(toggle.dataset.polishToggle));
   function select(key,persist){
     key=Object.hasOwn(oldKeys,key)?oldKeys[key]:key;
     if(!Object.hasOwn(layouts,key))key="patrol";
@@ -19,6 +34,8 @@
     for(const b of controls)b.setAttribute("aria-pressed",b.dataset.layout===key?"true":"false");
     document.getElementById("layout-name").textContent=layouts[key][0];
     document.getElementById("layout-description").textContent=layouts[key][1];
+    polish.hidden=key!=="minions";
+    if(key==="minions")pickView(view);
     if(persist)history.replaceState(null,"","#"+key);
   }
   for(const b of controls)b.addEventListener("click",()=>select(b.dataset.layout,true));

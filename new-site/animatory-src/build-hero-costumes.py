@@ -49,9 +49,34 @@ def layout(i, row):
       f'<ellipse cx="380" cy="301" rx="395" ry="291" fill="url(#glow-{key})"/>'
       '<path d="M92 148l5.8 15 15.2 5-15.2 4.7L92 188l-4.9-15.3L72 168l15.1-5L92 148Zm556-44 4 11 11 3-11 3-4 11-3-11-11-3 11-3 3-11Z" fill="#fff3de" opacity=".8"/>'
       f'{art}</svg></div>')
+def minions_studio():
+    poses=[
+      ("hedgehog-squirrel2",133,53,243),
+      ("clowns2",608,75,252),
+      ("lions2",98,250,242),
+      ("modern-hosts",681,244,221),
+      ("minions",381,24,515),
+    ]
+    layers="".join(cutout(*item,hero=j==4) for j,item in enumerate(poses))
+    return f'''<svg class="parade-artwork studio-scene" viewBox="0 0 760 550" role="img" aria-labelledby="cast-minions-studio" focusable="false">
+     <title id="cast-minions-studio">Двое Миньонов на переднем плане, Ёжик, клоун, Львица и ведущая вокруг</title>
+     <defs>
+      <radialGradient id="studio-back" cx="50%" cy="54%" r="62%"><stop stop-color="#ffe4c5" stop-opacity=".85"/><stop offset=".37" stop-color="#f8a6da" stop-opacity=".78"/><stop offset=".78" stop-color="#c475ff" stop-opacity=".52"/><stop offset="1" stop-color="#906dff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="studio-edge" cx="48%" cy="58%" r="74%"><stop offset=".62" stop-color="#906dff" stop-opacity="0"/><stop offset="1" stop-color="#6039c8" stop-opacity=".2"/></radialGradient>
+     </defs>
+     <rect width="760" height="550" fill="url(#studio-back)"/>
+     <rect width="760" height="550" fill="url(#studio-edge)"/>
+     {layers}
+    </svg>'''
+def scene(i,row):
+    regular=layout(i,row)
+    if row[0]!="minions":return regular
+    original=regular[regular.index("<svg"):regular.rindex("</div>")]
+    return '<div class="costume-scene parade-scene" data-scene="minions" hidden><div class="studio-layout" data-polish="new">'+minions_studio()+'</div><div class="studio-layout" data-polish="previous" hidden>'+original+'</div></div>'
+
 tabs="".join(f'<button type="button" class="layout-button" data-layout="{key}" aria-pressed="{str(i==0).lower()}" aria-controls="costume-preview">{name}</button>' for i,(key,name,*_) in enumerate(SCENES))
 s=Path("hero-costumes.template").read_text()
 assert s.count("@@TABS@@")==s.count("@@PARADES@@")==1
-s=s.replace("@@TABS@@",tabs).replace("@@PARADES@@","".join(layout(i,row) for i,row in enumerate(SCENES)))
+s=s.replace("@@TABS@@",tabs).replace("@@PARADES@@","".join(scene(i,row) for i,row in enumerate(SCENES)))
 (root/"hero-costumes.html").write_text(s)
 
