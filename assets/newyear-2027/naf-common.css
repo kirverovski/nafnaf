@@ -119,3 +119,24 @@
 .naf-callback output{display:block;margin-top:7px;font-size:.86rem}
 .naf-reviews :focus-visible,.closing-sheet :focus-visible{outline:2px solid #632568;outline-offset:3px}
 .naf-reviews .naf-review-rail:focus-visible{outline-offset:-3px}
+
+
+/* Shared New Year contact presentation, including older district pages. */
+/* Match the footer logo's visible art, not its asymmetric transparent canvas. */
+.contact-ending .closing-reach .closing-logo { overflow: hidden; }
+.contact-ending .closing-reach .closing-logo img {
+  transform: translateX(-5.9%) scale(1.19);
+  transform-origin: center;
+}
+.contact-ending .closing-social .channel-wa .contact-wa-mark {
+  width: 23px;
+  height: 23px;
+  color: #000;
+}
+.contact-ending .closing-social .channel-wa .contact-wa-mark path[fill="currentColor"] {
+  stroke: none;
+}
+@media(max-width:360px) {
+ header.header.shell .header-action{gap:7px;}
+ header.header.shell .header-phone{display:inline;font-size:clamp(.72rem,3.55vw,.83rem);}
+}
