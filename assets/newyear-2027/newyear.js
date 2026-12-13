@@ -10,7 +10,7 @@ const isSoloProgram=code=>Object.hasOwn(pricing.soloRates,code);
 const visitRates=code=>isSoloProgram(code)?pricing.soloRates[code]:pricing.duoRates[code];
 const rub=price=>money.format(price)+" ₽";
 const travel="Выезд уточним по адресу.";
-const peakPrice=price=>Math.round(price*(100+pricing.peakSurcharge)/100);
+const peakPrice=price=>Math.ceil(price*(100+pricing.peakSurcharge)/10000)*100;
 function visitPeriod(date){
  if(date>="2026-12-01"&&date<="2026-12-29")return 1;
  if(date>="2026-12-30"&&date<="2026-12-31")return 2;
