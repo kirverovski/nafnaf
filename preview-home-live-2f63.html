@@ -307,11 +307,12 @@ html{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.closing-channel,.closing-callback{transition:none!important}}
 </style><!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script><link rel="stylesheet" href="/assets/naf-footer-contact.css?v=1">
 <link rel="stylesheet" href="/assets/naf-home-refresh.css?v=1">
+<link rel="stylesheet" href="/assets/naf-brand-packages.css?v=1">
 </head>
 <body id="top"><a href="#heroes" class="skip">Перейти к программам</a>
 <div class="hero" data-green="emerald">
 <header class="head"><div class="shell head-row">
-<a class="brand" href="#top" aria-label="Нафнафики — в начало"><img src="/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a>
+<a class="brand naf-holiday-brand" href="#top" aria-label="Нафнафики — в начало"><img src="/assets/newyear-2027/media/images/logo-banner.webp" width="677" height="199" alt="NAF NAFIKI SOCHI"></a>
 <nav class="nav" aria-label="Разделы"><a class="btn compact" href="#heroes" data-preview-menu aria-expanded="false" aria-haspopup="dialog" aria-controls="site-menu">Все услуги</a><a href="#packages">Цены</a><a href="#video">Видео</a><a href="#reviews">Отзывы</a><a href="#places">Куда выезжаем</a><a href="#contacts">Контакты</a></nav>
 <div class="head-contact"><a class="tel" href="tel:+79654745262">+7 (965) 474-52-62</a><button type="button" class="btn compact" data-order="">Уточнить дату</button></div>
 <a class="naf-preview-mobile-tel" href="tel:+79654745262" aria-label="Позвонить: +7 (965) 474-52-62">+7 (965) 474-52-62</a>
@@ -346,12 +347,33 @@ html{overflow-x:clip}
 <li><img src="/images/miniblocks/blok8.webp" alt="" width="100" height="100" loading="lazy">Аквагрим от 1,5 ч</li>
 <li><img src="/images/miniblocks/blok5.webp" alt="" width="100" height="100" loading="lazy">Мини-фокусы от 2 ч</li>
 </ul><div class="mid"><strong>от 4 500 ₽</strong><button type="button" class="btn gold" data-order="">Узнать стоимость</button></div></div></section>
-<section id="packages" class="island tariffs block"><div class="shell"><div class="heading"><p class="kicker">Готовые решения</p><h2>Три способа устроить праздник</h2><p>Выберите готовый пакет с аниматорами и дополнениями.</p></div>
+<section id="packages" class="island tariffs block" aria-labelledby="packages-title"><div class="shell">
+<div class="heading"><p class="kicker">Готовые решения</p><h2 id="packages-title">Пакетные предложения</h2><p>Три готовых формата: от праздника с любимым героем до вечеринки с большим бумажным шоу.</p></div>
 <div class="pricing">
-<article class="pack"><h3>Стандарт</h3><ul><li>1 аниматор на 2 часа</li><li>Игры, реквизит и музыка</li><li>Аквагрим и фигуры из шаров</li><li>Поздравление и вынос торта</li></ul><strong class="sum">10 990 ₽</strong><button type="button" class="btn gold" data-order="Стандарт">Выбрать пакет</button></article>
-<article class="pack feature"><h3>Супер</h3><ul><li>2 аниматора на 2 часа</li><li>Мыльное или химическое шоу</li><li>Шар-сюрприз</li><li>Поздравление и вынос торта</li></ul><strong class="sum">17 990 ₽</strong><button type="button" class="btn gold" data-order="Супер">Выбрать пакет</button></article>
-<article class="pack"><h3>Мега Пати</h3><ul><li>2 аниматора на 2 часа</li><li>Бумажное шоу с пушкой и дым-машиной</li><li>Шар-сюрприз</li><li>Поздравление и вынос торта</li></ul><strong class="sum">33 990 ₽</strong><button type="button" class="btn gold" data-order="Мега Пати">Выбрать пакет</button></article>
-</div></div></section>
+<article class="pack pack--standard" aria-labelledby="pack-standard">
+  <div class="pack-top"><span class="pack-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h22v5H5zM7 15v11h18V15M16 10v16M16 10H11a3 3 0 1 1 3-3l2 3Zm0 0h5a3 3 0 1 0-3-3l-2 3Z"/></svg></span><span class="pack-saving">Выгода 3 310 ₽</span></div>
+  <h3 id="pack-standard">Стандарт</h3>
+  <ul class="pack-list" role="list"><li>Любой аниматор (на 2 часа)</li><li>Музыкальное сопровождение</li><li>Тематический сценарий и реквизит</li><li>Аквагрим</li><li>Фигурки из шариков</li><li>Вынос торта</li><li>Торжественное поздравление</li></ul>
+  <div class="pack-amounts"><strong class="sum">10 990 ₽</strong><del class="pack-old" aria-label="Прежняя цена: 14 300 ₽">14 300 ₽</del></div>
+  <button type="button" class="btn gold pack-order" data-order="Стандарт" aria-label="Заказать пакет «Стандарт»">Заказать</button>
+</article>
+<article class="pack pack--super feature" aria-labelledby="pack-super">
+  <div class="pack-top"><span class="pack-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 19.8 11.6l9.2 1.1-6.8 6.2 1.9 9.1-8.1-4.8L7.9 28l1.9-9.1L3 12.7l9.2-1.1L16 3Z"/></svg></span><span class="pack-hit">Хит</span><span class="pack-saving">Выгода 5 410 ₽</span></div>
+  <h3 id="pack-super">Супер</h3>
+  <ul class="pack-list" role="list"><li>2 любых аниматора (на 2 часа)</li><li>Музыкальное сопровождение</li><li>Тематический сценарий и реквизит</li><li>Аквагрим</li><li>Фигурки из шариков</li><li>Шар-сюрприз</li><li>Шоу-программа: мыльное или химическое</li><li>Вынос торта</li><li>Торжественное поздравление</li></ul>
+  <div class="pack-amounts"><strong class="sum">17 990 ₽</strong><del class="pack-old" aria-label="Прежняя цена: 23 400 ₽">23 400 ₽</del></div>
+  <button type="button" class="btn gold pack-order" data-order="Супер" aria-label="Заказать пакет «Супер»">Заказать</button>
+</article>
+<article class="pack pack--mega" aria-labelledby="pack-mega">
+  <div class="pack-top"><span class="pack-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 27 4.5-15 10.5 10.5L6 27ZM12 17l-2.7 8.6M18 10l2-4m3 8 4-2m-5-3 3-3m1 12h3M16 7V4"/></svg></span><span class="pack-saving">Выгода 10 210 ₽</span></div>
+  <h3 id="pack-mega">Мега Пати</h3>
+  <ul class="pack-list" role="list"><li>2 любых аниматора (на 2 часа)</li><li>Мощная портативная колонка</li><li>Тематический сценарий и реквизит</li><li>Аквагрим</li><li>Фигурки из шариков</li><li>Шар-сюрприз</li><li>Бумажное шоу (20 кг бумаги)</li><li>Дым-машина и пушка для бумаги</li><li>Вынос торта</li><li>Торжественное поздравление</li></ul>
+  <div class="pack-amounts"><strong class="sum">33 990 ₽</strong><del class="pack-old" aria-label="Прежняя цена: 44 200 ₽">44 200 ₽</del></div>
+  <button type="button" class="btn gold pack-order" data-order="Мега Пати" aria-label="Заказать пакет «Мега Пати»">Заказать</button>
+</article>
+</div>
+<p class="package-travel">Стоимость выезда уточним по вашему адресу.</p>
+</div></section>
 <section id="pick" class="island inset quiz block"><div class="shell quiz-grid"><div class="quiz-copy"><p class="kicker">Быстрый подбор</p><h2>Ещё не решили, кого пригласить?</h2><p>Выберите возраст и формат. Покажем подходящую подборку с ценами.</p></div>
 <form id="chooser" class="chooser" method="dialog"><label>Возраст детей<select id="age"><option value="all">Разный возраст</option><option value="small">1–6 лет</option><option value="mid">6–10 лет</option><option value="big">10–15 лет</option></select></label><label>Что ищете<select id="kind"><option value="heroes">Любимого персонажа</option><option value="shows">Зрелищное шоу</option><option value="quests">Приключенческий квест</option></select></label><button class="btn dark" type="submit">Показать программы</button></form>
 </div></section>
