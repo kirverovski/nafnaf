@@ -1,0 +1,142 @@
+.contact-ending{color:#351935;margin:clamp(28px,5vw,86px) max(10px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));scroll-margin-top:16px}
+.closing-card{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;column-gap:clamp(22px,6vw,92px);row-gap:clamp(28px,4vw,48px);max-width:1180px;margin:0 auto;border-radius:clamp(26px,4vw,52px);padding:clamp(28px,5.5vw,74px) clamp(18px,6.6vw,86px) clamp(20px,3vw,38px);
+ background:radial-gradient(ellipse at 9% 0%,#ffedab 0%,transparent 54%),radial-gradient(ellipse at 95% 0%,#ffbdda 0%,transparent 60%),linear-gradient(154deg,#ffd499 11%,#fdb680 57%,#ffbb8e 100%);
+ border:1px solid #fff7dbb0;box-shadow:0 12px 35px #852f5220,inset 0 1px #fff3dc}
+.closing-card:after{content:'';position:absolute;inset:auto -12% -168px 39%;height:214px;z-index:-1;background:#ffd082a0;filter:blur(58px);border-radius:50%;pointer-events:none}
+.closing-reach,.closing-info{display:grid;justify-items:center;min-width:0;text-align:center;align-content:center}
+.closing-logo{width:clamp(178px,23vw,245px);max-width:100%;display:block;min-height:44px;background:#321f34;border-radius:24px;padding:12px 15px;box-shadow:0 9px 24px #9f534935}
+.closing-logo img{display:block;width:100%;height:auto}
+.closing-reach h2{color:#351935;font-size:clamp(1.35rem,3.2vw,2.4rem);line-height:1.04;font-weight:840;letter-spacing:-.043em;margin:19px 0 11px;text-wrap:balance}
+.closing-social{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%;margin:1px 0 16px}
+.closing-channel{display:grid;gap:2px;justify-items:center;align-content:center;background:#fffdf6;color:#351935;min-width:54px;min-height:60px;padding:5px 6px;border-radius:16px;font-size:.65rem;line-height:1.1;font-weight:790;text-decoration:none;box-shadow:0 4px 10px #90414216;transition:box-shadow .2s,transform .2s}
+.closing-channel svg{width:24px;height:24px}
+.channel-max svg{color:#5c379c}.channel-tg svg{color:#12669a}.channel-wa svg{color:#126d46}.channel-phone svg{color:#442543}
+.closing-channel:active,.closing-callback:active{transform:translateY(2px)}
+.closing-tel{color:#351935;font-weight:860;font-variant-numeric:tabular-nums;letter-spacing:-.046em;font-size:clamp(1.55rem,4.6vw,2.74rem);line-height:1.07;text-decoration:none;white-space:nowrap}
+.closing-hours{font-size:clamp(.875rem,2.1vw,1.04rem);margin:6px 0 15px;color:#56303c}
+.closing-callback{display:inline-flex;justify-content:center;align-items:center;max-width:100%;padding:12px clamp(19px,5vw,42px);min-height:49px;color:#361933;border:1px solid #fff8f1;background:#fffdf8;box-shadow:0 4px 15px #8f46311c;border-radius:999px;font-size:clamp(1rem,2.5vw,1.16rem);font-weight:860;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.closing-info{gap:17px}
+.closing-docs{display:grid;gap:9px;justify-items:center}
+.closing-doc-group{display:grid;gap:0;justify-items:center}
+.closing-doc-group+.closing-doc-group{padding-top:8px;position:relative}
+.closing-doc-group+.closing-doc-group:before{content:'';position:absolute;top:0;left:calc(50% - 13px);width:26px;height:1px;background:#81586880}
+.closing-link{background:none;border:0;text-decoration:none;color:#351935;padding:5px 1px;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;line-height:1.27;min-height:44px;white-space:normal;text-align:center;font-size:clamp(.96rem,2.1vw,1.11rem);font-weight:730;cursor:pointer;text-underline-offset:.2em}
+.closing-link:hover,.closing-tel:hover{text-decoration:underline}
+.closing-link:focus-visible,.closing-channel:focus-visible,.closing-callback:focus-visible,.closing-rating:focus-visible,.closing-tel:focus-visible,.closing-logo:focus-visible{outline:2px solid #632568;outline-offset:3px}
+.doc-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#963362;align-self:center}
+.closing-note{max-width:36ch;color:#57313e;font-size:clamp(.85rem,2vw,.97rem);line-height:1.42;margin:0;text-wrap:pretty}
+.closing-rating{display:flex;align-items:center;gap:9px;color:#322138;text-decoration:none;line-height:1.17;padding:8px 11px;background:#fffcf6;border:1px solid #fffdf8;border-radius:17px;box-shadow:0 5px 14px #9b55391a;text-align:left;max-width:100%}
+.closing-rating b{display:block;font-size:.91rem}
+.closing-rating small{display:block;color:#614656;font-size:.73rem;margin-top:3px}
+.closing-yandex{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#db334c;color:#fff;font-size:1.35rem;font-weight:850}
+.closing-star{color:#a75c04;padding-left:1px;font-size:.92rem}
+.closing-base{grid-column:1/-1;border-top:1px solid #863d4940;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:16px;font-size:.84rem;line-height:1.26;color:#57313e}
+.closing-base b{color:#b43463;margin-left:4px}
+.closing-sheet{--doc-edge:clamp(16px,4vw,28px);width:min(630px,calc(100vw - 24px));max-height:calc(100dvh - 26px);padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #edd6e0;border-radius:25px;background:#fffaf0;color:#351935;box-shadow:0 22px 65px #23122861}
+.closing-sheet::backdrop{background:#24142bc0;touch-action:none}
+.closing-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;background:linear-gradient(135deg,#ffe4b2,#ffd4dc);padding:var(--doc-edge);position:sticky;top:0;z-index:1}
+.closing-sheet-head h2{margin:0;font-size:clamp(1.44rem,5vw,2.4rem);line-height:1.04}
+.closing-sheet-tag{color:#783655;margin:0 0 7px;font-size:.74rem;letter-spacing:.085em;font-weight:850}
+.closing-sheet-head .naf-footer-close{min-width:44px;min-height:44px;background:#fff9f3;color:#452245}
+.closing-sheet-body{padding:var(--doc-edge);line-height:1.55}
+.closing-sheet-body h3{margin:16px 0 3px;font-size:1.04rem;line-height:1.2}
+.closing-sheet-body p{margin:0 0 11px}
+.closing-sheet-body a{color:#852c58;text-underline-offset:.17em}
+.closing-sheet-lead{font-weight:720}
+.closing-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.closing-map h3{margin:0 0 7px}
+.closing-map ul{list-style:none;padding:0;margin:0}
+.closing-map a{display:inline-block;padding-block:4px}
+@media(min-width:721px) and (hover:hover){.closing-channel:hover,.closing-callback:hover{transform:translateY(-2px);box-shadow:0 8px 20px #92413930}}
+@media(max-width:720px){
+ .contact-ending{scroll-margin-top:60px}
+ .closing-card{grid-template-columns:1fr;gap:25px;padding-top:30px}
+ .closing-docs{gap:5px}
+ .closing-base{flex-direction:column;text-align:center;gap:6px;padding-top:13px}
+}
+@media(max-width:360px){.closing-card{padding-inline:13px}.closing-social{gap:5px}.closing-channel{min-width:51px}}
+@media(max-width:420px){.closing-map{grid-template-columns:1fr;gap:15px}}
+@media(prefers-reduced-motion:reduce){.closing-channel,.closing-callback{transition:none!important}}
+
+/* One presentation for the approved-home reviews and contacts on every customer page. */
+.naf-reviews,.contact-ending,.closing-sheet{color-scheme:light;font:1rem/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.naf-reviews,.contact-ending,.closing-sheet,.naf-reviews *,.contact-ending *,.closing-sheet *{box-sizing:border-box}
+.naf-reviews{
+ --naf-ink:#351935;--naf-muted:#684452;--naf-card:clamp(240px,21vw,322px);--naf-gap:12px;
+ isolation:isolate;position:relative;overflow:hidden;padding-block:clamp(47px,7vw,102px);color:var(--naf-ink);
+ background:radial-gradient(ellipse at 8% 7%,#fff1e0,transparent 65%),radial-gradient(ellipse at 96% 93%,#f7d8ed,transparent 70%),#f3b99e;
+}
+.naf-review-content{width:min(1370px,100%);margin:0 auto;padding-inline:clamp(16px,4vw,52px)}
+.naf-review-content h2{color:inherit;margin:5px 0 0;max-width:22ch;font-size:clamp(2.18rem,4.55vw,4.65rem);font-weight:860;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.naf-review-content p{color:var(--naf-muted);max-width:58ch;margin:12px 0 16px;font-size:clamp(1rem,1.55vw,1.17rem)}
+.naf-review-content .naf-review-kicker{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:var(--naf-ink);font-size:.875rem;letter-spacing:.085em;text-transform:uppercase;font-weight:840}
+.naf-review-kicker::before{content:"✦";font-size:1.13em}
+.naf-review-rail{width:100%;margin:0;padding:4px 0 14px;min-width:0;display:flex;gap:var(--naf-gap);overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;scrollbar-width:none;scroll-behavior:auto}
+.naf-review-rail::-webkit-scrollbar{display:none}
+.naf-review-rail:focus-visible{outline-offset:-3px}
+.naf-review-track{width:max-content;display:flex;flex:none}
+.naf-review-sequence{width:max-content;display:flex;gap:var(--naf-gap);flex:none;padding-inline-end:var(--naf-gap)}
+.naf-reviews .naf-review-card{
+ flex:0 0 var(--naf-card);width:var(--naf-card);min-width:var(--naf-card);aspect-ratio:3/4;position:relative;display:block;
+ border-radius:clamp(19px,2.4vw,29px);overflow:hidden;background:#fffdfa;color:#351935;text-decoration:none;box-shadow:0 8px 20px #69354022;
+}
+.naf-reviews .naf-review-card img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.naf-reviews .naf-review-video{background:#49323f;color:white}
+.naf-reviews .naf-review-video img{object-fit:cover}
+.naf-review-video::after{content:"";position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#221220b5);pointer-events:none}
+.naf-review-video strong{position:absolute;bottom:15px;left:13px;font-size:.95rem;z-index:1}
+.naf-review-play{position:absolute;right:13px;top:12px;display:grid;place-items:center;width:49px;height:49px;border-radius:50%;background:#ffe168;color:#57341d;box-shadow:0 4px 14px #43261532}
+.naf-review-tag{position:absolute;left:10px;top:11px;background:#fffaf0;color:#351935;padding:4px 9px;border-radius:999px;font-size:.8rem;font-weight:780;line-height:1.15;box-shadow:0 1px 5px #44233424}
+.naf-review-caption{background:#fffdf8;border-radius:20px;padding:14px;margin-top:8px;max-width:none;color:#351935}
+.naf-review-caption blockquote{margin:0;font-weight:740}
+.naf-review-caption cite{display:block;margin-top:4px;font-size:.87rem;font-style:normal;color:var(--naf-muted)}
+.naf-review-action{display:flex;justify-content:center;margin-top:24px}
+.naf-review-button{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 21px;border-radius:999px;color:#351935;background:#ffdd7d;box-shadow:inset 0 1px #fff4bb;font:inherit;font-weight:820;text-decoration:none;text-align:center;line-height:1.2;cursor:pointer}
+.naf-review-button:hover{background:#ffe8a5}
+.naf-review-rail.naf-review-running{overflow-x:hidden}
+.naf-review-running .naf-review-track{animation:naf-review-move var(--naf-review-time,45s) linear infinite;animation-delay:var(--naf-review-phase,0s);will-change:transform}
+@keyframes naf-review-move{to{transform:translate3d(-50%,0,0)}}
+@media(max-width:720px){.naf-reviews{--naf-gap:8px;--naf-card:clamp(186px,55vw,250px)}}
+@media(prefers-reduced-motion:reduce){
+ .naf-review-rail.naf-review-running{overflow-x:auto}
+ .naf-review-running .naf-review-track{animation:none}
+ .naf-review-copy{display:none}
+}
+.contact-ending .closing-social{display:flex;gap:7px}
+.contact-ending .closing-social .closing-channel{
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:12px;color:#000
+}
+.contact-ending .closing-social .closing-channel svg{color:#000;width:23px;height:23px}
+.contact-ending .closing-social .closing-channel svg [fill="currentColor"]{stroke:#000;stroke-width:.45;stroke-linejoin:round}
+.contact-ending .closing-social .closing-channel svg [stroke="currentColor"]{stroke-width:2.5}
+.naf-footer-close{border:0;border-radius:13px;display:grid;place-items:center;font:inherit;font-size:1.45rem;font-weight:780;cursor:pointer}
+.closing-sheet h2,.closing-sheet h3{color:#351935}
+.closing-sheet form{margin:0}
+.naf-callback form:not([method]),.naf-callback label,.naf-callback-actions{display:grid;gap:9px}
+.naf-callback label{font-weight:750}
+.naf-callback input,.naf-callback textarea{display:block;width:100%;padding:10px 13px;border:1px solid #cda6ba;border-radius:12px;background:#fffdf7;color:#351935;font:inherit}
+.naf-callback-actions{display:flex;flex-wrap:wrap;margin-top:9px}
+.naf-callback output{display:block;margin-top:7px;font-size:.86rem}
+.naf-reviews :focus-visible,.closing-sheet :focus-visible{outline:2px solid #632568;outline-offset:3px}
+.naf-reviews .naf-review-rail:focus-visible{outline-offset:-3px}
+
+
+/* Shared New Year contact presentation, including older district pages. */
+/* Match the footer logo's visible art, not its asymmetric transparent canvas. */
+.contact-ending .closing-reach .closing-logo { overflow: hidden; }
+.contact-ending .closing-reach .closing-logo img {
+  transform: translateX(-5.9%) scale(1.19);
+  transform-origin: center;
+}
+.contact-ending .closing-social .channel-wa .contact-wa-mark {
+  width: 23px;
+  height: 23px;
+  color: #000;
+}
+.contact-ending .closing-social .channel-wa .contact-wa-mark path[fill="currentColor"] {
+  stroke: none;
+}
+@media(max-width:360px) {
+ header.header.shell .header-action{gap:7px;}
+ header.header.shell .header-phone{display:inline;font-size:clamp(.72rem,3.55vw,.83rem);}
+}
