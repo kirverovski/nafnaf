@@ -230,6 +230,8 @@
       var t = inner[i];
       if (t.type !== 'open') continue;
       if (t.name === 'h3' && !fields['text:h3']) addTextField('text:h3', i);
+      if (hasClass(open, 'naf-admin-character') && t.name === 'span' && hasClass(t, 'character-name')) addTextField('text:h3', i);
+      if (hasClass(open, 'naf-admin-character') && t.name === 'strong' && hasClass(t, 'catalog-card-price')) addTextField('__displayPrice', i);
       if (t.name === 'p' && !fields['text:p']) addTextField('text:p', i);
       if (t.name === 'img' && hasClass(t, 'card-img')) {
         ['src', 'alt'].forEach(function (name) {
@@ -251,7 +253,9 @@
       }
     }
     delete fields['__lastPillLabel'];
-    return { position: position, start: card.open.start, end: card.close.end, className: attrValueOf(card.open, 'class'), id: idAttr && idAttr.raw != null ? idAttr.raw : null, title: fields['attr:data-title'] ? fields['attr:data-title'].value : '', fields: fields };
+    var displayPrice = fields.__displayPrice;
+    delete fields.__displayPrice;
+    return { displayPrice: displayPrice || null, position: position, start: card.open.start, end: card.close.end, className: attrValueOf(card.open, 'class'), id: idAttr && idAttr.raw != null ? idAttr.raw : null, title: fields['attr:data-title'] ? fields['attr:data-title'].value : '', fields: fields };
   }
 
   function readCards(html) { return findCards(html).map(function (c, idx) { return readCard(html, c, idx); }); }
@@ -266,6 +270,10 @@
 
   function applyChanges(html, model, changes) {
     var edits = [], applied = [], skipped = [];
+    if (model.displayPrice && changes && changes['attr:data-price'] != null) {
+      var display = model.displayPrice, nextPrice = escapeText(changes['attr:data-price']);
+      if (display.raw !== nextPrice) edits.push({ start: display.start, end: display.end, text: nextPrice });
+    }
     Object.keys(changes || {}).forEach(function (fieldId) {
       var field = model.fields[fieldId], value = changes[fieldId];
       if (!field || field.kind === 'meta') { skipped.push(fieldId); return; }
@@ -314,6 +322,10 @@
     var src = html.slice(model.start, model.end), fresh = src, cards = findCards(fresh);
     if (!cards.length) return null;
     var inner = cards[0], edits = [];
+    var displayPrice = readCard(fresh, inner, 0).displayPrice;
+    if (displayPrice && overrides && overrides['attr:data-price'] != null) {
+      edits.push({ start: displayPrice.start, end: displayPrice.end, text: escapeText(overrides['attr:data-price']) });
+    }
     Object.keys(overrides || {}).forEach(function (fieldId) {
       var value = overrides[fieldId], local = localField(fresh, inner, fieldId);
       if (!local) return;
@@ -425,8 +437,27 @@
     { key: 'price', icon: 'logotip/price-icon.webp', alt: 'Стоимость', label: 'Цена' }
   ];
 
+  function buildModernCharacter(d, opts) {
+    var img = d.img || {}, title = d.h3 || d.title || '', price = d.price || '', pills = d.pills || {};
+    var paths = (d.images || []).filter(Boolean);
+    if (img.src && paths.indexOf(img.src) < 0) paths.unshift(img.src);
+    var a = escapePlainAttr, t = escapeText;
+    var pic = img.src ? '<img class="card-img" src="' + a(img.src) + '" alt="' + a(img.alt || title) + '" loading="lazy">' : '';
+    return '<div class="' + a(opts.className) + ' naf-admin-card-generated" data-genre-card="story" data-title="' + a(d.title || title) +
+      '" data-description="' + a(d.desc || d.p || '') + '" data-price="' + a(price) + '" data-full="' + escapeHtmlAttr(d.full || '') +
+      '" data-images="' + a(paths.join(',')) + '">\n' +
+      '<div class="character-art">' + pic + '</div>\n' +
+      '<div class="character-copy"><h3><span class="character-role">Аниматоры</span> <span class="character-name">' + t(title) + '</span></h3>' +
+      '<p>' + t(pills.duration || d.p || '') + '</p><strong class="catalog-card-price">' + t(price) + '</strong>' +
+      (pills.age ? '<span data-card-fact="age" hidden>' + t(pills.age) + '</span>' : '') +
+      '<button class="btn" type="button" data-order="' + a(title) + '">Уточнить дату</button></div>' +
+      '<button class="character-hit" type="button" aria-label="Фото и программа: ' + a(title) +
+      '" aria-haspopup="dialog" aria-controls="costume-view" data-costume="cms" data-frame="0"><span class="costume-mark" aria-hidden="true">+</span></button></div>';
+  }
+
   function buildCardHtml(d, opts) {
     opts = opts || {};
+    if (/\bnaf-admin-character\b/.test(opts.className || '')) return buildModernCharacter(d, opts);
     var cls = opts.className || 'card service-card clickable-card reveal stagger';
     var indent = opts.indent || '            ';
     var img = d.img || {};

@@ -5,7 +5,7 @@ const core = require('../js/admin-core.js');
 
 const ROOT = path.join(__dirname, '..');
 const EXPECT = {
-  'animators.html': 17, 'shows.html': 19, 'masters.html': 8, 'quests.html': 4,
+  'animators.html': 24, 'shows.html': 19, 'masters.html': 8, 'quests.html': 4,
   'decor.html': 4, 'services.html': 13, 'kids1-6.html': 39, 'kids6-10.html': 41,
   'kids10-15.html': 30, 'adults.html': 7
 };
@@ -75,17 +75,17 @@ console.log('\n=== 4. data-full сохраняет HTML-разметку как 
   const card = core.readCards(html)[0];
   const before = card.fields['attr:data-full'].value;
   ok(before.includes('<h3>'), 'в исходном data-full нет тегов — странно');
-  const res = core.applyChanges(html, card, { 'attr:data-full': before.replace('Пиратская программа', 'Пиратская программа обновленная') });
+  const res = core.applyChanges(html, card, { 'attr:data-full': before.replace('Весёлая программа', 'Весёлая программа обновленная') });
   const after = core.readCards(res.html)[0].fields['attr:data-full'].value;
-  ok(after === before.replace('Пиратская программа', 'Пиратская программа обновленная'), 'data-full испорчен при сохранении');
+  ok(after === before.replace('Весёлая программа', 'Весёлая программа обновленная'), 'data-full испорчен при сохранении');
   ok(!after.includes('&lt;h3&gt;'), 'data-full заэкранирован (теги стали текстом) — модалка сломается');
-  ok(res.html.includes('<h3>Описание</h3>'), 'теги внутри атрибута пропали');
+  ok(res.html.includes('<h3>О программе</h3>'), 'теги внутри атрибута пропали');
   console.log('  data-full survives: ' + after.slice(0, 60) + '...');
 }
 
 console.log('\n=== 5. Пилюля «Цена» и h3 правятся независимо ===');
 {
-  const html = pages['animators.html'];
+  const html = pages['shows.html'];
   const card = core.readCards(html)[0];
   const pillKeys = Object.keys(card.fields).filter(k => k.startsWith('pill:'));
   console.log('  поля: ' + pillKeys.join(', '));
@@ -140,7 +140,8 @@ console.log('\n=== 8. lastmod в sitemap.xml ===');
   const out = core.updateSitemapLastmod(xml, ['https://nafnafiki.ru/shows.html', 'https://nafnafiki.ru/'], '2026-11-06');
   ok(out.includes('<loc>https://nafnafiki.ru/shows.html</loc>') && /shows\.html<\/loc>[\s\S]{0,200}?<lastmod>2026-11-06<\/lastmod>/.test(out), 'lastmod shows не обновился');
   ok(/<loc>https:\/\/nafnafiki\.ru\/<\/loc>[\s\S]{0,200}?<lastmod>2026-11-06<\/lastmod>/.test(out), 'lastmod главной не обновился');
-  ok(/<loc>https:\/\/nafnafiki\.ru\/animators\.html<\/loc>[\s\S]{0,200}?<lastmod>2026-09-23<\/lastmod>/.test(out), 'чужой lastmod изменился');
+  const row = /<loc>https:\/\/nafnafiki\.ru\/animators\.html<\/loc>[\s\S]{0,200}?<lastmod>[^<]+<\/lastmod>/;
+  ok(xml.match(row) && out.match(row) && xml.match(row)[0] === out.match(row)[0], 'чужой lastmod изменился');
   console.log('  обновлены только целевые URL');
 }
 
@@ -164,7 +165,7 @@ console.log('  UTF-8 корректен во всех файлах');
 
 console.log('\n=== 11. Умная замена цены в описании ===');
 {
-  const html = pages['animators.html'];
+  const html = pages['shows.html'];
   const cards = core.readCards(html);
   const card = cards.find(c => c.fields['attr:data-price'] && /\d/.test(c.fields['attr:data-price'].value));
   const old = card.fields['attr:data-price'].value;
@@ -275,6 +276,26 @@ console.log('\n=== 15. Карточка без фото и без пилюль (
   ok(!fresh.fields['pill:Длительность'], 'пилюли появились там, где их не задавали');
   ok(!fresh.fields['img:src'], 'img:src появился там, где его не задавали');
   console.log(`  +1 карточка без пилюль и без фото → ${after.length}`);
+}
+
+
+console.log('\n=== 16. Новый каталог: обновление цены, карточек и цены в HTML ===');
+{
+  const html = pages['animators.html'];
+  const cards = core.readCards(html);
+  const c = cards.find(card => card.id === 'minions');
+  ok(c && c.displayPrice && c.displayPrice.value === c.fields['attr:data-price'].value, 'цены должны совпадать');
+  const edited = core.applyChanges(html, c, {'attr:data-price':'от 5 789 ₽','text:h3':'Команда Миньонов'});
+  const after = core.readCards(edited.html).find(card => card.id === 'minions');
+  ok(after.displayPrice.value === 'от 5 789 ₽' && after.fields['attr:data-price'].value === 'от 5 789 ₽', 'цена не обновилась в публичной карточке');
+  ok(after.fields['text:h3'].value === 'Команда Миньонов', 'название не обновилось в публичной карточке');
+  const d = { title:'Пробный герой', h3:'Пробный герой', price:'от 5 000 ₽',
+    img:{src:'/images/test.webp',alt:'Пробный герой'},
+    full:'<p>Пробная программа.</p>', pills:{duration:'1 час',age:'3+'} };
+  const block = core.buildCardHtml(d,{className:c.className});
+  ok(block.includes('data-genre-card=') && block.includes('data-costume="cms"'),'новая карточка не совместима с публичным каталогом');
+  const next=core.readCards(core.insertCardAfter(html,c,block));
+  ok(next.length===25 && next[c.position+1].displayPrice.value === d.price,'админ не добавил рабочую карточку');
 }
 
 console.log(fails ? `\n!!! ПРОВАЛОВ: ${fails}` : '\nВСЕ ТЕСТЫ ПРОЙДЕНЫ');

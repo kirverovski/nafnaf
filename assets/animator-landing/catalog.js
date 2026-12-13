@@ -33,6 +33,17 @@ refreshCatalog();
 const menu=document.querySelector(".mobile-menu");menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>menu.open=false));
 const order=$("order"),regionProgram=$("regional-program"),regionArea=$("regional-area");
 const regionDate=$("regional-date");let last=null;
+const cardName=c=>c?.querySelector(".character-name")?.textContent.trim();
+const heroOptions=regionProgram.querySelector('optgroup[label="Герои"]');
+if(heroOptions&&genreCards.every(c=>c.classList.contains("naf-admin-character"))){
+ const options=genreCards.map(c=>new Option(c.querySelector("h3").textContent.trim(),cardName(c)));
+ heroOptions.replaceChildren(...options);
+}
+for(const c of genreCards){
+ const name=cardName(c), buy=c.querySelector("[data-order]"), details=c.querySelector("[data-costume]");
+ if(name&&buy){buy.dataset.order=name;buy.setAttribute("aria-label","Уточнить дату: "+name);}
+ if(name&&details)details.setAttribute("aria-label","Фото и программа: "+name);
+}
 for(const link of document.querySelectorAll("[data-place-pick]")){
  link.addEventListener("click",()=>{
   regionArea.value=link.dataset.placePick;
@@ -110,6 +121,21 @@ if("IntersectionObserver" in window){
  const title=byId("costume-title"),desc=byId("costume-description"),price=byId("costume-price"),facts=byId("costume-facts"),close=byId("costume-close");
  const nav=byId("costume-nav"),prev=byId("costume-prev"),next=byId("costume-next"),larger=byId("costume-larger"),smaller=byId("costume-smaller"),reset=byId("costume-reset"),zoomText=byId("costume-zoom-text");
  const data=JSON.parse(byId("costume-data").textContent);
+ // Keep rich text from CMS fields inert and copy only basic formatting tags.
+ function applyDescription(value,fallback){
+  if(!value){desc.textContent=fallback||"";return;}
+  const t=document.createElement("template");t.innerHTML=value;
+  const heading=t.content.querySelector("h3");
+  if(heading?.textContent.trim()==="О программе")heading.remove();
+  // The dialog already has its own heading. Plain text in the description
+  // is intentional here: it never inserts arbitrary CMS HTML into the page.
+  const chunks=[...t.content.childNodes].map(n=>n.textContent.trim()).filter(Boolean);
+  desc.textContent=chunks.join("\n")||fallback||"";
+ }
+ function usableImage(path){
+  if(!path)return false;
+  try {const u=new URL(path,location.href);return u.origin===location.origin&&/\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(u.pathname);}catch{return false;}
+ }
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  const pointers=new Map();
  let item=null,origin=null,orderSelected=false,index=0,zoom=1,x=0,y=0,anchor=null,mode=null,oldOverflow="";
@@ -165,10 +191,25 @@ if("IntersectionObserver" in window){
   fit();
  }
  function open(source){
-  const found=data[source.dataset.costume];
-  if(!found)return;
-  item=found;origin=source;orderSelected=false;
-  title.textContent=item.displayName||item.name;desc.textContent=item.desc;
+  const card=source.closest(".naf-admin-character");
+  const found=data[source.dataset.costume]||null;
+  if(!found&&!card)return;
+  if(card){
+   const image=card.querySelector(".card-img");
+   const paths=(card.dataset.images||"").split(",").map(x=>x.trim()).filter(usableImage);
+   const imgPath=image?.getAttribute("src");
+   if(usableImage(imgPath)&&!paths.includes(imgPath))paths.unshift(imgPath);
+   const photos=paths.map(src=>found?.photos.find(p=>p.src===src)||{src,original:true});
+   const name=cardName(card)||card.dataset.title;
+   const price=card.dataset.price===card.dataset.priceBaseline&&found ? found.price :
+     (found ? [card.dataset.price,...found.price.slice(1)] : [card.dataset.price]);
+   const duration=card.querySelector(".character-copy p")?.textContent.trim()||found?.duration;
+   item={...found,name,displayName:card.querySelector("h3")?.textContent.trim()||name,program:name,
+       photos,price,duration,age:card.querySelector('[data-card-fact="age"]')?.textContent.trim()||found?.age};
+  }else item=found;
+  origin=source;orderSelected=false;
+  title.textContent=item.displayName||item.name;
+  applyDescription(card?.dataset.full,card?.dataset.description||item.desc);
   price.replaceChildren();
   item.price.forEach((part,i)=>{if(i)price.append(document.createElement("br"));price.append(document.createTextNode(part));});
   facts.replaceChildren();
@@ -185,7 +226,10 @@ if("IntersectionObserver" in window){
    img.src=p.src;img.alt="";img.decoding="async";b.append(img);b.addEventListener("click",()=>show(i));thumbs.append(b);
   }
   oldOverflow=document.body.style.overflow;
-  dialog.showModal();document.body.style.overflow="hidden";dialog.scrollTop=0;show(Number(source.dataset.frame)||0);
+  dialog.showModal();document.body.style.overflow="hidden";dialog.scrollTop=0;
+  if(item.photos.length){error.hidden=true;show(Number(source.dataset.frame)||0);}
+  else{photo.removeAttribute("src");error.hidden=false;byId("costume-count").value="";}
+  stage.hidden=item.photos.length===0;
   close.focus({preventScroll:true});
  }
  for(const source of document.querySelectorAll("[data-costume]")){
