@@ -18,7 +18,9 @@ function Clean([string]$s) {
 
 $x = [xml](Get-Content $src -Raw -Encoding UTF8)
 $shop = $x.yml_catalog.shop
-$offers = @($shop.offers.offer)
+# Не восстанавливаем снятые с предложения программы при генерации из архивного XML.
+$excludedOfferIds = @('210', '219')
+$offers = @($shop.offers.offer | Where-Object { [string]$_.id -notin $excludedOfferIds })
 if ($offers.Count -lt 1) { throw 'Нет offers' }
 
 # Сеты: один на страницу сайта (URL сета = URL сниппета в поиске)
