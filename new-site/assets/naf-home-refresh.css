@@ -1,0 +1,53 @@
+/* Shared icon dimensions from the approved New Year footer. */
+.contact-ending .closing-social{display:flex;gap:7px}
+.contact-ending .closing-social .closing-channel{
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:12px;color:#000
+}
+.contact-ending .closing-social .closing-channel svg{color:#000;width:23px;height:23px}
+.contact-ending .closing-social .closing-channel svg [fill="currentColor"]{stroke:#000;stroke-width:.45;stroke-linejoin:round}
+.contact-ending .closing-social .closing-channel svg [stroke="currentColor"]{stroke-width:2.5}
+
+.contact-ending .closing-social .channel-wa .contact-wa-mark path[fill="currentColor"]{stroke:none;}
+.contact-ending .closing-reach .closing-logo{overflow:hidden;}
+.contact-ending .closing-reach .closing-logo img{transform:translateX(-5.9%) scale(1.19);transform-origin:center;}
+.contact-ending .closing-rating .closing-yandex-icon{display:block;width:32px;height:32px;max-width:32px;flex:0 0 32px;object-fit:contain;}
+/* This stylesheet is mounted only on the approved redesign. */
+.head .head-row>.brand img{width:144px;}
+.naf-preview-mobile-tel{display:none;}
+@media (min-width:901px) and (max-width:1020px) {
+ .head .head-contact .tel{display:inline;white-space:nowrap;font-size:.88rem;}
+ .head .head-contact .btn{display:none;}
+}
+@media (max-width:900px) {
+ .head .nav,.head .head-contact{display:none;}
+ .head .mobile-menu{display:block;flex:none;}
+ .head .head-row{gap:clamp(4px,1.3vw,10px);}
+ .head .head-row>.brand{padding-inline:9px;}
+ .head .head-row>.brand img{width:clamp(103px,29vw,117px);}
+ .naf-preview-mobile-tel{
+   display:block;margin-inline-start:auto;flex:none;
+   font-size:clamp(.72rem,3.55vw,.96rem);line-height:1.16;font-weight:790;
+   color:var(--hero-ink,#351935);letter-spacing:-.032em;white-space:nowrap;
+   text-decoration:none;font-variant-numeric:tabular-nums;
+ }
+}
+@media (max-width:400px) {
+ .head .mobile-menu summary{font-size:.77rem;padding-inline:8px;}
+}
+/* Reserve scrollport headroom; reveal alpha portraits just above the card. */
+#hero-rail{--actor-overhang:clamp(16px,2.1vw,27px);padding-top:calc(var(--actor-overhang) + 7px);}
+#hero-rail .program.actor-card{overflow:visible;}
+#hero-rail .actor-card .act-scene{overflow:visible;border-radius:24px 24px 0 0;}
+#hero-rail .actor-card .act-scene .actor-alpha{
+ position:absolute;top:calc(-1 * var(--actor-overhang));bottom:auto;left:2%;
+ width:96%;height:calc(100% + var(--actor-overhang));
+ max-width:none;object-fit:contain;object-position:50% 0;
+ overflow:visible;pointer-events:none;border-radius:0;
+}
+#hero-rail .actor-superheroes .act-scene .actor-alpha{left:0;width:100%;}
+@media(max-width:720px){
+ #hero-rail .actor-card .act-scene{border-radius:16px 16px 0 0;}
+}
+@media(prefers-reduced-motion:reduce){
+ #hero-rail .actor-card .actor-alpha{transition:none;}
+}
