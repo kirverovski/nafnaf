@@ -12,6 +12,5 @@
   for(const group of groups) group.hidden=!group.querySelector('.regional-dir-card:not([hidden])');
   const n=cards.filter(c=>!c.hidden).length;
   document.querySelector('#directory-empty').hidden=!!n;
-  document.querySelector('#district-results').textContent=field.value.trim() ? 'Подходит страниц: '+n : '26 посадочных';
  });
 })();
