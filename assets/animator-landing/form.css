@@ -1,0 +1,9 @@
+[data-naf-intake] .naf-anim-consent{display:flex;align-items:flex-start;gap:.55rem;font-size:.88rem;line-height:1.35;color:#3e2944}
+[data-naf-intake] .naf-anim-consent input[type=checkbox]{appearance:auto;flex:0 0 1.15rem;width:1.15rem;height:1.15rem;min-height:0;margin:.12rem 0 0;padding:0;accent-color:#5a3877}
+.naf-anim-consent a,[data-lead-fallback]{color:#50286c;text-decoration:underline;text-underline-offset:.14em}
+[data-naf-intake-status]:empty {display:none!important}
+[data-naf-intake-status][data-state=ok]{color:#135636}
+[data-naf-intake-status][data-state=error]{color:#882b3d}
+#naf-callback-form {display:grid;gap:.75rem}
+#naf-callback-form label:not(.naf-anim-consent){display:grid;gap:.35rem}
+#naf-callback-form input[type=tel]{font:inherit;min-height:44px;width:100%;padding:8px 10px;border:1px solid #d5bdde;border-radius:13px;background:#fffcf5;color:#331e36}

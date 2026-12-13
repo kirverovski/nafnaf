@@ -1,0 +1,85 @@
+/* Shared header, review rail and contact footer. */
+.naf-landing-mast,.naf-landing-mast *{box-sizing:border-box}
+.naf-landing-mast{position:relative;z-index:8;width:100%;margin:0;padding:0;background:transparent;color:inherit;font:1rem/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;isolation:isolate}
+.naf-landing-mast .naf-unified-head .head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1370px,100%);max-width:1370px;min-height:0;margin-inline:auto;padding:17px clamp(12px,4.2vw,24px);border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+.naf-landing-mast .naf-unified-head .head-row>.naf-holiday-brand{display:inline-flex;align-items:center;justify-content:center;flex:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-decoration:none}
+.naf-landing-mast .naf-unified-head .head-row>.naf-holiday-brand img{display:block;width:clamp(124px,16.3vw,203px);height:auto;max-width:none;padding:0;border:0;background:transparent;box-shadow:none}
+.naf-landing-mast .naf-unified-head .naf-unified-head-actions{display:flex;align-items:center;gap:18px;margin:0}
+.naf-landing-mast .naf-unified-phone{display:inline-block;min-width:0;white-space:nowrap;color:inherit;font-size:clamp(1.02rem,2.24vw,1.19rem);font-weight:770;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-decoration:none}
+.naf-landing-mast .preview-menu-trigger:not([hidden]){position:static;inset:auto;display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:13px;background:#fff5e7;color:#371711;box-shadow:0 6px 22px #19060452;cursor:pointer}
+.naf-landing-mast .preview-menu-trigger svg{width:23px;height:23px}
+.naf-landing-mast .mobile-menu{display:block;position:relative;flex:none;font-size:.8rem}
+.naf-landing-mast .mobile-menu nav{position:absolute;right:0;z-index:6;display:grid;gap:6px;min-width:152px;padding:10px;border-radius:12px;background:#fff5e7;color:#371711}
+.menu-ready .naf-landing-mast .mobile-menu{display:none}
+@media (max-width:760px){.naf-landing-mast .naf-unified-head .head-row{padding-inline-start:7px}.naf-landing-mast .naf-unified-head .head-row>.naf-holiday-brand{--brand-art-width:clamp(118px,33vw,173px);width:calc(var(--brand-art-width) * .83);overflow:hidden;justify-content:flex-start}.naf-landing-mast .naf-unified-head .head-row>.naf-holiday-brand img{flex:none;width:var(--brand-art-width);max-width:none;margin-inline-start:calc(var(--brand-art-width) * -.148)}.naf-landing-mast .naf-unified-phone{font-size:clamp(.87rem,4vw,1.10rem)}}
+@media (max-width:720px){.naf-landing-mast .naf-unified-head .head-row{padding-block:12px;gap:clamp(4px,1.3vw,10px)}.naf-landing-mast .naf-unified-head .naf-unified-head-actions{gap:9px}}
+@media (max-width:345px){.naf-landing-mast .naf-unified-head .head-row{gap:5px}.naf-landing-mast .naf-unified-head .naf-unified-head-actions{gap:6px}}
+.naf-landing-page .naf-reviews,.naf-landing-page .naf-review-rail{width:100%;max-width:none;margin-inline:0;padding-inline:0;border-inline:0;border-radius:0;scroll-padding-inline:0}
+.naf-landing-page .contact-ending .closing-yandex-icon{display:block;width:32px;height:32px;max-width:32px;flex:0 0 32px;object-fit:contain}
+.naf-landing-page .contact-ending .closing-callback{text-decoration:none;line-height:1.49}
+.naf-landing-page .contact-ending .closing-reach h2{color:#351935}
+.naf-landing-page .closing-sheet .x,.naf-landing-page #site-menu .menu-close{display:grid;place-items:center;min-width:44px;min-height:44px;background:#fff9f3;color:#452245;border:0;border-radius:50%;font:850 1.2rem/1 system-ui;cursor:pointer}
+.naf-landing-page #site-menu{font:1rem/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.naf-landing-page #site-menu [hidden]{display:none}
+.naf-landing-page #site-menu h2{margin:0;line-height:1.04;font-weight:860;letter-spacing:-.05em}
+.naf-landing-page #site-menu .brand{display:inline-flex;background:#332139;border-radius:16px;padding:8px 13px;flex:none;box-shadow:0 4px 12px #64332036}
+.naf-landing-page #site-menu .under{color:#33253e}
+.naf-landing-page #site-menu .btn{display:inline-flex;align-items:center;border-radius:999px;text-decoration:none;font-weight:820;padding-block:8px;line-height:1.2}
+.naf-landing-page #site-menu .btn.ghost{color:#33253e;background:#fffef9;border:1px solid #ebd8df}
+@media(prefers-reduced-motion:reduce){.naf-landing-page #site-menu[open]{animation:none}}
+
+.preview-menu-trigger{display:none}
+.menu-sheet{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(470px,100%);height:100dvh;max-height:none;max-width:none;border:0;border-left:1px solid #e9d4db;background:#fff9ee;color:#33253e;overscroll-behavior:contain}
+.menu-sheet[open]{display:flex;flex-direction:column;animation:open-menu .27s cubic-bezier(.16,.76,.32,1) both}
+@keyframes open-menu{from{transform:translateX(42px);opacity:0}to{transform:none;opacity:1}}
+.menu-sheet::backdrop{background:#25172792;backdrop-filter:blur(4px)}
+.menu-sheet .menu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));border-bottom:1px solid #eadcdb;background:linear-gradient(110deg,#fff3d3,#ffeaf2);flex:0 0 auto}
+.menu-sheet .brand img{width:100px}
+.menu-close{flex:none}
+.menu-inner{overflow-y:auto;flex:1;min-height:0;padding:15px max(16px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-main{display:grid;gap:13px}
+.menu-main h2,.menu-services h2{font-size:1.72rem}
+.menu-main nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.menu-main nav a,.menu-links a,.menu-back{padding:9px 11px;text-align:left;border-radius:13px;color:#33253e;border:1px solid #ebd8df;background:#fffcf8;font-weight:770;text-decoration:none}
+.menu-main nav a:hover,.menu-links a:hover{background:#ffe9b0}
+.menu-to-services{display:flex;justify-content:space-between;align-items:center;border:0;cursor:pointer;background:#ffdc76;color:#33253e;border-radius:15px;padding:12px 14px;font-weight:850;font-size:1.02rem;min-height:48px}
+.menu-to-services span,.menu-group summary span{color:#823f62}
+.menu-contacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.menu-contacts .btn{min-height:43px;padding-inline:11px;font-size:.88rem}
+.menu-services{display:grid;gap:8px}
+.menu-services .menu-back{justify-self:start;min-height:42px}
+.menu-group{border-radius:14px;background:#fffaf4;border:1px solid #ead8df}
+.menu-group summary{display:flex;align-items:center;justify-content:space-between;list-style:none;padding:10px 12px;font-weight:830;cursor:pointer}
+.menu-group summary::-webkit-details-marker{display:none}
+.menu-group[open] summary span{rotate:90deg}
+.menu-links{display:grid;gap:5px;padding:0 7px 8px}
+.menu-links a{font-size:.9375rem;border-color:#efe4e9}
+.menu-links a em{font-size:.8rem;color:#784866;font-style:normal}
+.menu-divider{margin:0;border:0;border-top:1px solid #e8d4e0}
+.menu-sheet .menu-label{font-size:.875rem;color:#644f66;margin:0}
+.menu-sheet .btn.dark{background:#33243b;color:white}
+
+/* The header slot preserves the row; the actual menu lives at viewport level. */
+.naf-unified-head .home-menu-slot {display:block;flex:0 0 44px;width:44px;height:44px;}
+.home-fixed-menu:not([hidden]) {
+ position:fixed;inset:auto;z-index:24;display:grid;place-items:center;
+ top:max(var(--home-menu-top,12px),env(safe-area-inset-top,0px));
+ right:max(var(--home-menu-right,12px),env(safe-area-inset-right,0px));
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ border:0;border-radius:13px;background:#fff5e7;color:#371711;
+ box-shadow:0 6px 22px #19060452;cursor:pointer;
+}
+.home-fixed-menu svg {width:23px;height:23px;}
+.home-fixed-menu:focus-visible {outline:2px solid #351935;outline-offset:3px;}
+
+
+/* Keep the masthead on the actual first section’s surface; no separate green banner. */
+.naf-landing-page .directory-hero {padding-top:0}
+.naf-landing-page .directory-hero > .shell:not(.head-row) {padding-top:26px}
+.naf-landing-page .directory-hero .naf-landing-mast .shell {padding-top:17px}
+@media (max-width:720px){.naf-landing-page .directory-hero .naf-landing-mast .shell {padding-top:12px}}
+/* Same seasonal callout as on the approved homepage, only in the first shortcut. */
+.regional .region-shortcuts .jump-tile.t1.naf-season-offer {
+ color:#fff;background:radial-gradient(ellipse at 78% 12%,#b56587,transparent 58%),linear-gradient(120deg,#422248,#643c62);
+}
+.regional .region-shortcuts .jump-tile.t1.naf-season-offer b {color:#fff9;opacity:1}

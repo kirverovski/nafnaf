@@ -1,0 +1,8 @@
+/* Character catalogue: add searchable programme cards to the approved regional design. */
+.naf-general-animators .catalog-search{display:grid;grid-template-columns:1fr;gap:7px;max-width:560px;margin:18px auto 12px;color:#351935}
+.naf-general-animators .catalog-search label{font-weight:760}
+.naf-general-animators .catalog-search input{appearance:none;display:block;width:100%;min-width:0;min-height:48px;padding:10px 15px;border:1px solid #d6bad8;border-radius:15px;background:#fffdf9;color:#351935;font:inherit}
+.naf-general-animators .catalog-search input:focus-visible{outline:2px solid #673479;outline-offset:2px}
+.naf-general-animators .catalog-empty{margin:12px auto 22px;max-width:560px;padding:12px 15px;background:#fffdfa;border:1px solid #e8d8e3;border-radius:15px}
+.naf-general-animators .hero-copy h1{max-width:18ch}
+@media (max-width:720px){.naf-general-animators .hero-copy h1{max-width:none}}
