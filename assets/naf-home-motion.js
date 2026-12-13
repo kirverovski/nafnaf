@@ -85,7 +85,7 @@
     state.lastWritten = rail.scrollLeft;
     wake();
   }
-  for (const [selector, speed] of [['#review-rail', 25], ['#video-rail', 22]]) {
+  for (const [selector, speed] of [['#review-rail:not(.naf-review-rail)', 25], ['#video-rail', 22]]) {
     const rail = document.querySelector(selector);
     if (!rail) continue;
     const cards = [...rail.children];
