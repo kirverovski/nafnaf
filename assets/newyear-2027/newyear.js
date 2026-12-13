@@ -10,7 +10,7 @@ const isSoloProgram=code=>Object.hasOwn(pricing.soloRates,code);
 const visitRates=code=>isSoloProgram(code)?pricing.soloRates[code]:pricing.duoRates[code];
 const rub=price=>money.format(price)+" ₽";
 const travel="Выезд уточним по адресу.";
-const sale=price=>price*(100-pricing.discount)/100;
+const peakPrice=price=>Math.round(price*(100+pricing.peakSurcharge)/100);
 function visitPeriod(date){
  if(date>="2026-12-01"&&date<="2026-12-29")return 1;
  if(date>="2026-12-30"&&date<="2026-12-31")return 2;
@@ -40,7 +40,7 @@ function syncEstimate(){
  const code=choose.value,date=dateField.value,band=visitPeriod(date),rows=visitRates(code);
  if(!code){showPrice("Выберите программу","Покажем цену по дате и времени.");return;}
  if(rows){
-  const single=isSoloProgram(code), slot=rows.find(([t])=>t===timeField.value);
+  const slot=rows.find(([t])=>t===timeField.value);
   const minAt=period=>Math.min(...rows.map(row=>row[period]).filter(Number.isFinite));
   if(!date){
    showPrice("от "+rub(minAt(1)),slot?"Выберите дату для выбранного времени.":"Выберите дату и время для точной цены.");
@@ -50,18 +50,19 @@ function syncEstimate(){
   if(!slot){showPrice("от "+rub(minAt(band)),"Выберите время. "+travel);return;}
   const price=slot[band];
   if(price==null){showPrice("По запросу","Цену на это время уточнит менеджер.");return;}
-  const discount=!single&&band!==2?"Со скидкой "+pricing.discount+"%. ":"";
-  showPrice(rub(price),discount+travel);
+  showPrice(rub(price),travel);
   return;
  }
  const base=pricing.base[code];
- if(!date){showPrice("от "+rub(sale(base)),"Выберите дату праздника.");return;}
- if(band!==1&&band!==2){showPrice("По запросу","На эту дату нет опубликованного тарифа.");return;}
- if(code==="spectacle"&&band===2){
-  showPrice(rub(base),"Нужно уточнить, доступен ли спектакль на эту дату. "+travel);
+ if(!Number.isFinite(base)){showPrice("По запросу","Уточним цену программы.");return;}
+ if(!date){showPrice("от "+rub(base),"Выберите дату праздника.");return;}
+ if(!band){showPrice("По запросу","На эту дату нет опубликованного тарифа.");return;}
+ const price=band===2?peakPrice(base):base;
+ if(code==="spectacle"&&band!==1){
+  showPrice(rub(price),"Уточним, доступен ли спектакль на эту дату. "+travel);
   return;
  }
- showPrice(rub(band===1?sale(base):base),travel+" Цена не зависит от времени.");
+ showPrice(rub(price),travel+" Цена не зависит от времени.");
 }
 function syncForm(){
  const isSolo=isSoloProgram(choose.value);
