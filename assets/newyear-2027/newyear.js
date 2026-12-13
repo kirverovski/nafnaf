@@ -10,7 +10,6 @@ const isSoloProgram=code=>Object.hasOwn(pricing.soloRates,code);
 const visitRates=code=>isSoloProgram(code)?pricing.soloRates[code]:pricing.duoRates[code];
 const rub=price=>money.format(price)+" ₽";
 const travel="Выезд уточним по адресу.";
-const peakPrice=price=>Math.ceil(price*(100+pricing.peakSurcharge)/10000)*100;
 function visitPeriod(date){
  if(date>="2026-12-01"&&date<="2026-12-29")return 1;
  if(date>="2026-12-30"&&date<="2026-12-31")return 2;
@@ -57,12 +56,13 @@ function syncEstimate(){
  if(!Number.isFinite(base)){showPrice("По запросу","Уточним цену программы.");return;}
  if(!date){showPrice("от "+rub(base),"Выберите дату праздника.");return;}
  if(!band){showPrice("По запросу","На эту дату нет опубликованного тарифа.");return;}
- const price=band===2?peakPrice(base):base;
+ const price=band===2?pricing.peakRates[code]:base;
  if(code==="spectacle"&&band!==1){
   showPrice(rub(price),"Уточним, доступен ли спектакль на эту дату. "+travel);
   return;
  }
- showPrice(rub(price),travel+" Цена не зависит от времени.");
+ const includesTravel=code==="matinee"||code==="corporate";
+ showPrice(rub(price),includesTravel?"Выезд уже входит в стоимость.":travel+" Цена не зависит от времени.");
 }
 function syncForm(){
  const isSolo=isSoloProgram(choose.value);

@@ -35,3 +35,6 @@
 .directory-footer{background:#3f1415;padding:20px 0}.directory-footer .shell{display:flex;flex-wrap:wrap;gap:11px 22px}
 @media(max-width:700px){.newyear-regional h1{font-size:clamp(2.55rem,9.3vw,4.6rem)}.regional-dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:490px){.local-holiday-grid{grid-template-columns:1fr}.regional-crumb{font-size:.83rem}.regional-dir-card{padding:12px}.regional-dir-card p{font-size:.86rem}}
+
+.directory-header-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 20px;margin-bottom:clamp(20px,4vw,36px)}
+.directory-header-row .directory-brand{margin-bottom:0}
