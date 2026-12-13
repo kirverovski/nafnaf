@@ -96,6 +96,33 @@
 
 (() => {
  const qs=id=>document.getElementById(id);
+
+ // Keep live controls aligned with the homepage design without treating draft
+ // texts as contractual terms. The data link points to the existing agreement.
+ const docs=document.querySelector("footer .closing-docs");
+ if(docs&&!docs.querySelector("[data-site-policy]")){
+  const groups=docs.querySelectorAll(".closing-doc-group");
+  const privacy=docs.querySelector('a[href*="privacy.html"]');
+  if(groups.length===2&&privacy&&!qs("foot-returns")&&!qs("foot-terms")){
+   const addDoc=(group,id,label,contents,prepend=false)=>{
+    const button=document.createElement("button");
+    button.type="button";button.className="closing-link";button.dataset.footerPanel=id;
+    button.dataset.sitePolicy="true";button.setAttribute("aria-haspopup","dialog");
+    button.setAttribute("aria-controls",id);button.textContent=label;
+    prepend?group.prepend(button):group.append(button);
+    const panel=document.createElement("dialog");panel.id=id;panel.className="closing-sheet";
+    const title=id+"-heading";panel.setAttribute("aria-labelledby",title);
+    panel.innerHTML='<div class="closing-sheet-head"><div><p class="closing-sheet-tag">НАФНАФИКИ · СОЧИ</p><h2 id="'+title+'">'+label+'</h2></div><form method="dialog"><button class="x" aria-label="Закрыть" type="submit" autofocus>×</button></form></div><div class="closing-sheet-body">'+contents+'</div>';
+    document.body.append(panel);
+   };
+   addDoc(groups[0],"foot-returns","Отмена, перенос и возврат",
+    '<p>Если нужно отменить или перенести заказ либо обсудить возврат, свяжитесь с нами. Укажите дату праздника и имя, на которое он оформлен.</p><p><a href="tel:+79654745262">Позвонить</a> · <a href="https://wa.me/79654745262" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a></p>',true);
+   const agree=document.createElement("a");agree.className="closing-link";agree.dataset.sitePolicy="true";
+   agree.href="/privacy.html#consent";agree.textContent="Согласие на обработку персональных данных";privacy.after(agree);
+   addDoc(groups[1],"foot-terms","Условия пользования сайтом",
+    '<p>Заявка на сайте не подтверждает заказ. Дату, программу и итоговую стоимость согласуем до оплаты.</p><p>Как обрабатываются данные при отправке заявки, указано в <a href="/privacy.html">политике конфиденциальности</a>.</p>');
+  }
+ }
  for(const entry of document.querySelectorAll("button[data-footer-panel]")){
   const panel=qs(entry.dataset.footerPanel);
   if(!panel||typeof panel.showModal!=="function")continue;
