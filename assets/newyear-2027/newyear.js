@@ -89,7 +89,48 @@ for(const sheet of sheets){
    returnFocus.get(sheet)?.focus({preventScroll:true});
  });
 }
-$("open-menu").addEventListener("click",e=>open(menu,e.currentTarget));
+const holidayMenuButton=$("open-menu");
+function pinHolidayMenuButton(button){
+ const row=button?.closest(".header-action");
+ const main=button?.closest("main");
+ if(!row||!main||main.parentElement!==document.body)return;
+ const initial=button.getBoundingClientRect();
+ const slot=document.createElement("span");
+ slot.setAttribute("aria-hidden","true");
+ slot.className="holiday-menu-anchor";
+ Object.assign(slot.style,{display:"block",flex:"0 0 auto",width:initial.width+"px",height:initial.height+"px"});
+ // Detach from the clipped first screen without changing the existing slot,
+ // handlers, or native dialog. Body-level positioning also works on iOS.
+ button.replaceWith(slot);
+ main.before(button);
+ Object.assign(button.style,{
+  position:"fixed",zIndex:"24",margin:"0",
+  top:"max(var(--holiday-menu-top, 12px), env(safe-area-inset-top, 0px))",
+  right:"max(var(--holiday-menu-right, 12px), env(safe-area-inset-right, 0px))"
+ });
+ function align(){
+  const rect=slot.getBoundingClientRect();
+  const top=Math.max(0,Math.round(rect.top+window.scrollY));
+  const right=Math.max(0,Math.round(document.documentElement.clientWidth-rect.right));
+  button.style.setProperty("--holiday-menu-top",top+"px");
+  button.style.setProperty("--holiday-menu-right",right+"px");
+ }
+ align();
+ window.addEventListener("resize",align,{passive:true});
+ window.addEventListener("pageshow",align);
+ if("ResizeObserver" in window){
+  const observer=new ResizeObserver(align);
+  observer.observe(row.closest(".header")||row);
+ }
+}
+pinHolidayMenuButton(holidayMenuButton);
+holidayMenuButton.setAttribute("aria-controls","menu");
+holidayMenuButton.setAttribute("aria-expanded","false");
+holidayMenuButton.addEventListener("click",e=>{
+ open(menu,e.currentTarget);
+ holidayMenuButton.setAttribute("aria-expanded","true");
+});
+menu.addEventListener("close",()=>holidayMenuButton.setAttribute("aria-expanded","false"));
 menu.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>menu.close()));
 document.addEventListener("click",e=>{
  const detail=e.target.closest("[data-details]");
