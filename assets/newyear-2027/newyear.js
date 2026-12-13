@@ -127,6 +127,8 @@ pinHolidayMenuButton(holidayMenuButton);
 holidayMenuButton.setAttribute("aria-controls","menu");
 holidayMenuButton.setAttribute("aria-expanded","false");
 holidayMenuButton.addEventListener("click",e=>{
+ // The common site menu upgrades this control; keep the local menu as a fallback.
+ if(holidayMenuButton.getAttribute("aria-controls")==="site-menu")return;
  open(menu,e.currentTarget);
  holidayMenuButton.setAttribute("aria-expanded","true");
 });
@@ -264,4 +266,14 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduc
  const io=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add("shown");io.unobserve(item.target);}}),{threshold:.08});
  document.querySelectorAll(".reveal").forEach(n=>io.observe(n));
  document.documentElement.classList.add("has-reveal");
+}
+
+document.addEventListener("naf:holiday-order",e=>{
+ if(order.open)return;
+ syncForm();open(order,e.detail?.trigger||holidayMenuButton);
+});
+{
+ const siteNavigation=document.createElement("script");
+ siteNavigation.src="/assets/animator-landing/menu.js?v=shared-dock1";
+ document.head.append(siteNavigation);
 }

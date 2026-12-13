@@ -1,0 +1,51 @@
+/* Old mobile dock appearance, shared modern drawer and viewport trigger. */
+#nf-mobile-dock {display:none;}
+html.nf-holiday-nav dialog.nf-site-menu {
+ position:fixed;margin:0;padding:0;max-width:none;max-height:none;
+}
+.nf-standalone-menu:not([hidden]) {
+ position:fixed;display:grid;place-items:center;min-width:44px;min-height:44px;
+ top:max(12px,env(safe-area-inset-top,0px));
+ right:max(14px,env(safe-area-inset-right,0px));z-index:24;
+ border:0;border-radius:13px;background:#fff5e7;color:#371711;
+ box-shadow:0 6px 22px #19060452;cursor:pointer;padding:0;
+}
+.nf-standalone-menu svg {width:23px;height:23px;}
+#nf-dock-contact {box-sizing:border-box;width:min(410px,calc(100% - 28px));border:1px solid #e9d4db;
+ border-radius:21px;padding:17px;background:#fff9f0;color:#33253e;box-shadow:0 10px 65px #190c3070;
+ color-scheme:light;font:1rem/1.35 system-ui,sans-serif;}
+#nf-dock-contact::backdrop {background:#15102381;backdrop-filter:blur(4px);}
+.nf-dock-contact-head {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.nf-dock-contact-head h2 {margin:0;font:800 1.22rem/1.1 system-ui,sans-serif;}
+.nf-dock-contact-head button {flex:none;width:44px;height:44px;border:1px solid #eadbd7;border-radius:14px;background:#fff;color:#33253e;font-size:1.55rem;line-height:1;cursor:pointer;}
+.nf-dock-contact-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.nf-dock-contact-links a {display:grid;place-items:center;min-height:45px;padding:6px;border-radius:12px;background:#f4e9f8;color:#33253e;text-decoration:none;font-weight:750;}
+.nf-dock-contact-links a:first-child{background:#ffdf75;}
+.nf-dock-contact-number{display:block;color:#33253e;text-align:center;margin-top:12px;font-weight:750;}
+@media (max-width:768px) {
+ html[data-naf-nav-ready] { --nf-dock-bottom:max(12px,env(safe-area-inset-bottom,0px)); }
+ html[data-naf-nav-ready] body {padding-bottom:calc(var(--nf-dock-bottom) + 60px);}
+ #nf-mobile-dock {
+  --edge:clamp(16px,calc((100vw - 319px)/2),35px);
+  position:fixed;inset:auto max(var(--edge),env(safe-area-inset-right,0px)) var(--nf-dock-bottom) max(var(--edge),env(safe-area-inset-left,0px));
+  height:50px;z-index:23;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(2px,1vw,5px);align-items:center;
+  padding:0 clamp(7px,calc((100vw - 322px)*.3),20px);box-sizing:border-box;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:50px;border:1px solid rgba(255,255,255,.3);box-shadow:0 -4px 20px rgba(0,0,0,.2);
+  color:#333;font:600 11px/1.1 system-ui,sans-serif;
+ }
+ /* Same glass treatment on the dark seasonal theme, with legible labels. */
+ html.nf-holiday-nav #nf-mobile-dock{background:rgba(255,255,255,.80);}
+ #nf-mobile-dock .mbn-btn {
+  box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;justify-self:center;gap:2px;
+  min-height:44px;width:100%;max-width:50px;min-width:0;background:none;color:#333;border:0;border-radius:12px;
+  padding:3px 0;cursor:pointer;font:inherit;line-height:1.1;text-decoration:none;box-shadow:none;
+ }
+ #nf-mobile-dock .mbn-icon{display:block;width:28px;height:28px;object-fit:contain;flex:none;margin:0;}
+ #nf-mobile-dock .mbn-label{display:block;color:#333;white-space:nowrap;line-height:1.1;text-align:center;font-size:11px;font-weight:600;}
+ #nf-mobile-dock .mbn-discount::after{content:"!";position:absolute;top:-1px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff4b6a;color:#fff;font-size:7px;font-weight:800;display:grid;place-items:center;line-height:1;pointer-events:none;animation:nfDockBadge 1.2s ease-in-out infinite;}
+ #nf-mobile-dock .mbn-btn:focus-visible,.nf-standalone-menu:focus-visible{outline:2px solid #66367b;outline-offset:1px;}
+ html[data-naf-nav-ready] :is(#floating,.naf-holiday-floating,.holiday-fab,#home-back-to-top) {bottom:calc(var(--nf-dock-bottom) + 60px);}
+}
+@keyframes nfDockBadge{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@media (prefers-reduced-motion:reduce){#nf-mobile-dock .mbn-discount::after{animation:none;}}
