@@ -118,3 +118,7 @@
  .discount-question-actions{justify-content:start}
 }
 @media(max-width:580px){.discount-offer-grid{grid-template-columns:1fr}.discount-ticket h2{font-size:clamp(4.35rem,18vw,6.25rem)}}
+
+/* Review reward: keep both alternatives readable on narrow screens. */
+.discount-feedback-amount .discount-bonus-choice{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;max-width:100%;font-size:clamp(.93rem,1.5vw,1.05rem)}
+.discount-bonus-choice img{display:block;width:clamp(5.3rem,12vw,7.2rem);height:auto;flex:none}
