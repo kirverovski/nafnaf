@@ -142,6 +142,10 @@
       document.dispatchEvent(new Event("naf:form-delivered"));
       if(f.matches('[data-naf-program-goal]')&&f.elements.namedItem("program")?.value&&fields.phone&&typeof window.ym==="function"){
         try { window.ym(109547647,"reachGoal","naf_program_lead_success"); } catch {}
+      }else if(fields.kind==="booking"&&fields.phone&&
+        (fields.source_path==="/animators.html"||/^\/animatory\/[a-z0-9-]+\.html$/.test(fields.source_path))&&typeof window.ym==="function"){
+        // Count only Cloud-acknowledged animator bookings, not views, clicks or callbacks.
+        try { window.ym(109547647,"reachGoal","naf_animator_lead_success"); } catch {}
       }
       f.reset(); feedback.dataset.state="ok";
       feedback.textContent=fields.kind==="review"?"Спасибо! Ваш отзыв отправлен.":"Заявка отправлена. Мы свяжемся с вами по указанному номеру.";
