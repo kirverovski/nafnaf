@@ -1,0 +1,15 @@
+/* Production motion for the updated homepage only. */
+#quests.island { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+#tape-quest { border-radius:0; }
+.ribbon .flow { gap:0; animation:naf-home-ticker 30s linear infinite; }
+.ribbon .flow > span { flex:none; }
+@keyframes naf-home-ticker { to { transform:translateX(-25%); } }
+@media (hover:hover) { .ribbon:hover .flow { animation-play-state:paused; } }
+.ribbon:active .flow { animation-play-state:paused; }
+[data-naf-moving-reviews] { scroll-snap-type:none; scroll-behavior:auto; }
+[data-naf-moving-reviews] > * { scroll-snap-align:none; }
+#hero-rail .actor-superheroes .act-scene .actor-alpha { object-position:50% 100%; }
+@media (prefers-reduced-motion:reduce) {
+ .ribbon .flow { animation:none!important; }
+ [data-naf-moving-reviews] > [data-naf-review-copy] { display:none!important; }
+}
