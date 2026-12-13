@@ -1,9 +1,10 @@
-.travel-quote{border-top:1px solid #ffdcaa65;margin:.38rem 0 0;padding-top:.36rem;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;color:#fff4da}
-.travel-quote div{display:grid;gap:1px}
-.travel-quote dt{font-size:.77rem;line-height:1.15;color:#ffedc4}
-.travel-quote dd{margin:0;font-size:.97rem;font-weight:770;line-height:1.18}
-.travel-quote #holiday-travel-total{color:#ffdc79}
-.travel-select-note{font-size:.83rem;color:#704631;line-height:1.26}
+/* The quote sits on the light gold order-price card. */
+.order-price .travel-quote{border-top:1px solid #6b392455;margin:.38rem 0 0;padding-top:.36rem;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;color:#4d2514}
+.order-price .travel-quote div{display:grid;gap:2px;min-width:0}
+.order-price .travel-quote dt{font-size:.8rem;line-height:1.2;color:#684031;font-weight:650}
+.order-price .travel-quote dd{margin:0;font-size:1rem;font-weight:770;line-height:1.2;font-variant-numeric:tabular-nums}
+.order-price .travel-quote #holiday-travel-total{color:#641b19;font-size:1.08rem;font-weight:850}
+#request-form .travel-select-note{font-size:.83rem;color:#f0c99e;line-height:1.35}
 .travel-disclosure{width:min(980px,calc(100% - 24px));margin:clamp(18px,3vw,28px) auto 0;text-align:center;scroll-margin-top:80px}
 .travel-disclosure>.travel-toggle{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:.8rem;margin:0;padding:.72rem 1.22rem;cursor:pointer;list-style:none;background:linear-gradient(110deg,#fff1ad,#ffd35d);border:1px solid #fff0a9;color:#3f221b;font:inherit;font-weight:800;line-height:1.2}
 .travel-disclosure>.travel-toggle::-webkit-details-marker{display:none}
