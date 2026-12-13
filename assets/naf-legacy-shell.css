@@ -1,0 +1,17 @@
+[data-naf-legacy-shell] .header .naf-legacy-brand{display:inline-flex;flex:none;align-items:center}
+[data-naf-legacy-shell] .header .naf-legacy-brand img{display:block;width:clamp(112px,28vw,184px);height:auto}
+[data-naf-legacy-shell] .naf-legacy-actions{display:flex;align-items:center;gap:9px;white-space:nowrap;margin-left:12px}
+[data-naf-legacy-shell] .naf-legacy-phone{font-weight:770;color:#351935;font-size:clamp(.79rem,2.4vw,1.05rem);text-decoration:none}
+[data-naf-legacy-shell] .naf-legacy-menu,[data-naf-legacy-shell] .closing-sheet .x{display:grid;place-items:center;min-width:44px;min-height:44px;flex:none;border:0;border-radius:13px;background:#fff5e7;color:#371711;cursor:pointer}
+[data-naf-legacy-shell] .naf-legacy-menu svg{width:23px}
+[data-naf-legacy-shell] .naf-reviews,[data-naf-legacy-shell] .naf-review-rail{width:100%;margin-inline:0;padding-inline:0}
+[data-naf-legacy-shell] .contact-ending{padding-bottom:85px}
+@media(min-width:1040px){[data-naf-legacy-shell] .naf-legacy-menu{display:none}}
+
+@media(max-width:1039px){[data-naf-legacy-shell] .header .header-inner{justify-content:space-between}[data-naf-legacy-shell] .naf-legacy-actions{margin-left:0}}
+@media(max-width:768px){
+  [data-naf-legacy-shell] .header .header-inner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 10px}
+  [data-naf-legacy-shell] .header .naf-legacy-brand{grid-row:1;grid-column:1;justify-self:start}
+  [data-naf-legacy-shell] .header .naf-legacy-actions{grid-row:1;grid-column:2;justify-self:end}
+  [data-naf-legacy-shell] .header #openModal{grid-row:2;grid-column:1/-1;justify-self:center}
+}
