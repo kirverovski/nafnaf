@@ -1,0 +1,42 @@
+/* Shared mobile dock stays below the fixed scroll-to-top button. */
+@media(max-width:768px){
+ html[data-naf-nav-ready] body.support #home-back-to-top {
+  bottom:calc(var(--nf-dock-bottom,12px) + 60px);
+ }
+}
+.support .nf-site-menu .nf-nav-group summary{color:#2e203c}
+@media(max-width:768px){
+ html[data-naf-nav-ready] body.support #home-back-to-top:not([hidden]) {
+  animation:naf-support-dock-arrow-in .25s ease both;
+ }
+}
+@keyframes naf-support-dock-arrow-in{from{opacity:0}to{opacity:.9}}
+@media(max-width:768px) and (prefers-reduced-motion:reduce){
+ html[data-naf-nav-ready] body.support #home-back-to-top:not([hidden]){animation:none}
+}
+
+/* Header and footer only on Reviews and Partners. */
+.support .support-hero .naf-unified-head .head-row{
+ padding-inline:clamp(12px,4.2vw,24px);
+}
+.support .support-hero .naf-unified-head .naf-unified-phone{
+ font-size:clamp(1.02rem,2.24vw,1.19rem);
+ line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.support .contact-ending .closing-social{display:flex;gap:7px}
+.support .contact-ending .closing-channel{
+ display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:12px;color:#000;
+}
+.support .contact-ending .closing-channel svg{color:#000;width:23px;height:23px}
+.support .contact-ending .closing-channel svg [fill="currentColor"]{stroke:#000;stroke-width:.45;stroke-linejoin:round}
+.support .contact-ending .closing-channel svg [stroke="currentColor"]{stroke-width:2.5}
+.support .contact-ending .channel-wa .contact-wa-mark path[fill="currentColor"]{stroke:none}
+.support .contact-ending .closing-logo{overflow:hidden}
+.support .contact-ending .closing-logo img{transform:translateX(-5.9%) scale(1.19);transform-origin:center}
+@media(max-width:760px){
+ .support .support-hero .naf-unified-head .head-row{padding-inline-start:7px}
+ .support .support-hero .naf-unified-head .naf-unified-phone{font-size:clamp(.87rem,4vw,1.10rem)}
+}
+@media(max-width:430px){
+ .support .support-hero .naf-unified-head .head-row{padding-inline-end:10px;gap:5px}
+}

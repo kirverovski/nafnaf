@@ -1,0 +1,14 @@
+/* Match the footer logo's visible art, not its asymmetric transparent canvas. */
+.contact-ending .closing-reach .closing-logo { overflow: hidden; }
+.contact-ending .closing-reach .closing-logo img {
+  transform: translateX(-5.9%) scale(1.19);
+  transform-origin: center;
+}
+.contact-ending .closing-social .channel-wa .contact-wa-mark {
+  width: 23px;
+  height: 23px;
+  color: #000;
+}
+.contact-ending .closing-social .channel-wa .contact-wa-mark path[fill="currentColor"] {
+  stroke: none;
+}

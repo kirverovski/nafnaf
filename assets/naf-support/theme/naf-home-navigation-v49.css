@@ -1,0 +1,39 @@
+/* The header slot preserves the row; the actual menu lives at viewport level. */
+.naf-unified-head .home-menu-slot {display:block;flex:0 0 44px;width:44px;height:44px;}
+.home-fixed-menu:not([hidden]) {
+ position:fixed;inset:auto;z-index:24;display:grid;place-items:center;
+ top:max(var(--home-menu-top,12px),env(safe-area-inset-top,0px));
+ right:max(var(--home-menu-right,12px),env(safe-area-inset-right,0px));
+ width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+ border:0;border-radius:13px;background:#fff5e7;color:#371711;
+ box-shadow:0 6px 22px #19060452;cursor:pointer;
+}
+.home-fixed-menu svg {width:23px;height:23px;}
+.home-fixed-menu:focus-visible {outline:2px solid #351935;outline-offset:3px;}
+
+/* Match the working homepage's dark glass circle and white up arrow. */
+#home-back-to-top {
+ position:fixed;left:max(12px,env(safe-area-inset-left,0px));
+ bottom:max(55px,calc(env(safe-area-inset-bottom,0px) + 12px));z-index:16;
+ width:56px;height:56px;padding:0;border-radius:50%;
+ background:rgba(30,30,30,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ border:1px solid rgba(255,255,255,.2);
+ box-shadow:inset 0 0 12px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.4);
+ color:#fff;font-size:28px;line-height:1;text-align:center;cursor:pointer;opacity:.9;
+ transition:background .3s ease,box-shadow .3s ease,opacity .3s ease,transform .3s ease;
+}
+#home-back-to-top:not([hidden]) {display:grid;place-items:center;animation:naf-up-enter .4s ease;}
+#home-back-to-top[hidden] {display:none;}
+#home-back-to-top::before {content:"↑";text-shadow:0 1px 3px #0006;}
+#home-back-to-top:focus-visible {outline:2px solid #351935;outline-offset:3px;}
+@media (hover:hover) {
+ #home-back-to-top:hover {
+  background:rgba(30,30,30,.85);box-shadow:inset 0 0 18px rgba(0,0,0,.5),0 10px 28px rgba(0,0,0,.5);
+  opacity:1;transform:translateY(-3px) scale(1.05);
+ }
+}
+@keyframes naf-up-enter {from{opacity:0;transform:translateY(20px);}to{opacity:.9;transform:translateY(0);}}
+@media (prefers-reduced-motion:reduce) {
+ #home-back-to-top:not([hidden]) {animation:none;transition:none;}
+ #home-back-to-top:hover {transform:none;}
+}
