@@ -128,6 +128,13 @@
 }
 }
 </script>
+<link rel="stylesheet" href="/assets/newyear-2027/naf-common.css?v=launch1">
+<link rel="stylesheet" href="/assets/naf-footer-contact.css?v=1">
+<link rel="stylesheet" href="/assets/naf-legacy-shell.css?v=1">
+<link rel="stylesheet" href="/assets/naf-video-fullscreen.css?v=1">
+<script defer src="/assets/newyear-2027/naf-common.js?v=launch1"></script>
+<script defer src="/assets/naf-legacy-shell.js?v=1"></script>
+<script defer src="/assets/naf-video-fullscreen.js?v=1"></script>
 </head>
 
 <!-- Модальное окно связи -->
@@ -166,14 +173,11 @@
     </div>
 </div>
 
-<body>
+<body data-naf-legacy-shell>
 
 <header class="header">
     <div class="container header-inner">
-        <a class="logo" href="index.html" aria-label="NAF NAFIKI — на главную">
-                        <!-- Статичный логотип-баннер (заменил видео) -->
-            <img class="logo-video" src="images/logo-banner.webp" alt="Логотип NAF NAFIKI" width="677" height="199" decoding="async">
-        </a>
+        <a class="naf-legacy-brand" href="/"><img src="/assets/newyear-2027/media/images/logo-banner.webp" width="677" height="199" alt="Нафнафики · Главная"></a>
 
         <nav class="nav desktop-nav">
             <a href="index.html" class="nav-home-link">Главная</a>
@@ -216,7 +220,7 @@
         </nav>
 
         <button class="btn-primary" id="openModal">Заказать праздник</button>
-    </div>
+    <div class="naf-legacy-actions"><a class="naf-legacy-phone" href="tel:+79654745262">+7 (965) 474-52-62</a><button type="button" class="naf-legacy-menu" data-naf-legacy-menu aria-controls="naf-legacy-menu" aria-label="Открыть меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
 </header>
 
 <section class="hero small-hero hero-masters">
@@ -678,6 +682,62 @@
 </div>
 
 <!-- Мобильное нижнее меню -->
+<section class="naf-reviews" id="reviews" aria-labelledby="naf-reviews-title">
+ <div class="naf-review-content"><p class="naf-review-kicker">Яндекс Карты · Авито · Видео</p><h2 id="naf-reviews-title">Что говорят о нас семьи</h2><p>Нажмите на карточку, чтобы прочитать оригинал или посмотреть видео.</p></div>
+ <div class="naf-review-rail" id="review-rail" aria-label="Отзывы родителей" tabindex="0">
+<a class="naf-review-card naf-review-video" href="https://kinescope.io/8cctHDU9FSd61JjXeYLyHH" target="_blank" rel="noopener noreferrer" aria-label="Смотреть видеоотзыв 1"><img src="/assets/newyear-2027/media/otziv/video-8cctHDU9FSd61JjXeYLyHH.webp" width="360" height="460" loading="lazy" decoding="async" alt=""><span class="naf-review-play" aria-hidden="true">▶</span><strong>Видеоотзыв</strong></a>
+<a class="naf-review-card" href="/assets/newyear-2027/media/otziv/yandex-review1.webp" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Елены с Яндекс Карт"><img src="/assets/newyear-2027/media/otziv/yandex-review1-thumb.webp" width="913" height="1200" loading="lazy" decoding="async" alt="Скриншот отзыва Елены"><span class="naf-review-tag">Яндекс Карты</span></a>
+<a class="naf-review-card" href="/assets/newyear-2027/media/otziv/avitootziv/1.webp" target="_blank" rel="noopener noreferrer" aria-label="Прочитать отзыв с Авито"><img src="/assets/newyear-2027/media/otziv/avitootziv/1-thumb.webp" width="1179" height="1186" loading="lazy" decoding="async" alt="Скриншот отзыва с Авито"><span class="naf-review-tag">Авито</span></a>
+<a class="naf-review-card" href="/assets/newyear-2027/media/otziv/yandex-review3.webp" target="_blank" rel="noopener noreferrer" aria-label="Отзыв Амира с Яндекс Карт"><img src="/assets/newyear-2027/media/otziv/yandex-review3-thumb.webp" width="877" height="1200" loading="lazy" decoding="async" alt="Скриншот отзыва Амира"><span class="naf-review-tag">Яндекс Карты</span></a>
+<a class="naf-review-card" href="/assets/newyear-2027/media/otziv/yandex-review2.webp" target="_blank" rel="noopener noreferrer" aria-label="Читать отзыв: Яндекс Карты"><img src="/assets/newyear-2027/media/otziv/yandex-review2-thumb.webp" width="913" height="1200" loading="lazy" decoding="async" alt="Скриншот отзыва"><span class="naf-review-tag">Яндекс Карты</span></a>
+<a class="naf-review-card naf-review-video" href="https://kinescope.io/2jzRHHeJbNaD8TsKn5x3Yq" target="_blank" rel="noopener noreferrer" aria-label="Смотреть ещё один видеоотзыв"><img src="/assets/newyear-2027/media/otziv/video-2jzRHHeJbNaD8TsKn5x3Yq.webp" width="360" height="460" loading="lazy" decoding="async" alt=""><span class="naf-review-play" aria-hidden="true">▶</span><strong>Видеоотзыв</strong></a>
+<a class="naf-review-card" href="/assets/newyear-2027/media/otziv/avitootziv/2.webp" target="_blank" rel="noopener noreferrer" aria-label="Читать отзыв: Авито"><img src="/assets/newyear-2027/media/otziv/avitootziv/2-thumb.webp" width="913" height="1200" loading="lazy" decoding="async" alt="Скриншот отзыва"><span class="naf-review-tag">Авито</span></a>
+<a class="naf-review-card" href="/assets/newyear-2027/media/otziv/yandex-review4.webp" target="_blank" rel="noopener noreferrer" aria-label="Читать отзыв: Яндекс Карты"><img src="/assets/newyear-2027/media/otziv/yandex-review4-thumb.webp" width="913" height="1200" loading="lazy" decoding="async" alt="Скриншот отзыва"><span class="naf-review-tag">Яндекс Карты</span></a>
+</div>
+ <div class="naf-review-content"><div class="naf-review-caption"><blockquote>«Все всегда четко, вовремя, уместно, весело. За весельем и позитивом только к Вам!»</blockquote><cite>Елена · Яндекс Карты</cite></div>
+ <div class="naf-review-action"><a class="naf-review-button" href="https://nafnafiki.ru/reviews.html">Читать все отзывы</a></div></div>
+</section>
+<footer class="contact-ending" id="contacts">
+ <div class="closing-card">
+  <div class="closing-reach">
+   <a class="closing-logo" href="/" aria-label="Нафнафики, в начало страницы"><img src="/assets/newyear-2027/media/images/logo-banner.webp" width="677" height="199" loading="lazy" decoding="async" alt="Нафнафики Сочи"></a>
+   <h2>Поговорим о празднике?</h2>
+   <nav class="closing-social" aria-label="Мессенджеры и звонок">
+    <a class="closing-channel channel-max" aria-label="MAX" title="MAX" href="https://max.ru/u/f9LHodD0cOL0OJUZMmoUbL_nn3hX7E8AfjA9xqHTZ54bXV3me0yTwdmjR6M" target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.9 2.2c5.62 0 9.75 4.12 9.75 9.48 0 5.71-4.06 9.39-9.78 9.39-1.27 0-2.77-.33-3.85-.95-.25-.14-.53-.1-.76.04l-2.95 1.3c-.91.4-1.55-.17-1.55-1.08v-5.73A10.2 10.2 0 0 1 2.4 11.7c0-5.35 4-9.5 9.5-9.5Z"/><path fill="#fffdf6" d="M12.04 6.11c3.16 0 5.4 2.25 5.4 5.51 0 3.21-2.18 5.35-5.28 5.35-1.35 0-2.38-.4-3.1-1.07l-1.83 1.3c-.51.36-.9.03-.9-.47v-5.1c0-3.37 2.32-5.52 5.71-5.52Z"/></svg></a>
+    <a class="closing-channel channel-tg" aria-label="Telegram" title="Telegram" href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.52 3.51a.87.87 0 0 0-.88-.14L2.79 10.28a.82.82 0 0 0 .04 1.55l4.6 1.51 10.03-6.38c.32-.2.5.22.25.43l-8.2 7.64-.37 4.6c.4.01.58-.18.81-.4l2.26-2.2 4.7 3.47c.86.47 1.44.23 1.65-.82l3.34-15.29a.9.9 0 0 0-.38-.88Z"/></svg></a>
+    <a class="closing-channel channel-wa" aria-label="WhatsApp" title="WhatsApp" href="https://wa.me/79654745262" target="_blank" rel="noopener noreferrer"><svg class="contact-wa-mark" width="23" height="23" viewBox="0 0 720 720" fill="none" aria-hidden="true" focusable="false"><path d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z" fill="currentColor"></path><path d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36s-41.58-47.52-55.37-73.19c-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z" fill="currentColor"></path></svg></a>
+    <a class="closing-channel channel-phone" aria-label="Позвонить" title="Позвонить" href="tel:+79654745262"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.2c.55-.16 1.1.12 1.33.63l1.33 3.2c.18.42.06.91-.28 1.2L8 9.54c-.16.16-.17.35-.08.53 1.26 2.45 3.01 4.2 5.46 5.46.19.1.39.08.54-.09l1.31-1.49c.3-.34.78-.46 1.22-.28l3.19 1.34c.51.21.79.77.63 1.31l-.54 1.9a2.42 2.42 0 0 1-2.57 1.78C9.04 19.29 4.21 14.45 3.5 6.35A2.4 2.4 0 0 1 5.28 3.8l1.82-.6Z"/></svg></a>
+   </nav>
+   <a class="closing-tel" href="tel:+79654745262">+7 (965) 474-52-62</a>
+   <p class="closing-hours">На связи каждый день с 9:00 до 21:00</p>
+   <button class="closing-callback" type="button" data-naf-legacy-callback>Заказать праздник</button>
+  </div>
+  <div class="closing-info">
+   <nav class="closing-docs" aria-label="Условия и навигация">
+    <div class="closing-doc-group">
+     
+     <button class="closing-link" type="button" data-footer-panel="foot-map" aria-haspopup="dialog" aria-controls="foot-map">Карта сайта</button>
+    </div>
+    <div class="closing-doc-group">
+     <a class="closing-link" href="https://nafnafiki.ru/privacy.html">Политика конфиденциальности</a>
+     
+     
+    </div>
+   </nav>
+   <p class="closing-note">Примерные цены не подтверждают заказ. Программу, дату и итоговую стоимость согласуем до оплаты.</p>
+   <a class="closing-rating" href="https://yandex.ru/maps/org/naf_nafiki/196081546627/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Читать отзывы Нафнафиков на Яндекс Картах">
+    <img class="closing-yandex-icon" width="32" height="32" style="flex:none" src="/assets/newyear-2027/media/yandex-maps.svg" alt="" loading="lazy" decoding="async"><span><b>Отзывы на Яндекс Картах</b><small>Почитать, что пишут о нас</small></span><span class="closing-star" aria-hidden="true">★</span>
+   </a>
+  </div>
+  <div class="closing-base"><span>© 2016–2026 «Нафнафики»</span><span>Делаем праздники в Сочи <b aria-hidden="true">✦</b></span></div>
+ </div>
+</footer>
+<dialog id="foot-map" class="closing-sheet" aria-labelledby="foot-map-heading">
+ <div class="closing-sheet-head"><div><p class="closing-sheet-tag">НАФНАФИКИ · СОЧИ</p><h2 id="foot-map-heading">Карта сайта</h2></div>
+  <form method="dialog"><button class="naf-footer-close" aria-label="Закрыть" type="submit" autofocus>×</button></form></div>
+ <div class="closing-sheet-body"><nav class="closing-map" aria-label="Разделы сайта"><div><h3>Выбрать программу</h3><ul><li><a href="/newyear.html#costumes">Герои и цены</a></li><li><a href="https://nafnafiki.ru/animators.html">Все аниматоры</a></li><li><a href="https://nafnafiki.ru/shows.html">Шоу-программы</a></li><li><a href="https://nafnafiki.ru/quests.html">Квесты</a></li><li><a href="https://nafnafiki.ru/masters.html">Мастер-классы</a></li><li><a href="https://nafnafiki.ru/decor.html">Шары и фотозоны</a></li><li><a href="https://nafnafiki.ru/services.html">Дополнительные услуги</a></li></ul></div><div><h3>По возрасту и поводу</h3><ul><li><a href="https://nafnafiki.ru/kids1-6.html">1–6 лет</a></li><li><a href="https://nafnafiki.ru/kids6-10.html">6–10 лет</a></li><li><a href="https://nafnafiki.ru/kids10-15.html">10–15 лет</a></li><li><a href="https://nafnafiki.ru/adults.html">Праздники для взрослых</a></li><li><a href="./newyear.html">Новый год</a></li></ul></div><div><h3>О нас</h3><ul><li><a href="https://nafnafiki.ru/partners.html">Команда и партнёры</a></li><li><a href="/newyear.html#programs">Пакеты и цены</a></li><li><a href="/newyear.html#gallery">Фотогалерея</a></li><li><a href="/newyear.html#reviews">Отзывы</a></li><li><a href="/newyear.html#regional-newyear">Куда выезжаем</a></li><li><a href="/newyear.html#contacts">Контакты</a></li></ul></div><div><h3>Ещё</h3><ul><li><a href="https://nafnafiki.ru/newyear-adler.html">Новый год в Адлере</a></li><li><a href="https://nafnafiki.ru/discounts.html">Скидки и бонусы</a></li><li><a href="https://nafnafiki.ru/partners.html">Партнёрам</a></li><li><a href="https://nafnafiki.ru/">Главная</a></li></ul></div></nav></div>
+</dialog>
+<dialog id="naf-legacy-menu" class="closing-sheet" aria-labelledby="naf-legacy-menu-title"><div class="closing-sheet-head"><h2 id="naf-legacy-menu-title">Меню</h2><form method="dialog"><button class="x" aria-label="Закрыть" autofocus type="submit">×</button></form></div><div class="closing-sheet-body"><nav class="closing-map" aria-label="Разделы сайта"><ul><li><a href="index.html">Главная</a></li><li><a href="animators.html">Все аниматоры</a></li><li><a href="shows.html">Шоу-программы</a></li><li><a href="masters.html">Мастер-классы</a></li><li><a href="quests.html">Квесты</a></li><li><a href="decor.html">Шары и фотозоны</a></li><li><a href="services.html">Доп. услуги</a></li><li><a href="kids1-6.html">Для детей 1–6 лет</a></li><li><a href="kids6-10.html">Для детей 6–10 лет</a></li><li><a href="kids10-15.html">Для детей 10–15 лет</a></li><li><a href="adults.html">Для взрослых</a></li><li><a href="newyear.html">🎄 Новогодние праздники</a></li><li><a href="index.html#about-company">О нас</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="discounts.html">Скидки и бонусы</a></li><li><a href="partners.html">Партнёрам</a></li></ul></nav></div></dialog>
 <div class="mobile-bottom-nav">
     <button class="mbn-btn company-btn" onclick="window.location.href='index.html#about-company';"><img src="logotip/company-icon.webp" alt="О нас" class="mbn-icon" width="50" height="50" decoding="async"><span class="mbn-label">О нас</span></button>
     <button class="mbn-btn discounts-btn" onclick="window.location.href='discounts.html';"><img src="logotip/discount-icon.webp" alt="Скидки" class="mbn-icon" width="50" height="50" decoding="async"><span class="mbn-label">Скидки</span></button>
