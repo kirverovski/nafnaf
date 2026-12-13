@@ -44,6 +44,8 @@
     .promo-code{display:inline-block;background:#fff3f5;border:2px dashed #ff4b6a;color:#ff2e55;font-weight:800;letter-spacing:1px;padding:2px 14px;border-radius:10px}
     @media (max-width:640px){.discounts-page .section-title{font-size:28px}.discounts-page .section h3{font-size:20px}}
     </style>
+<script defer src="/assets/naf-intake/config.js"></script>
+<script defer src="/assets/naf-intake/transport.js"></script>
 </head>
 <body class="discounts-page">
 
@@ -270,15 +272,15 @@
         <span class="close-btn-overlay" id="closeModal">&times;</span>
         <h2 class="form-title">Оставить заявку</h2>
         <p class="form-subtitle">Чем подробнее вы заполните форму, тем быстрее и точнее мы подберём для вас идеальную программу мероприятия.</p>
-        <form id="contactForm" action="https://formspree.io/f/mvgjprqe" method="POST">
+        <form id="contactForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="contact" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
             <input type="text" name="name" placeholder="Ваше имя" required>
             <input type="tel" name="phone" placeholder="Ваш телефон" required>
             <input type="text" name="service" placeholder="Какая услуга интересует?">
             <input type="text" name="comment" placeholder="Дополнительные пожелания (например, промокод WELCOME5)">
             <button type="submit" class="form-btn">Отправить заявку</button>
             <div class="consent-row">
-                <input type="checkbox" id="consent" name="consent" required checked>
-                <label for="consent">Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a></label>
+                <input type="checkbox" id="consent" name="consent" required>
+                <label for="consent">Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</label>
             </div>
         </form>
     </div>
@@ -302,9 +304,9 @@
     <button class="mbn-btn chat-btn" onclick="window.location.href='reviews.html';"><img src="logotip/reviews-icon.webp" alt="Отзывы" class="mbn-icon" width="50" height="50" decoding="async"><span class="mbn-label">Отзывы</span></button>
 </div>
 
-<script src="js/modal.js?v=20261205-analytics"></script>
+<script src="js/modal.js?v=naf-intake-20261213"></script>
 <script src="js/menu.js?v=20260923b"></script>
-<script src="js/script.js?v=20261205-analytics"></script>
+<script src="js/script.js?v=naf-intake-20261213"></script>
 
 <!-- Кнопка "Вверх" -->
 <button class="scroll-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;"></button>

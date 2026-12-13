@@ -127,7 +127,9 @@
 }
 }
 </script>
-<!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script></head>
+<!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script><script defer src="/assets/naf-intake/config.js"></script>
+<script defer src="/assets/naf-intake/transport.js"></script>
+</head>
 
 <!-- Модальное окно связи -->
 <div class="contact-modal-overlay">
@@ -719,7 +721,7 @@
         <h2 class="form-title">Заказать программу</h2>
         <p class="form-subtitle">Мы уточним детали и подберём лучший вариант</p>
 
-        <form id="orderForm">
+        <form id="orderForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="booking" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
             <label>Выбранная программа</label>
             <input type="text" id="orderProgram" name="program" readonly>
 
@@ -730,7 +732,7 @@
             <input type="tel" name="phone" placeholder="+7 (___) ___‑__‑__" required>
 
             <button class="btn-primary glow form-btn">Отправить заявку</button>
-            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required checked><span>Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a>.</span></label>
+            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
         </form>
     </div>
 </div>
@@ -745,7 +747,7 @@
             Чем подробнее вы заполните форму, тем быстрее и точнее мы подберём для вас идеальную программу мероприятия.
         </p>
 
-        <form id="contactForm">
+        <form id="contactForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="contact" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
 
             <!-- ВЫБОР УСЛУГИ -->
             <label>Что вы хотите заказать? *</label>
@@ -842,7 +844,7 @@
             <textarea name="extra" class="modal-textarea" placeholder="Пожелания, особенности площадки..."></textarea>
 
             <button class="btn-primary glow form-btn">Отправить заявку</button>
-            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required checked><span>Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a>.</span></label>
+            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
         </form>
 
     </div>
@@ -867,7 +869,7 @@
 </div>
 <!-- Боковое ПК меню -->
 
-<script src="js/script.js?v=20261205-analytics"></script>
+<script src="js/script.js?v=naf-intake-20261213"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -938,7 +940,7 @@ function openContactModal() {
 }
 </script>
 <!-- Подключаем скрипты -->
-<script src="js/modal.js?v=20261205-analytics"></script>
+<script src="js/modal.js?v=naf-intake-20261213"></script>
 <script src="js/menu.js?v=20260923b"></script>
 
 <!-- Кнопка "Вверх" -->

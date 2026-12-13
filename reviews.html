@@ -177,7 +177,9 @@
 }
 }
 </script>
-<!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script></head>
+<!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script><script defer src="/assets/naf-intake/config.js"></script>
+<script defer src="/assets/naf-intake/transport.js"></script>
+</head>
 <!-- Модальное окно связи -->
 <div class="contact-modal-overlay">
     <div class="contact-modal">
@@ -443,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
             Чем подробнее вы заполните форму, тем быстрее и точнее мы подберём для вас идеальную программу мероприятия.
         </p>
 
-        <form id="contactForm">
+        <form id="contactForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="contact" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
 
             <!-- ВЫБОР УСЛУГИ -->
             <label>Что вы хотите заказать? *</label>
@@ -540,7 +542,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <textarea name="extra" class="modal-textarea" placeholder="Пожелания, особенности площадки..."></textarea>
 
             <button class="btn-primary glow form-btn">Отправить заявку</button>
-            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required checked><span>Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a>.</span></label>
+            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
         </form>
 
     </div>
@@ -556,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 </div>
 
-<!-- МОДАЛКА: Оставить отзыв (Formspree) -->
+<!-- МОДАЛКА: Оставить отзыв -->
 <div class="modal" id="reviewModal">
     <div class="modal-content form-big zoom-in" style="max-width:560px;">
         <span class="close-btn-overlay" id="closeReviewModal">&times;</span>
@@ -564,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <h2 class="form-title">Оставить отзыв</h2>
         <p class="form-subtitle">Поделитесь впечатлениями о празднике — нам это очень важно!</p>
 
-        <form id="reviewForm" action="https://formspree.io/f/mlgvggon" method="POST">
+        <form id="reviewForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="review" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
             <label>Ваше имя</label>
             <input type="text" name="name" placeholder="Ваше имя" required>
 
@@ -584,14 +586,14 @@ document.addEventListener("DOMContentLoaded", () => {
             <textarea name="message" class="modal-textarea" placeholder="Расскажите, как прошёл праздник..." required></textarea>
 
             <button type="submit" class="btn-primary glow form-btn">Отправить отзыв</button>
-            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required checked><span>Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a>.</span></label>
+            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
             <p id="reviewFormStatus" style="display:none;text-align:center;font-size:15px;font-weight:600;margin-top:10px;"></p>
         </form>
     </div>
 </div>
 
 
-<script src="js/script.js?v=20261205-analytics"></script>
+<script src="js/script.js?v=naf-intake-20261213"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const modal = document.querySelector('.contact-modal-overlay');
@@ -661,7 +663,7 @@ function openContactModal() {
 }
 </script>
 <!-- Подключаем скрипты -->
-<script src="js/modal.js?v=20261205-analytics"></script>
+<script src="js/modal.js?v=naf-intake-20261213"></script>
 <script src="js/menu.js?v=20260923b"></script>
 
 <!-- Скрипт переключения вкладок отзывов -->
@@ -742,8 +744,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!openBtn || !modal) return;
 
     const closeBtn = document.getElementById("closeReviewModal");
-    const form = document.getElementById("reviewForm");
-    const status = document.getElementById("reviewFormStatus");
 
     const openModal = () => { modal.style.display = "flex"; document.body.style.overflow = "hidden"; };
     const closeModal = () => { modal.style.display = "none"; document.body.style.overflow = ""; };
@@ -755,44 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key === "Escape" && modal.style.display === "flex") closeModal();
     });
 
-    if (form && !form.dataset.leadBound) {
-        form.dataset.leadBound = "1";
-        form.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const formData = new FormData(form);
-            const dataObj = Object.fromEntries(formData.entries());
 
-            // Дубль в Telegram (как у остальных форм сайта)
-            if (typeof sendLeadToTelegram === "function") {
-                sendLeadToTelegram("Отзыв с сайта", dataObj);
-            }
-
-            // Основная отправка: Formspree
-            fetch("https://formspree.io/f/mlgvggon", {
-                method: "POST",
-                body: formData,
-                headers: { "Accept": "application/json" }
-            })
-            .then(r => {
-                if (!r.ok) throw new Error("Formspree error " + r.status);
-                form.reset();
-                if (status) {
-                    status.style.color = "#28a745";
-                    status.textContent = "Спасибо! Ваш отзыв отправлен.";
-                    status.style.display = "block";
-                }
-                setTimeout(closeModal, 1800);
-            })
-            .catch(err => {
-                console.error("Formspree недоступен:", err);
-                if (status) {
-                    status.style.color = "#c0392b";
-                    status.textContent = "Не удалось отправить. Попробуйте ещё раз.";
-                    status.style.display = "block";
-                }
-            });
-        });
-    }
 })();
 </script>
 

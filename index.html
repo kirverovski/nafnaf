@@ -10,8 +10,8 @@
     <link rel="preload" as="image" href="images/hero-mobile-800.webp" media="(max-width: 768px)" fetchpriority="high">
     <link rel="preload" as="image" href="images/hero-home-desktop.webp" media="(min-width: 769px)" fetchpriority="high">
     <link rel="stylesheet" href="css/style.css?v=20261205-mobile-hero">
-    <script defer src="js/script.js?v=20261205-webp"></script>
-    <script defer src="js/modal.js?v=20261205-analytics"></script>
+    <script defer src="js/script.js?v=naf-intake-20261213"></script>
+    <script defer src="js/modal.js?v=naf-intake-20261213"></script>
     <script defer src="js/menu.js?v=20260923b"></script>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
@@ -77,7 +77,9 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/109547647" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
-<!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script></head>
+<!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="assets/naf-video-fullscreen.css?v=1"><script defer src="assets/naf-video-fullscreen.js?v=1"></script><script defer src="/assets/naf-intake/config.js"></script>
+<script defer src="/assets/naf-intake/transport.js"></script>
+</head>
 
 <!-- Модальное окно связи -->
 <div class="contact-modal-overlay">
@@ -417,7 +419,7 @@
             <h2 class="form-title" style="color: white; text-align: center;">Получить расчет праздника</h2>
             <p class="form-subtitle" style="color: #e0e0e0; text-align: center;">Наши чуткие менеджеры узнают у Вас все Ваши предпочтения и помогут создать вашу собственную сказку</p>
 
-            <form id="calcForm" action="https://formspree.io/f/mlgvggon" method="POST">
+            <form id="calcForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="calculator" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
     
                 <!-- Имя -->
                 <div class="form-group">
@@ -437,7 +439,7 @@
                 </div>
 
                 <button class="btn-primary glow form-btn">Отправить заявку</button>
-            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required checked><span>Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a>.</span></label><button type="submit" class="btn-primary glow form-btn">Отправить</button>
+            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label><button type="submit" class="btn-primary glow form-btn">Отправить</button>
             </form>
         </div>
     </div>
@@ -652,7 +654,7 @@
             Чем подробнее вы заполните форму, тем быстрее и точнее мы подберём для вас идеальную программу мероприятия.
         </p>
 
-        <form id="contactForm">
+        <form id="contactForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="contact" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
 
             <!-- ВЫБОР УСЛУГИ -->
             <label>Что вы хотите заказать? *</label>
@@ -749,7 +751,7 @@
             <textarea name="extra" class="modal-textarea" placeholder="Пожелания, особенности площадки..."></textarea>
 
 <button type="submit" class="btn-primary glow form-btn">Отправить заявку</button>
-            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required checked><span>Заполняя данную форму, Вы принимаете условия <a href="privacy.html" target="_blank">Соглашения на обработку персональных данных</a> и <a href="privacy.html" target="_blank">Политики обработки персональных данных</a>.</span></label>
+            <label class="consent-row"><input type="checkbox" name="consent" value="Согласен" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
         </form>
 
     </div>
@@ -779,7 +781,7 @@
         <h2 class="form-title">Заказать пакет</h2>
         <p class="form-subtitle">Заполните форму и мы свяжемся с вами для подтверждения деталей</p>
 
-        <form id="packageForm">
+        <form id="packageForm" method="POST" action="/naf-intake-unavailable" data-naf-intake="package" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
             <!-- Выбранный пакет -->
             <label>Выбранный пакет</label>
             <select name="package_name" id="packageSelect" class="modal-select" required>
@@ -827,8 +829,8 @@
 
             <!-- Согласие с политикой конфиденциальности -->
             <label style="display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; cursor: pointer;">
-                <input type="checkbox" name="privacy" value="yes" required checked style="width: auto; margin: 2px 0 0 0;">
-                <span style="font-size: 13px; color: #666;">Я согласен с <a href="privacy.html" target="_blank" style="color: #d4af37;">политикой конфиденциальности</a> и даю согласие на обработку персональных данных</span>
+                <input type="checkbox" name="privacy" value="yes" required style="width: auto; margin: 2px 0 0 0;">
+                <span style="font-size: 13px; color: #666;">Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span>
             </label>
         </form>
     </div>

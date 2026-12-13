@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="/assets/newyear-2027/naf-common.css?v=launch1"><script defer src="/assets/newyear-2027/naf-common.js?v=launch1"></script>
 <link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/site-icon.png">
 <meta name="geo.region" content="RU-KDA"><meta name="geo.placename" content="Сочи">
-<script defer src="/assets/newyear-2027/leads-formats.js?v=1"></script>
-<link rel="stylesheet" href="/assets/newyear-2027/holiday-travel.css?v=4"><script defer src="/assets/newyear-2027/holiday-travel.js?v=3"></script><link rel="stylesheet" href="/assets/newyear-2027/holiday-formats.css?v=1"><!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="../assets/naf-video-fullscreen.css?v=1"><script defer src="../assets/naf-video-fullscreen.js?v=1"></script></head><body class="holiday-intent-page" data-holiday-format="Утренник для сада или школы">
+<link rel="stylesheet" href="/assets/newyear-2027/holiday-travel.css?v=4"><script defer src="/assets/newyear-2027/holiday-travel.js?v=3"></script><link rel="stylesheet" href="/assets/newyear-2027/holiday-formats.css?v=1"><!-- Полноэкранный видеоплеер --><link rel="stylesheet" href="../assets/naf-video-fullscreen.css?v=1"><script defer src="../assets/naf-video-fullscreen.js?v=1"></script><script defer src="/assets/naf-intake/config.js"></script>
+<script defer src="/assets/naf-intake/transport.js"></script>
+</head><body class="holiday-intent-page" data-holiday-format="Утренник для сада или школы">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -160,9 +161,9 @@
   <form method="dialog"><button class="naf-footer-close" aria-label="Закрыть" type="submit">×</button></form></header>
  <div class="closing-sheet-body">
 <p>Оставьте номер, чтобы менеджер мог вам перезвонить.</p>
-<form id="naf-callback-form" action="https://formspree.io/f/mlgvggon" method="post" data-holiday-lead="callback">
+<form id="naf-callback-form" data-holiday-lead="callback" method="POST" action="/naf-intake-unavailable" data-naf-intake="callback" data-naf-consent-version="2026-12-13-yc-v1" data-lead-bound="1">
 <label>Телефон <input name="phone" id="naf-callback-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="+7 (999) 000-00-00" required></label>
-<label class="holiday-lead-agreement"><input type="checkbox" name="privacy_acknowledged" value="yes" required><span>Я ознакомился(-ась) с <a href="https://nafnafiki.ru/privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a> и согласен(-на) на обработку данных для ответа на заявку.</span></label>
+<label class="holiday-lead-agreement"><input type="checkbox" name="privacy_acknowledged" value="yes" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
 <button class="pill primary" type="submit">Отправить номер</button>
 <p class="holiday-lead-status" data-lead-status role="status" aria-live="polite"></p>
@@ -178,7 +179,7 @@
   <p id="holiday-estimate" role="status" aria-atomic="true"><strong id="order-amount">Выберите программу</strong><span id="order-price-note">Покажем цену по дате и времени.</span></p><dl class="travel-quote" aria-live="polite" aria-label="Расчёт с выездом"><div><dt>Выезд</dt><dd id="holiday-travel-amount">Уточним по адресу</dd></div><div><dt>Итого с выездом</dt><dd id="holiday-travel-total">После уточнения</dd></div></dl>
  </div>
 </div>
-<div class="sheet-inner order-body"><form id="request-form" action="https://formspree.io/f/mlgvggon" method="post" data-holiday-lead="booking">
+<div class="sheet-inner order-body"><form id="request-form" data-holiday-lead="booking" method="POST" action="/naf-intake-unavailable" data-naf-intake="booking" data-naf-consent-version="2026-12-13-yc-v1" data-naf-program-goal data-lead-bound="1">
  <label>Программа<select id="choose" name="program"><option value="">Помогите подобрать</option><option value="spectacle">Детский спектакль «Новогоднее погружение в сказку»</option><option value="matinee">Мега-утренник «Новогоднее приключение»</option></select></label>
  <div class="order-timing">
   <label>Дата праздника <input id="date" name="date" type="date"></label>
@@ -190,7 +191,7 @@
  <label>Адрес или название площадки <input id="location" name="location" type="text" maxlength="160" placeholder="Детский сад, школа или адрес зала" required></label>
  <label>Имя <input name="name" type="text" maxlength="80" autocomplete="name" placeholder="Как к вам обращаться" required></label>
 <label>Телефон <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="+7 (999) 000-00-00" required></label>
-<label class="holiday-lead-agreement"><input type="checkbox" name="privacy_acknowledged" value="yes" required><span>Я ознакомился(-ась) с <a href="https://nafnafiki.ru/privacy.html" target="_blank" rel="noopener noreferrer">политикой обработки персональных данных</a> и согласен(-на) на обработку данных для ответа на заявку.</span></label>
+<label class="holiday-lead-agreement"><input type="checkbox" name="privacy_acknowledged" value="yes" required><span>Даю <a href="https://nafnafiki.ru/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span></label>
 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
 <button class="pill primary" type="submit">Отправить заявку</button>
 <p class="holiday-lead-status" data-lead-status role="status" aria-live="polite"></p>
