@@ -274,6 +274,6 @@ document.addEventListener("naf:holiday-order",e=>{
 });
 {
  const siteNavigation=document.createElement("script");
- siteNavigation.src="/assets/animator-landing/menu.js?v=shared-dock1";
+ siteNavigation.src="/assets/animator-landing/menu.js?v=contrast1";
  document.head.append(siteNavigation);
 }

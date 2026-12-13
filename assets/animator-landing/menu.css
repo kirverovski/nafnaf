@@ -60,7 +60,7 @@
 .nf-site-menu .nf-nav-section h3 {margin:0 0 7px;padding-left:1px;font-size:.74rem;line-height:1.25;color:var(--nav-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:850;}
 .nf-site-menu .nf-nav-list {display:grid;gap:5px;}
 .nf-site-menu .nf-nav-group {border:1px solid var(--nav-line);border-radius:12px;background:#fffdf8;min-width:0;}
-.nf-site-menu .nf-nav-group summary {min-height:45px;padding:5px 8px;display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;border-radius:11px;}
+.nf-site-menu .nf-nav-group summary {color:var(--nav-ink);min-height:45px;padding:5px 8px;display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;border-radius:11px;}
 .nf-site-menu .nf-nav-group summary::-webkit-details-marker {display:none;}
 .nf-site-menu .nf-nav-group summary b {flex:1;font-size:.93rem;font-weight:820;line-height:1.22;}
 .nf-site-menu .nf-nav-group[open] summary .nf-nav-expand {rotate:180deg;}
