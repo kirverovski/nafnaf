@@ -142,7 +142,7 @@
    </nav>
    <a class="closing-tel" href="tel:+79654745262">+7 (965) 474-52-62</a>
    <p class="closing-hours">На связи каждый день с 9:00 до 21:00</p>
-   <a class="closing-callback" href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer">Написать нам</a>
+   <button class="closing-callback" type="button" data-open-dialog="footer-callback" aria-haspopup="dialog" aria-controls="footer-callback">Заказать обратный звонок</button>
   </div>
   <div class="closing-info">
    <nav class="closing-docs" aria-label="Условия и навигация">
@@ -260,6 +260,24 @@
  </div>
 </dialog>
 
+<dialog class="closing-sheet support-review-dialog" id="footer-callback" aria-labelledby="footer-callback-title" aria-describedby="footer-callback-intro">
+ <div class="closing-sheet-head"><div><p class="closing-sheet-tag">Нафнафики · Сочи</p><h2 id="footer-callback-title">Заказать обратный звонок</h2></div><form method="dialog"><button class="x" type="submit" aria-label="Закрыть">×</button></form></div>
+ <div class="closing-sheet-body">
+  <p id="footer-callback-intro">Оставьте имя и телефон, и мы вам перезвоним.</p>
+  <form class="review-form" id="footer-callback-form" method="post" action="/naf-intake-unavailable" data-naf-intake="callback" data-naf-consent-version="2026-12-14-yc-v2">
+   <div class="review-fields">
+    <label>Ваше имя<input name="name" type="text" autocomplete="given-name" maxlength="100" placeholder="Например, Анна" required></label>
+    <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+7 (___) ___-__-__" required></label>
+   </div>
+   <label>Комментарий <span class="partner-optional">необязательно</span><textarea name="comment" rows="3" maxlength="700" placeholder="Например, когда удобно позвонить"></textarea></label>
+   <label class="review-consent"><input type="checkbox" name="consent" value="yes" required><span>Даю <a href="/soglasie.html" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a>.</span></label>
+   <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+   <input type="hidden" name="program" value="Обратный звонок">
+   <button class="btn gold review-send" type="submit">Заказать звонок</button>
+   <p class="review-status" data-lead-status role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</dialog>
 <script src="/assets/naf-intake/config.js" defer></script>
 <script src="/assets/naf-intake/transport.js" defer></script>
 <script src="/assets/naf-support/support.js?v=live1" defer></script>
