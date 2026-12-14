@@ -9,7 +9,7 @@
     "photo","decor","extra","costumes","show_program","costumes_agree","show_agree","contact","rating","message"
   ];
   const tracking = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","yclid"];
-  const issued = new WeakMap(), pending = new WeakSet(), widgets = new WeakMap();
+  const issued = new WeakMap(), pending = new WeakSet();
   const fail = "Не удалось подтвердить отправку. Ваши данные остались в форме. Попробуйте ещё раз или позвоните нам.";
   class IntakeError extends Error {
     constructor(code) { super(code); this.code=code; }
@@ -62,46 +62,13 @@
     }
     return attempt;
   }
-  let loadCaptcha;
-  function captchaApi(){
-    if (window.smartCaptcha) return Promise.resolve(window.smartCaptcha);
-    const origin="https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=__nafSmartCaptchaReady";
-    if (!loadCaptcha) loadCaptcha = new Promise((resolve,reject)=>{
-      const s=document.createElement("script"); s.src=origin; s.async=true;
-      const timer=setTimeout(()=>reject(new IntakeError("captcha_unavailable")),9000);
-      window.__nafSmartCaptchaReady=()=>{clearTimeout(timer);if(window.smartCaptcha)resolve(window.smartCaptcha);else reject(new IntakeError("captcha_unavailable"));};
-      s.onerror=()=>{clearTimeout(timer);reject(new IntakeError("captcha_unavailable"));};
-      document.head.append(s);
-    }).catch(e=>{loadCaptcha=undefined;throw e;});
-    return loadCaptcha;
-  }
-  async function freshCaptcha(form,sitekey){
-    const api=await captchaApi();
-    let w=widgets.get(form);
-    if(!w){
-      const mount=document.createElement("div"); mount.dataset.nafCaptcha="";
-      form.append(mount);
-      w={id:undefined,wait:null};
-      w.id=api.render(mount,{sitekey,invisible:true,hl:"ru",callback:token=>w.wait?.resolve(token)});
-      api.subscribe?.(w.id,"network-error",()=>w.wait?.reject(new IntakeError("captcha_unavailable")));
-      api.subscribe?.(w.id,"challenge-hidden",()=>setTimeout(()=>w.wait?.reject(new IntakeError("captcha_cancelled")),300));
-      widgets.set(form,w);
-    }
-    api.reset(w.id);
-    return new Promise((resolve,reject)=>{
-      const settle=(fn,v)=>{clearTimeout(timer);w.wait=null;fn(v);};
-      const timer=setTimeout(()=>settle(reject,new IntakeError("captcha_cancelled")),120000);
-      w.wait={resolve:t=>settle(resolve,t),reject:e=>settle(reject,e)};
-      try { api.execute(w.id); } catch { w.wait?.reject(new IntakeError("captcha_unavailable")); }
-    });
-  }
-  async function send(config,fields,id,token){
+  async function send(config,fields,id){
     const abort=new AbortController();
     const timer=setTimeout(()=>abort.abort(),19000);
     try {
       const r=await fetch(config.endpoint,{method:"POST",mode:"cors",cache:"no-store",credentials:"omit",redirect:"error",
         headers:{"Content-Type":"application/json","Accept":"application/json"},signal:abort.signal,
-        body:JSON.stringify({...fields,submission_id:id,captcha_token:token})});
+        body:JSON.stringify({...fields,submission_id:id,validation_mode:"background_v1"})});
       const json=await r.json().catch(()=>({}));
       if(r.status !== 202 || json.ok !== true || json.id !== id) throw new IntakeError(json.code||"unconfirmed");
       return json;
@@ -127,7 +94,7 @@
     const feedback=status(f); feedback.style.display="block"; feedback.dataset.state="";
     const fields=build(f);
     if(!fields.consent){feedback.textContent="Поставьте галочку согласия, чтобы отправить форму.";return;}
-    if(!cfg?.endpoint||!cfg?.sitekey){feedback.textContent=fail;return;}
+    if(!cfg?.endpoint){feedback.textContent=fail;return;}
     pending.add(f);
     const fallback=f.querySelector("[data-lead-fallback]");
     const buttons=[...f.querySelectorAll('button[type="submit"],input[type="submit"]')].filter(el=>!el.disabled);
@@ -135,9 +102,8 @@
     feedback.textContent="Отправляем…"; if(fallback)fallback.hidden=true;
     try{
       const attempt=getAttempt(f,fields);
-      // A retry gets a fresh CAPTCHA but keeps the same id until the form changes.
-      const token=await freshCaptcha(f,cfg.sitekey);
-      await send(cfg,fields,attempt.id,token);
+      // Keep the same id on retry so the server cannot save the same lead twice.
+      await send(cfg,fields,attempt.id);
       if(issued.get(f)===attempt)issued.delete(f);
       document.dispatchEvent(new Event("naf:form-delivered"));
       if(f.matches('[data-naf-program-goal]')&&f.elements.namedItem("program")?.value&&fields.phone&&typeof window.ym==="function"){
@@ -154,8 +120,6 @@
       feedback.textContent=error.code==="bad_phone"?"Введите российский номер телефона, например +7 900 000-00-00.":
         error.code==="name_required"?"Укажите имя.":
         error.code==="bad_field"?"Пожалуйста, сократите слишком длинное поле и попробуйте ещё раз.":
-        error.code==="captcha_cancelled"?"Завершите проверку, чтобы отправить форму.":
-        error.code==="captcha"||error.code==="captcha_unavailable"?"Проверка не прошла. Попробуйте ещё раз или позвоните нам.":
         error.code==="rate_limit"?"Слишком много попыток. Попробуйте позже или позвоните нам.":fail;
     }finally{
       buttons.forEach(el=>{el.disabled=false;}); pending.delete(f);
