@@ -1,0 +1,36 @@
+.hero .head.naf-unified-head .naf-unified-phone {font-size:clamp(1.02rem,2.24vw,1.19rem);}
+@media (max-width:760px) {
+ .hero .head.naf-unified-head .head-row {padding-inline-start:7px;}
+ .hero .head.naf-unified-head .naf-unified-phone {font-size:clamp(.87rem,4vw,1.10rem);}
+}
+
+/* Let a slice of the next program show: the rail should never look like a static grid. */
+#hero-rail {
+ grid-auto-columns:calc((100% - 52px - 32px) / 4);
+ padding-top:calc(var(--actor-overhang) + 15px);
+}
+@media (max-width:1050px) {
+ #hero-rail {grid-auto-columns:calc((100% - 39px - 30px) / 3);}
+}
+@media (max-width:720px) {
+ #hero-rail {grid-auto-columns:calc((100% - 16px - 29px) / 2);}
+}
+@media (max-width:350px) {
+ #hero-rail {grid-auto-columns:74%;}
+}
+#hero-rail .actor-pirates .act-scene .actor-alpha {
+ scale:1.10;transform-origin:50% 94%;
+}
+.hero-rail-guide:not([hidden]) {
+ width:100%;display:flex;justify-content:flex-end;align-items:center;margin-block:0 -5px;
+}
+.hero-rail-guide button {
+ display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:3px 4px 3px 10px;
+ color:#5f4168;background:transparent;border:0;border-radius:8px;
+ font-size:clamp(.78rem,2.9vw,.9rem);font-weight:770;line-height:1.2;cursor:pointer;
+}
+.hero-rail-guide button:hover {color:#371d43;}
+.hero-rail-guide button:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+.hero-rail-guide svg {display:block;width:17px;height:17px;flex:none;}
+.hero-rail-guide[data-at-end] svg {transform:rotate(180deg);}
+#hero-rail .program.actor-card[hidden] {display:none;}

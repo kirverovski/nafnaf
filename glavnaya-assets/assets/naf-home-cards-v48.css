@@ -1,0 +1,28 @@
+/* Trim only the invisible side padding of the mobile brand image.
+   The visible mark starts 4px from the viewport; it keeps its v47 size. */
+@media (max-width:760px) {
+ .hero .head.naf-unified-head .head-row {padding-inline-start:4px;}
+ .hero .head.naf-unified-head .head-row > .naf-holiday-brand {
+  --brand-art-width:clamp(118px,33vw,173px);
+  width:calc(var(--brand-art-width) * .83);
+  overflow:hidden;
+ }
+ .hero .head.naf-unified-head .head-row > .naf-holiday-brand img {
+  flex:none;width:var(--brand-art-width);max-width:none;
+  margin-inline-start:calc(var(--brand-art-width) * -.148);
+ }
+}
+/* The old dotted decoration can show through the semitransparent photo edges. */
+#hero-rail .actor-card .act-scene::before {content:none;}
+#hero-rail .actor-minions {
+ --actor-a:#faf0ff;--actor-b:#e1cfff;--actor-c:#b8a8e8;
+ --actor-solid-y:.872;--actor-tail:5.14%;--actor-center:-49.1%;--actor-envelope:120%;
+}
+#hero-rail .actor-sonic {
+ --actor-a:#f0fffc;--actor-b:#bcecf7;--actor-c:#92bfe9;
+ --actor-solid-y:.972;--actor-center:-52.5%;--actor-envelope:110%;
+}
+#hero-rail .actor-barbie-ken {
+ --actor-a:#fff4fb;--actor-b:#f3c9df;--actor-c:#e9a1be;
+ --actor-solid-y:.988;--actor-tail:1.17%;--actor-center:-54%;--actor-envelope:176%;
+}

@@ -1,0 +1,51 @@
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;align-items:center;line-height:1.15;gap:0;max-width:100%}
+.duo>span{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:3px}
+.duo>span+span{border-left:1px solid #50215d40}
+.duo small{font-size:.84rem;font-weight:720;letter-spacing:0}
+.duo b{display:block;font-size:1.28rem;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+.rate-banner{width:min(100%,505px);margin:18px auto 14px;text-align:center;color:#301641}
+.hero-rates{background:linear-gradient(115deg,#fff1ad,#ffdf5b);border-radius:24px;padding:14px 0;box-shadow:0 6px 0 #57268625}
+.hero-rates b{font-size:clamp(1.48rem,3vw,2.1rem);letter-spacing:-.05em}
+.hero-rates small{font-size:clamp(.88rem,1.4vw,1.01rem)}
+.rate-note{display:block;margin:10px auto 0;font-size:.95rem;line-height:1.28;font-weight:710;color:#29123d}
+.mid-rates{width:min(100%,390px);background:#fff1b1;padding:12px 0;border-radius:20px;color:#3b2056}
+.character-copy .catalog-card-price{padding:0;white-space:normal;min-width:0;margin:6px 0}
+.compact-rates{border-radius:13px;background:#fff2c6;padding:8px 0;color:#371945}
+.compact-rates b{font-size:clamp(.95rem,1.3vw,1.17rem)}
+.compact-rates small{font-size:.71rem}
+@media(max-width:1140px){
+ .compact-rates{grid-template-columns:1fr;padding:7px;gap:6px}
+ .compact-rates>span+span{border-left:0;border-top:1px solid #5421572b;padding-top:5px}
+ .compact-rates b{font-size:1.02rem}
+}
+@media(max-width:720px){
+ .rate-banner{margin:13px auto 12px}
+ .hero-rates{border-radius:18px;padding:11px 0}
+ .hero-rates b{font-size:clamp(1.18rem,5.75vw,1.77rem)}
+ .hero-rates small{font-size:.81rem}
+ .rate-note{font-size:.845rem}
+ .mid-rates b{font-size:clamp(1.03rem,5vw,1.26rem)}
+}
+@media(min-width:1141px){
+ .compact-rates{container-type:inline-size}
+ .compact-rates b{font-size:clamp(.78rem,6.65cqw,1.18rem)}
+ .compact-rates small{font-size:clamp(.64rem,5cqw,.82rem)}
+}
+.quest-page .quest-card[data-category="аниматор"] .quest-card-meta{display:block;text-align:center}
+.quest-page .quest-card[data-category="аниматор"] .quest-card-meta strong{display:block;width:100%;margin-top:7px}
+.age-rates{padding:11px 0;border-radius:15px;background:#fff1bb;color:#331e43}
+.age-rates small{font-size:.8rem}
+.age-rates b{font-size:1.07rem}
+.regional .sample-form .party-rate{margin:0;min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:10px;border:none}
+.regional .sample-form .party-rate[hidden]{display:none}
+.party-rate legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.party-rate label{grid-template-columns:minmax(0,1fr)}
+.party-result{display:grid;gap:4px;background:#fff0bc;color:#3e214a;padding:12px;border-radius:14px;line-height:1.23}
+.party-result span{font-size:.88rem;font-weight:600}
+.party-result b{font-size:1.08rem}
+.regional .sample-form{grid-template-columns:minmax(0,1fr)}
+.regional #order{touch-action:pan-y pinch-zoom;overflow-x:hidden}
+.regional #order .sample-form{min-width:0;max-width:100%}
+[data-catalog-quote-preview] .card-rate-travel{display:block;color:#533f53;line-height:1.25;font-size:.81rem;font-weight:650;text-align:center;margin:0 0 7px;white-space:normal}
+[data-catalog-quote-preview] .dry-note[hidden]{display:none}
+[data-catalog-quote-preview] .sample-form label,[data-catalog-quote-preview] .sample-form :is(input, select){min-width:0;max-width:100%}

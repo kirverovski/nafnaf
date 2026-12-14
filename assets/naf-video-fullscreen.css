@@ -5,3 +5,28 @@ dialog.naf-cinema::backdrop{background:#000}
 .naf-cinema__player{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:#000;object-fit:contain}
 .naf-cinema__close{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:grid;place-items:center;min-width:46px;min-height:46px;width:46px;height:46px;padding:0;border:1px solid #fff9;border-radius:50%;background:#000b;color:#fff;cursor:pointer;font:400 32px/1 system-ui,sans-serif;box-shadow:0 2px 14px #0008;-webkit-tap-highlight-color:transparent}
 .naf-cinema__close:hover{background:#262626}.naf-cinema__close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Keep the entire Kinescope frame touchable, including the sound toggle. */
+div.naf-cinema__screen.naf-cinema__screen--kinescope {
+  box-sizing:border-box;
+  display:grid;
+  grid-template:58px minmax(0,1fr) / minmax(0,1fr);
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+.naf-cinema__screen--kinescope .naf-cinema__media {
+  position:relative;
+  grid-area:2 / 1;
+}
+.naf-cinema__screen--kinescope .naf-cinema__close {
+  grid-area:1 / 1;
+  position:static;
+  box-sizing:border-box;
+  place-self:center end;
+  margin:0 6px 0 0;
+  box-shadow:none;
+}
+@media (orientation:landscape) {
+  div.naf-cinema__screen.naf-cinema__screen--kinescope {grid-template:minmax(0,1fr) / minmax(0,1fr) 58px}
+  .naf-cinema__screen--kinescope .naf-cinema__media {grid-area:1 / 1}
+  .naf-cinema__screen--kinescope .naf-cinema__close {grid-area:1 / 2;place-self:start center;margin:6px 0 0}
+}

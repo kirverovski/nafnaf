@@ -1,0 +1,5 @@
+const picker=document.querySelector('.pick');if(picker){
+let cards=[...document.querySelectorAll('.service-card')],result=document.getElementById('count');
+function update(){let n=0,f=picker.elements;for(let c of cards){const d=c.dataset;const match=(!f.kind?.value||d.category===f.kind.value)&&(!f.limit.value||Number(d.base)<=Number(f.limit.value))&&(!f.duration?.value||d.duration===f.duration.value)&&(!f.age?.value||Number(d.minage)<=Number(f.age.value)&&Number(d.maxage)>=Number(f.age.value))&&(d.title+' '+d.description).toLowerCase().replaceAll('ё','е').includes(f.search.value.trim().toLowerCase().replaceAll('ё','е'));c.hidden=!match;if(match)n++}result.textContent=n?'Показано: '+n+' из '+cards.length:'Нет совпадений. Попробуйте снять фильтр.'}
+picker.onsubmit=e=>e.preventDefault();picker.oninput=update;picker.onchange=update;picker.onreset=()=>queueMicrotask(update);update();
+}

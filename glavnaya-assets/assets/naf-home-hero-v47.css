@@ -1,0 +1,57 @@
+/* Private homepage: a little more room for the logo and phone. */
+.hero .head.naf-unified-head .head-row {padding-inline:clamp(12px,4.2vw,24px);}
+.hero .head.naf-unified-head .head-row > .naf-holiday-brand img {
+ width:clamp(124px,16.3vw,203px);
+}
+.hero .head.naf-unified-head .naf-unified-phone {
+ font-size:clamp(.98rem,2.1vw,1.12rem);
+ line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+@media (max-width:760px) {
+ .hero .head.naf-unified-head .head-row > .naf-holiday-brand img {
+  width:clamp(118px,33vw,173px);
+ }
+ .hero .head.naf-unified-head .naf-unified-phone {font-size:clamp(.83rem,3.8vw,1.04rem);}
+}
+@media (max-width:345px) {
+ .hero .naf-unified-head .head-row {gap:5px;}
+ .hero .naf-unified-head .naf-unified-head-actions {gap:6px;}
+}
+/* Scale the actual button, not an outer ring or a shadow. */
+.hero .hero-copy > .naf-primary-pulse {
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:clamp(15px,2vw,22px) clamp(22px,3vw,40px);
+ background:#fffefb;color:var(--ink);border:0;box-shadow:none;
+ transform-origin:center;
+ animation:naf-primary-breathe 1.8s ease-in-out infinite;
+}
+.hero .hero-copy > .naf-primary-pulse::before,
+.hero .hero-copy > .naf-primary-pulse::after {content:none;}
+@keyframes naf-primary-breathe {
+ 0%,100% {transform:scale(1);}
+ 48% {transform:scale(1.075);}
+}
+.hero .hero-copy > .naf-primary-pulse:focus-visible {
+ outline:2px solid currentColor;outline-offset:-5px;animation:none;
+}
+@media (max-width:720px) {
+ .hero .hero-copy > .naf-primary-pulse {padding:12px 21px;}
+}
+@media (prefers-reduced-motion:reduce) {
+ .hero .hero-copy > .naf-primary-pulse {animation:none;transform:none;}
+}
+/* Account for each source's transparent margins without stretching the figures.
+   The visible feet or garment hem sit at the card edge. */
+#hero-rail .actor-card .act-scene .actor-alpha {
+ left:50%;top:auto;bottom:0;width:auto;
+ height:calc((100% + clamp(8px,2.4vw,16px)) / var(--actor-solid-y,1));
+ max-width:var(--actor-envelope,112%);
+ object-fit:contain;object-position:50% 100%;
+ translate:var(--actor-center,-50%) var(--actor-tail,0%);
+}
+#hero-rail .actor-paw {--actor-solid-y:.95;--actor-center:-46.1%;}
+#hero-rail .actor-pirates {--actor-solid-y:.832;--actor-tail:5.86%;--actor-center:-53.8%;--actor-envelope:124%;}
+#hero-rail .actor-superheroes {--actor-solid-y:.805;--actor-tail:.24%;--actor-envelope:97%;}
+#hero-rail .actor-harry {--actor-solid-y:.996;--actor-center:-44.8%;--actor-envelope:126%;}
+#hero-rail .actor-gamers {--actor-solid-y:.758;--actor-tail:7.49%;--actor-center:-51.5%;--actor-envelope:118%;}
+#hero-rail .actor-chemist {--actor-solid-y:.99;--actor-center:-49.2%;}

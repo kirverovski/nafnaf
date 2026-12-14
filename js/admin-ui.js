@@ -359,7 +359,10 @@
       if (card.fields[id].kind !== 'meta' && ids.indexOf(id) < 0) ids.push(id);
     });
 
-    $('#efields').innerHTML = ids.map(function (id) {
+    var locked = card.catalogArticle || card.pairedRates;
+    $('#btn-dup').disabled = $('#btn-del').disabled = !!locked;
+    ids = ids.filter(function(id){return CORE.catalogEditable(card,id);});
+    $('#efields').innerHTML = (locked ? '<p class="note">Связанный каталог: добавление, удаление, фото и составные тарифы изменяются в исходном шаблоне. Здесь доступны только безопасные поля.</p>' : '') + ids.map(function (id) {
       var f = card.fields[id];
       state.originals[id] = f.value;
       var hint = HINTS[id] ? '<p class="note">' + esc(HINTS[id]) + '</p>' : '';
@@ -586,7 +589,7 @@
     return loadSection(file, true).then(function (st) {
       var card = st.cards[job.position];
       if (!card) throw new Error('Карточка №' + (job.position + 1) + ' в разделе «' + sectionName(file) + '» не найдена. Нажмите «Обновить».');
-      var res = CORE.applyChanges(st.html, card, job.changes);
+      var res = CORE.saveCatalog(st.html, card, job.changes);
       if (!res.applied.length) return null;
       var labels = res.applied.map(function (id) { return CORE.fieldLabel(id, card.fields[id]); });
       var msg = 'admin: ' + file + ' — ' + (card.title || '') + ' — ' + labels.join(', ');
@@ -598,7 +601,7 @@
           var same = fresh.cards.filter(function (c) { return c.title === card.title; });
           var target = same.length ? same[Math.min(job.position, same.length - 1)] : null;
           if (!target) throw new Error('После конфликта карточка не найдена — обновите панель.');
-          var again = CORE.applyChanges(fresh.html, target, job.changes);
+          var again = CORE.saveCatalog(fresh.html, target, job.changes);
           return writeFile(file, 'admin: ' + file + ' — ' + card.title, again.html, fresh.sha)
             .then(function (o) { return o.commit && o.commit.html_url; });
         });
@@ -692,6 +695,7 @@
   function openCreate() {
     var st = state.files[state.current];
     if (!st || !st.ready || !st.cards.length) { toast('Сначала дождитесь загрузки раздела', true); return; }
+    if(st.cards.some(function(c){return c.catalogArticle||c.pairedRates;})){toast('Новые программы добавляются в исходный шаблон каталога.',true);return;}
     var last = st.cards[st.cards.length - 1];
     $('#c-sec').textContent = 'Раздел: ' + sectionName(state.current) + '. Карточка добавится в конец раздела.' +
       (last.className && /pop/.test(last.className) ? '' : '');
@@ -731,6 +735,7 @@
     if (!token()) { askToken('Для создания нужен токен GitHub.'); return; }
     var st = state.files[state.current];
     if (!st || !st.ready || !st.cards.length) { toast('Раздел не загружен', true); return; }
+    if(st.cards.some(function(c){return c.catalogArticle||c.pairedRates;})){toast('Новые программы добавляются в исходный шаблон каталога.',true);return;}
     var last = st.cards[st.cards.length - 1];
 
     var d = {
@@ -792,12 +797,12 @@
       if (!st || !st.ready) { pending.push(s.name); return; }
       st.cards.forEach(function (c) {
         var price = (c.fields['attr:data-price'] || {}).value;
-        if (!price) return;
+        if (!price || !CORE.catalogEditable(c,'attr:data-price')) return;
         var np = CORE.replacePrice(price, from, to);
         if (!np.count) return;
         var changes = { 'attr:data-price': np.value };
         var full = c.fields['attr:data-full'];
-        if (full) { var rf = CORE.replacePrice(full.value, from, to); if (rf.count) changes['attr:data-full'] = rf.value; }
+        if (full && !c.catalogArticle) { var rf = CORE.replacePrice(full.value, from, to); if (rf.count) changes['attr:data-full'] = rf.value; }
         var pill = c.fields['pill:Цена'];
         if (pill) { var rp = CORE.replacePrice(pill.value, from, to); if (rp.count) changes['pill:Цена'] = rp.value; }
         bulkRows.push({ file: s.file, pos: c.position, title: c.title, from: price, changes: changes });
@@ -848,7 +853,7 @@
             var card = null;
             for (var k = 0; k < cards.length; k++) if (cards[k].position === r.pos) { card = cards[k]; break; }
             if (!card) return;
-            var res = CORE.applyChanges(html, card, r.changes);
+            var res = CORE.saveCatalog(html, card, r.changes);
             html = res.html;
             cards = CORE.readCards(html);
           });

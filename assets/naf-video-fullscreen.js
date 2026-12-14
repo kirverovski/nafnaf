@@ -16,6 +16,8 @@
       id = p[0] === 'embed' ? p[1] : p[0];
       if (!id || !videoId.test(id) || p.length !== (p[0] === 'embed' ? 2 : 1)) return null;
       embed = new URL('https://kinescope.io/embed/' + id);
+      embed.searchParams.set('muted', '0');
+      embed.searchParams.set('playsinline', '1');
       for (const key of ['seek','duration','language','quality','hls','t']) {
         if (u.searchParams.has(key)) embed.searchParams.set(key, u.searchParams.get(key));
       }
@@ -92,6 +94,7 @@
     if (!source || !document.body || typeof HTMLDialogElement === 'undefined') return false;
     makeShell();
     if (dialog.open) return true;
+    screen.classList.toggle('naf-cinema__screen--kinescope', source.url.startsWith('https://kinescope.io/embed/'));
     origin = options.trigger || document.activeElement;
     const label = (options.label || 'Видео «Нафнафиков»').trim().slice(0,120);
     if (source.kind === 'iframe') {

@@ -165,7 +165,7 @@
       var t = tokens[k];
       if (t.type === 'open') {
         if (VOID[t.name] || t.selfClosing) continue;
-        var isCard = t.name === 'div' && hasClass(t, 'card') && hasClass(t, 'service-card');
+        var isCard = (t.name === 'div' || t.name === 'article') && hasClass(t, 'card') && hasClass(t, 'service-card');
         stack.push({ token: t, isCard: isCard });
         if (RAWTEXT[t.name]) {
           var raw = null;
@@ -213,9 +213,11 @@
     CARD_ATTRS.forEach(function (name) {
       var a = attrOf(open, name);
       if (!a || a.raw == null) return;
-      var decoded = name === 'data-full' ? a.raw : decodeEntities(a.raw);
+      var decoded = name === 'data-full' && open.name !== 'article' && !hasClass(open,'naf-admin-character') ? a.raw : decodeEntities(a.raw);
       fields['attr:' + name] = { kind: 'attr', name: name, value: decoded, raw: a.raw, start: a.valueStart, end: a.valueEnd, quote: a.quote };
     });
+    var modern=open.name==='article' && hasClass(open,'quest-card');
+    if((modern || hasClass(open,'naf-admin-character')) && fields['attr:data-full']) fields['attr:data-full'].encodedMarkup=true;
     var idAttr = attrOf(open, 'id');
     var innerHtml = html.slice(card.innerStart, card.innerEnd);
     var inner = scanTokens(innerHtml), off = card.innerStart;
@@ -253,16 +255,23 @@
       }
     }
     delete fields['__lastPillLabel'];
+    if(modern) {
+      var m=/<strong><span class="service-card-info-pill-label" hidden>Цена<\/span>([^<]*)<\/strong>/.exec(innerHtml);
+      if(m) {
+        var a0=off+m.index+m[0].indexOf('</span>')+7;
+        fields['pill:Цена']={kind:'text',value:decodeEntities(m[1]),raw:m[1],start:a0,end:a0+m[1].length,label:'Цена'};
+      }
+    }
     var displayPrice = fields.__displayPrice;
     delete fields.__displayPrice;
-    return { displayPrice: displayPrice || null, position: position, start: card.open.start, end: card.close.end, className: attrValueOf(card.open, 'class'), id: idAttr && idAttr.raw != null ? idAttr.raw : null, title: fields['attr:data-title'] ? fields['attr:data-title'].value : '', fields: fields };
+    return { catalogArticle:modern, pairedRates:/class="duo (?:compact|age)-rates"/.test(innerHtml), displayPrice: displayPrice || null, position: position, start: card.open.start, end: card.close.end, className: attrValueOf(card.open, 'class'), id: idAttr && idAttr.raw != null ? idAttr.raw : null, title: fields['attr:data-title'] ? fields['attr:data-title'].value : '', fields: fields };
   }
 
   function readCards(html) { return findCards(html).map(function (c, idx) { return readCard(html, c, idx); }); }
 
   function encodeFieldValue(field, value) {
     if (field.kind === 'attr') {
-      if (field.name === 'data-full') return escapeHtmlAttr(value);
+      if (field.name === 'data-full' && !field.encodedMarkup) return escapeHtmlAttr(value);
       return escapePlainAttr(value);
     }
     return escapeText(value);
@@ -285,6 +294,84 @@
       applied.push(fieldId);
     });
     return { html: applyEdits(html, edits), applied: applied, skipped: skipped };
+  }
+
+  // Linked catalog entries have a display, a search index and an order model.
+  // Keep the low-level byte editor intact for legacy callers.
+  function catalogEditable(model,key) {
+    if(!model.catalogArticle && !model.pairedRates)return true;
+    if(!model.catalogArticle)return key==='attr:data-description'||key==='attr:data-full';
+    if(key==='attr:data-title'||key==='attr:data-description')return true;
+    return key==='attr:data-price' && !model.pairedRates && !!model.fields['pill:Цена'] &&
+      /^(?:от\s+)?\d[\d\s]*₽$/.test(model.fields[key].value);
+  }
+  function saveCatalog(html,model,input) {
+    if(!model.catalogArticle && !model.pairedRates)return applyChanges(html,model,input);
+    var changes={}, original=model.fields, id=model.id;
+    Object.keys(input).forEach(function(k){
+      if(original[k] && original[k].value===input[k])return;
+      if(k==='pill:Цена' && input[k]===input['attr:data-price'])return;
+      if(!catalogEditable(model,k))throw Error('Это поле связано с шаблоном программы. Измените его в исходных данных каталога.');
+      changes[k]=input[k].trim();
+      if(!changes[k])throw Error('Значение не должно быть пустым.');
+    });
+    if(!Object.keys(changes).length)return applyChanges(html,model,{});
+    var title=changes['attr:data-title'],price=changes['attr:data-price'];
+    if(title)changes['text:h3']=title;
+    if(changes['attr:data-description'])changes['text:p']=changes['attr:data-description'];
+    if(price){
+      if(!/^(?:от\s+)?\d[\d\s]*₽$/.test(price))throw Error('Укажите цену в рублях, например 6 000 ₽.');
+      changes['pill:Цена']=price;
+    }
+    var res=applyChanges(html,model,changes);
+    if(res.skipped.length)throw Error('Не удалось обновить видимые поля карточки.');
+    var out=res.html;
+    if(title||price){
+      var match=/window\.NAF_QUEST_DATA\s*=\s*(\{[\s\S]*?\})\s*;?\s*<\/script>/.exec(out);
+      var data=match&&JSON.parse(match[1]), q=data&&data[id];
+      if(!q||!q.options.length)throw Error('Проверьте параметры формы заказа.');
+      var oldName=q.name;
+      if(title){
+        q.name=title;
+        q.options.forEach(function(row){if(row[2].indexOf(oldName)===0)row[2]=title+row[2].slice(oldName.length);});
+      }
+      if(price){
+        if(q.options.length!==1||q.animator||q.options[0][1].replace(/\s/g,'')!==original['attr:data-price'].value.replace(/\s/g,''))throw Error('Тарифы требуют отдельного изменения.');
+        q.options[0][1]=price;
+      }
+      var start=match.index+match[0].indexOf(match[1]);
+      // Replace only this object, keeping the other serialized cards byte-identical.
+      var key=JSON.stringify(id), at=match[1].indexOf(key+':');
+      if(at<0)throw Error('Нет записи программы.');
+      var left=match[1].indexOf('{',at+key.length), depth=0, quoted=false, end=left;
+      for(;end<match[1].length;end++){
+        var c=match[1][end];
+        if(quoted && c==='\\'){end++;continue;}
+        if(c==='"')quoted=!quoted;
+        if(!quoted&&c==='{')depth++;
+        if(!quoted&&c==='}'&&!--depth)break;
+      }
+      if(left<0||end>=match[1].length)throw Error('Некорректная запись программы.');
+      out=out.slice(0,start+left)+JSON.stringify(q).replace(/</g,'\\u003c')+out.slice(start+end+1);
+      if(title){
+        var opt=new RegExp('(<option value="'+escapeRegExpStr(id)+'">)[^<]*(</option>)');
+        if(!opt.test(out))throw Error('Нет программы в списке заказа.');
+        out=out.replace(opt,function(_,a,b){return a+escapeText(title)+b;});
+      }
+      if(price){
+        var stop=out.indexOf('</article>',model.start);
+        var fragment=out.slice(model.start,stop);
+        if(stop<0||!/data-base="[^"]*"/.test(fragment))throw Error('Не найдена цена фильтра.');
+        fragment=fragment.replace(/data-base="[^"]*"/,'data-base="'+price.replace(/\D/g,'')+'"');
+        var prev=original['attr:data-price'].value;
+        var rx=new RegExp('(?:от\\s+)?'+prev.replace(/\D/g,'').split('').join('\\s*')+'\\s*₽','g');
+        fragment=fragment.replace(/data-full="[^"]*"|<div class="quest-program quest-program-body"[\s\S]*/g,function(block){
+          return block.replace(rx,function(value,offset){return offset && /\d/.test(block[offset-1])?value:price;});
+        });
+        out=out.slice(0,model.start)+fragment+out.slice(stop);
+      }
+    }
+    res.html=out;return res;
   }
 
   function applyEdits(html, edits) {
@@ -409,6 +496,7 @@
     var res = [], digits = null;
     var priceField = card.fields['attr:data-price'];
     if (priceField) digits = String(priceField.value).replace(/[^\d]/g, '');
+    if(card.pairedRates && priceField)return [{id:'attr:data-price',hits:(priceField.value.match(/₽/g)||[]).length,label:'Цена'}];
     if (!digits || digits.length < 3) return res;
     try {
       var re = new RegExp(pricePattern(digits), 'g');
@@ -506,7 +594,7 @@
     var lineStart = model.start;
     while (lineStart > 0 && html.charAt(lineStart - 1) !== '\n') lineStart--;
     var indent = html.slice(lineStart, model.start).replace(/\n/g, '');
-    if (!indent) indent = '            ';
+    if (!indent || /\S/.test(indent)) indent = '            ';
     return html.slice(0, model.end) + '\n' + indent + block + html.slice(model.end);
   }
 
@@ -514,7 +602,7 @@
     scanTokens: scanTokens,
     findCards: findCards,
     readCards: readCards,
-    applyChanges: applyChanges,
+    applyChanges: applyChanges, saveCatalog: saveCatalog, catalogEditable: catalogEditable,
     applyEdits: applyEdits,
     removeCard: removeCard,
     duplicateCard: duplicateCard,

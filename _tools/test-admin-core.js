@@ -5,8 +5,8 @@ const core = require('../js/admin-core.js');
 
 const ROOT = path.join(__dirname, '..');
 const EXPECT = {
-  'animators.html': 24, 'shows.html': 19, 'masters.html': 8, 'quests.html': 4,
-  'decor.html': 4, 'services.html': 13, 'kids1-6.html': 39, 'kids6-10.html': 41,
+  'animators.html': 22, 'shows.html': 19, 'masters.html': 8, 'quests.html': 4,
+  'decor.html': 4, 'services.html': 13, 'kids1-6.html': 37, 'kids6-10.html': 41,
   'kids10-15.html': 30, 'adults.html': 7
 };
 
@@ -79,7 +79,7 @@ console.log('\n=== 4. data-full сохраняет HTML-разметку как 
   const after = core.readCards(res.html)[0].fields['attr:data-full'].value;
   ok(after === before.replace('Весёлая программа', 'Весёлая программа обновленная'), 'data-full испорчен при сохранении');
   ok(!after.includes('&lt;h3&gt;'), 'data-full заэкранирован (теги стали текстом) — модалка сломается');
-  ok(res.html.includes('<h3>О программе</h3>'), 'теги внутри атрибута пропали');
+  ok(after.includes('<h3>О программе</h3>'), 'теги внутри атрибута пропали');
   console.log('  data-full survives: ' + after.slice(0, 60) + '...');
 }
 
@@ -284,19 +284,34 @@ console.log('\n=== 16. Новый каталог: обновление цены,
   const html = pages['animators.html'];
   const cards = core.readCards(html);
   const c = cards.find(card => card.id === 'minions');
-  ok(c && c.displayPrice && c.displayPrice.value === c.fields['attr:data-price'].value, 'цены должны совпадать');
-  const edited = core.applyChanges(html, c, {'attr:data-price':'от 5 789 ₽','text:h3':'Команда Миньонов'});
-  const after = core.readCards(edited.html).find(card => card.id === 'minions');
-  ok(after.displayPrice.value === 'от 5 789 ₽' && after.fields['attr:data-price'].value === 'от 5 789 ₽', 'цена не обновилась в публичной карточке');
-  ok(after.fields['text:h3'].value === 'Команда Миньонов', 'название не обновилось в публичной карточке');
+  ok(c && c.pairedRates && !core.catalogEditable(c,'attr:data-price'), 'сложные тарифы должны быть защищены');
+  let rejected=false;try{core.saveCatalog(html,c,{'attr:data-price':'от 5 789 ₽'});}catch(e){rejected=true;}
+  ok(rejected,'составной тариф нельзя заменить одной ценой');
+  const edited=core.saveCatalog(html,c,{'attr:data-description':'Новая программа'});
+  const after=core.readCards(edited.html)[c.position];
+  ok(after.fields['attr:data-description'].value==='Новая программа' && after.fields['attr:data-price'].value===c.fields['attr:data-price'].value,'описание должно меняться без изменения цен');
   const d = { title:'Пробный герой', h3:'Пробный герой', price:'от 5 000 ₽',
     img:{src:'/images/test.webp',alt:'Пробный герой'},
     full:'<p>Пробная программа.</p>', pills:{duration:'1 час',age:'3+'} };
   const block = core.buildCardHtml(d,{className:c.className});
   ok(block.includes('data-genre-card=') && block.includes('data-costume="cms"'),'новая карточка не совместима с публичным каталогом');
   const next=core.readCards(core.insertCardAfter(html,c,block));
-  ok(next.length===25 && next[c.position+1].displayPrice.value === d.price,'админ не добавил рабочую карточку');
+  ok(next.length===cards.length+1 && next[c.position+1].displayPrice.value === d.price,'админ не добавил рабочую карточку');
 }
 
+for (const [file,html] of Object.entries(pages)) {
+  const cards=core.readCards(html);
+  if(!cards[0]?.catalogArticle)continue;
+  const c=cards[0];
+  const changes={'attr:data-title':'Тест </script> «А»', 'attr:data-description':'Пример & описание'};
+  if(core.catalogEditable(c,'attr:data-price'))changes['attr:data-price']='9 876 ₽';
+  const out=core.saveCatalog(html,c,changes).html;
+  const after=core.readCards(out);
+  const dataset=JSON.parse(out.match(/window\.NAF_QUEST_DATA=(.*?})<\/script>/)[1]);
+  ok(dataset[c.id].name===changes['attr:data-title'] && after[0].fields['text:h3'].value===dataset[c.id].name,file+': заголовок формы');
+  ok(after[0].fields['text:p'].value===changes['attr:data-description'],file+': описание');
+  if(changes['attr:data-price'])ok(after[0].fields['pill:Цена'].value==='9 876 ₽' && dataset[c.id].options[0][1]==='9 876 ₽' && out.includes('data-base="9876"'),file+': цена');
+  ok(out.slice(after[1].start,after[1].end)===html.slice(cards[1].start,cards[1].end),file+': соседняя карточка не должна меняться');
+}
 console.log(fails ? `\n!!! ПРОВАЛОВ: ${fails}` : '\nВСЕ ТЕСТЫ ПРОЙДЕНЫ');
 process.exit(fails ? 1 : 0);

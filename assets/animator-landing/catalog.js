@@ -50,9 +50,11 @@ for(const link of document.querySelectorAll("[data-place-pick]")){
   requestAnimationFrame(()=>regionArea.focus({preventScroll:true}));
  });
 }
-function openOrder(program="",callback=false,trigger=null){
+function openFullOrder(program="",callback=false,trigger=null,draft=null){
  last=trigger;
- $("order-title").textContent=callback?"Заказать звонок":"Обсудить праздник";$("callback-intro").hidden=!callback;
+ $("order-title").textContent=callback?"Заказать звонок":draft?"Полная заявка":"Обсудить праздник";$("callback-intro").hidden=!callback;
+ order.toggleAttribute("data-from-short",Boolean(draft));
+ $("order-back-short").hidden=!draft;
  const s=$("selection");s.hidden=!program;s.textContent=program?"Вы выбрали: "+program:"";
  const f=order.querySelector("form");f.reset();f.querySelector("output").textContent="";f.querySelector("input[type=tel]").setCustomValidity("");
  const out=f.querySelector("[data-naf-intake-status]");if(out)delete out.dataset.state;
@@ -61,11 +63,33 @@ function openOrder(program="",callback=false,trigger=null){
  if(program)regionProgram.value=program;
  $("modal-area").value=regionArea.value;
  f.querySelector("input[type=date]").value=regionDate.value;
+ f.dispatchEvent(new Event("party-open"));
+ const note=f.querySelector(".dry-note");
+ if(note&&document.body.hasAttribute("data-catalog-quote-preview")){note.hidden=true;note.textContent="";}
+ if(draft){
+  for(const key of ["date","name","phone"])f.elements.namedItem(key).value=draft[key];
+  f.elements.namedItem("privacy_acknowledged").checked=draft.privacy_acknowledged;
+  if(draft.extra){
+   for(const key of ["character","travel_zone","location"])f.elements.namedItem(key).value=draft.extra[key];
+   f.dispatchEvent(new Event("change"));
+  }
+ }
  order.showModal();document.body.style.overflow="hidden";order.scrollTop=0;
+ if(draft)$("order-title").focus({preventScroll:true});
 }
-for(const b of document.querySelectorAll("[data-order]"))b.addEventListener("click",()=>openOrder(b.dataset.order,b.hasAttribute("data-order-callback"),b));
+const shortOrder=window.NafShortOrder?.setup({order,openFull:openFullOrder,regionDate});
+function openOrder(program="",callback=false,trigger=null){
+ if(callback||!shortOrder)openFullOrder(program,callback,trigger);
+ else shortOrder.open(program,trigger);
+}
+for(const b of document.querySelectorAll("[data-order]")){
+ const isCallback=b.hasAttribute("data-order-callback");
+ b.setAttribute("aria-haspopup","dialog");
+ b.setAttribute("aria-controls",isCallback||!shortOrder?"order":"order-short");
+ b.addEventListener("click",()=>openOrder(b.dataset.order,isCallback,b));
+}
 order.querySelector(".x").addEventListener("click",()=>order.close());
-order.addEventListener("close",()=>{document.body.style.overflow="";last?.focus({preventScroll:true})});
+order.addEventListener("close",()=>{document.body.style.overflow="";if(!shortOrder?.backIfNeeded())last?.focus({preventScroll:true})});
 
 if("IntersectionObserver" in window){
  const button=$("floating"),main=document.querySelector(".hero-copy .btn"),footer=$("contacts"),request=$("request");

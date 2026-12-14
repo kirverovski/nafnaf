@@ -1,0 +1,85 @@
+/* Blue play slider from the live cards, sized for the preview's two-column grid. */
+.character-card#rainbow-friends > .character-art {
+  isolation: auto;
+  pointer-events: none;
+}
+.character-card#rainbow-friends .costume-video {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  isolation: isolate;
+  width: min(162px, calc(100% - 14px));
+  min-height: 44px;
+  padding: 3px 8px 3px 41px;
+  overflow: hidden;
+  border: 1px solid #e6faff;
+  border-radius: 999px;
+  color: #09324b;
+  background: #00c3ff;
+  box-shadow: inset 0 1px 5px #fffd, 0 3px 12px #163c5870;
+  font: inherit;
+  font-weight: 850;
+  font-size: .79rem;
+  line-height: 1.12;
+  text-align: center;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: naf-video-pulse 2.8s ease-out infinite;
+}
+.costume-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, #f5fdffa0 50%, transparent 80%);
+  pointer-events: none;
+  transform: translateX(-120%);
+  animation: naf-video-sheen 2.8s ease-in-out infinite;
+}
+.costume-video__text { position: relative; z-index: 1; pointer-events: none; }
+.costume-video__knob {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #123849;
+  background: #fff;
+  box-shadow: 0 2px 6px #06456c4a;
+  transform: translate(var(--video-drag, 0px), -50%);
+  transition: transform 170ms ease-out;
+  pointer-events: none;
+}
+.costume-video__knob svg { width: 20px; height: 20px; margin-left: 1px; }
+.costume-video.is-dragging .costume-video__knob { transition: none; }
+.character-card#rainbow-friends .costume-video.is-dragging {
+  cursor: grabbing;
+  animation-play-state: paused;
+}
+.character-card#rainbow-friends .costume-video:focus-visible {
+  outline: 2px solid #542868;
+  outline-offset: -3px;
+}
+@keyframes naf-video-sheen {
+  0%, 25% { transform: translateX(-120%); }
+  75%, 100% { transform: translateX(120%); }
+}
+@keyframes naf-video-pulse {
+  0%, 30% { box-shadow: inset 0 1px 5px #fffd, 0 0 0 0 #edfaff9e, 0 3px 12px #163c5870; }
+  75%, 100% { box-shadow: inset 0 1px 5px #fffd, 0 0 0 9px #edfaff00, 0 3px 12px #163c5870; }
+}
+@media (hover: hover) {
+  .character-card#rainbow-friends .costume-video:hover { background-color: #51d6ff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-card#rainbow-friends .costume-video, .costume-video::before { animation: none; }
+  .costume-video__knob { transition: none; }
+}

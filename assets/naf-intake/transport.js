@@ -49,6 +49,66 @@
   ];
   const tracking = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","yclid"];
   const issued = new WeakMap(), pending = new WeakSet();
+  // Capture the booking entry point, not the values the guest later chooses.
+  const origins = new WeakMap();
+  const cleanLabel = (label, max) => Array.from(String(label ?? "").replace(/[\x00-\x1f\x7f]/g," ").replace(/\s+/g," ").trim()).slice(0,max).join("");
+  function rememberUnder(target, program, trigger) {
+    if (!target) return;
+    const snapshot = Object.freeze({
+      sourceProgram: cleanLabel(program,160),
+      sourceAction: cleanLabel(trigger?.dataset?.sourceAction || trigger?.textContent || trigger?.getAttribute("aria-label"),100)
+    });
+    if (target.matches(forms)) origins.set(target,snapshot);
+    else target.querySelectorAll(forms).forEach(form=>origins.set(form,snapshot));
+  }
+  const byId = id => id && document.getElementById(id);
+  const holidayPrograms = Object.freeze({
+    solo:"Экспресс-поздравление", express:"Экспресс-поздравление", duo:"Экспресс-поздравление",
+    medium:"Программа «Медиум»", spectacle:"Детский спектакль", matinee:"Новогодний утренник", corporate:"Новогодний корпоратив"
+  });
+  document.addEventListener("click", event => {
+    const b = event.target?.closest?.('button,a,[role="button"],input[type="button"]');
+    if (!b || b.disabled) return;
+    const d = b.dataset;
+    // Explicit attributes for new controls; IDs scope attribution to the form(s) opened.
+    if (d.sourceForm) {
+      rememberUnder(byId(d.sourceForm),d.sourceProgram,b);
+    } else if (d.book !== undefined) {
+      const option = Array.from(byId("choose")?.options ?? []).find(o=>d.book && o.value===d.book);
+      rememberUnder(byId("request-form"),d.sourceProgram || holidayPrograms[d.book] || option?.textContent,b);
+    } else if (d.questBook !== undefined) {
+      const key = d.quest || document.body.dataset.questPage;
+      const program = window.NAF_QUEST_DATA?.[key]?.name || b.closest("article")?.querySelector("h3")?.textContent;
+      rememberUnder(byId("quest-book"),program,b);
+    } else if (d.plan !== undefined && byId("show-lead-form")) {
+      const sheet = byId("show-lead-form");
+      const option = Array.from(sheet.querySelector('select[name="program"]')?.options ?? []).find(o=>o.value===d.plan);
+      rememberUnder(sheet,option?.textContent?.split(/\s*·\s*/)[0] || document.querySelector("h1")?.textContent,b);
+    } else if (d.quickInquiry !== undefined) {
+      rememberUnder(byId("qi-dialog"),d.sourceProgram,b);
+    } else if (b.id === "costume-request" || d.order !== undefined) {
+      const fromGallery = b.id === "costume-request";
+      const gallery = fromGallery ? b.closest("dialog") : null;
+      const name = gallery?.querySelector("h2")?.textContent ||
+        b.closest(".character-card")?.querySelector(".character-copy h3")?.textContent || d.order;
+      rememberUnder(byId("order-short"),name,b);
+      rememberUnder(byId("order"),name,b);
+    } else if (d.discountOffer !== undefined) {
+      const sheet = byId("discount-enquiry");
+      const option = Array.from(sheet?.querySelector('select[name="program"]')?.options ?? []).find(o=>o.value===d.discountOffer);
+      rememberUnder(sheet,option?.textContent,b);
+    } else if (d.openDialog || d.footerPanel) {
+      rememberUnder(byId(d.openDialog || d.footerPanel),d.sourceProgram,b);
+    } else if (b.matches(".openOrder,#orderFromService")) {
+      const name = b.closest(".service-card")?.dataset.title || byId("serviceTitle")?.textContent;
+      rememberUnder(byId("orderForm"),name,b);
+    } else if (b.matches("#openModal,.openModalBtn")) {
+      rememberUnder(byId("contactForm"),"",b);
+    }
+  },true);
+  document.addEventListener("naf:holiday-order",event=>{
+    if(!byId("order")?.open) rememberUnder(byId("request-form"),"",event.detail?.trigger);
+  },true);
   const fail = "Не удалось подтвердить отправку. Ваши данные остались в форме. Попробуйте ещё раз или позвоните нам.";
   class IntakeError extends Error {
     constructor(code) { super(code); this.code=code; }
@@ -68,9 +128,14 @@
   function build(form) {
     const source = form.ownerDocument.defaultView.location;
     const d = new FormData(form), kind=form.dataset.nafIntake;
+    const origin = origins.get(form);
+    const pageTitle = form.ownerDocument.title.replace(/\s*\|\s*Нафнафики\s*$/i,"");
     const result = {
       kind, consent:[...form.querySelectorAll(consents)].some(x=>x.checked),
       consent_version:recentNotice.has(form) ? newConsentRevision : (form.dataset.nafConsentVersion || ""), source_path:source.pathname,
+      sourcePage:cleanLabel(pageTitle || form.ownerDocument.querySelector("h1")?.textContent,200),
+      sourceProgram:origin?.sourceProgram || cleanLabel(form.dataset.sourceProgram,160) || "Не привязана к программе",
+      sourceAction:origin?.sourceAction || "Общая форма",
       website:String(d.get("_gotcha")||"")
     };
     for(const key of list){

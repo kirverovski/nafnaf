@@ -1,0 +1,23 @@
+/* One header and edge-to-edge review layout, based on the live holiday page. */
+.naf-unified-head .head-row {
+ min-height:0;padding:17px 0;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #ffdcaa28;
+}
+.naf-unified-head .naf-unified-head-actions {display:flex;align-items:center;gap:18px;}
+.naf-unified-head .naf-unified-phone {font-weight:770;white-space:nowrap;letter-spacing:-.02em;color:var(--hero-ink);text-decoration:none;}
+.naf-unified-head .preview-menu-trigger:not([hidden]) {
+ position:static;inset:auto;display:grid;place-items:center;
+ width:44px;height:44px;min-width:44px;min-height:44px;flex:none;
+ border:0;border-radius:13px;background:#fff5e7;color:#371711;box-shadow:0 6px 22px #19060452;
+}
+.naf-unified-head .preview-menu-trigger svg {width:23px;height:23px;}
+.naf-unified-head .mobile-menu {display:block;flex:none;}
+.menu-ready .naf-unified-head .mobile-menu {display:none;}
+@media(max-width:720px) {
+ .hero .naf-unified-head .head-row {padding:12px 0;}
+ .naf-unified-head .naf-unified-head-actions {gap:9px;}
+ .naf-unified-head .naf-unified-phone {font-size:clamp(.75rem,3.55vw,.86rem);}
+}
+/* The heading and the CTA can use a shell, but not the horizontal scroller. */
+.naf-unified-video {padding-inline:0;margin-inline:0;}
+.naf-unified-video .naf-full-width-rail {width:100%;margin-inline:0;padding-inline:0;}

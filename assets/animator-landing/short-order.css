@@ -1,0 +1,60 @@
+/* A compact enquiry before the optional detailed booking, shared by animator routes. */
+.regional #order-short {
+ width:min(440px,calc(100% - 22px)); max-width:100%;
+ padding:0; border-radius:22px; background:#fffaf1;
+ max-height:calc(100dvh - 22px); overflow:auto;
+}
+#order-short .short-order-head {
+ position:relative; box-sizing:border-box; display:grid; align-items:center; min-height:60px; padding:13px 60px 13px 15px;
+ background:linear-gradient(120deg,#ffebbe,#f9dbe8);
+}
+#order-short .short-order-head h2 {
+ margin:0; font-size:clamp(21px,5.6vw,27px); line-height:1.13; overflow-wrap:anywhere;
+ letter-spacing:-.03em;
+}
+#order-short .short-order-head h2:focus,#order[data-from-short] #order-title:focus{outline:none}
+#order-short .x {
+ position:absolute; top:8px; right:8px; width:44px; height:44px;
+ display:grid;place-items:center;padding:0;line-height:1;border-radius:50%;
+ border:1px solid #ead8df;background:#fffcf5;color:#422347;box-shadow:none;
+}
+.regional #order-short .sample-form {
+ display:grid; gap:9px; margin:0; padding:13px 15px 15px;
+ border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+#order-short .short-order-field {
+ display:grid; gap:3px; min-width:0; font-size:.875rem; font-weight:760;
+ line-height:1.3;
+}
+#order-short .short-order-field small {color:#625267;font-weight:550;font-size:.75rem}
+.regional #order-short input:not([type=hidden]):not([type=checkbox]) {
+ min-height:42px; font-size:16px; max-width:100%; min-width:0;
+}
+#order-short input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;}
+.regional #order-short .naf-anim-consent{
+ display:flex;align-items:flex-start;gap:8px;line-height:1.35;font-size:.81rem;font-weight:610;
+}
+.regional #order-short .naf-anim-consent input[type=checkbox]{
+ width:17px;height:17px;min-height:0;flex:0 0 17px;margin:2px 0 0;padding:0;
+}
+#order-short .short-order-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.regional #order-short .short-order-actions .btn{
+ width:100%;min-height:44px;padding:8px 10px;margin:0;
+ border-radius:15px;line-height:1.25;font-size:.95rem;font-weight:820;white-space:normal;
+}
+.regional #order-short [data-open-full-order].btn{
+ background:#f8edf7;border:1px solid #dbc4e1;color:#4f2e64;box-shadow:none;
+}
+#order-short output:empty{display:none}
+#order-short .dry-note{margin:0;color:#563866;font-size:.78rem}
+#order-back-short {
+ width:max-content;max-width:100%;min-height:38px;text-align:left;
+ border:0;background:transparent;padding:3px 0;
+ color:#5f3677;font-size:.9rem;font-weight:720;text-decoration:underline;
+}
+#order[data-from-short] input[type=date]{
+ -webkit-appearance:none;appearance:none;text-align:left;overflow:hidden;
+}
+#order[data-from-short] .sample-form{
+ grid-template-columns:minmax(0,1fr);overflow-x:clip;
+}
