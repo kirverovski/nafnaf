@@ -3,6 +3,45 @@
   "use strict";
   const forms = "form[data-naf-intake]";
   const consents = 'input[type="checkbox"][name="privacy_acknowledged"], input[type="checkbox"][name="consent"], input[type="checkbox"][name="privacy"]';
+  const newConsentRevision = "2026-12-14-yc-v2";
+  const recentNotice = new WeakSet();
+  function showDeliveryNotice(form) {
+    if (recentNotice.has(form)) return;
+    const checkbox = form.querySelector(consents);
+    const label = checkbox?.closest("label") ||
+      (checkbox?.id && [...form.querySelectorAll("label[for]")].find(node=>node.htmlFor===checkbox.id)) ||
+      checkbox?.parentElement;
+    if (!label || label === form || !form.contains(label)) return;
+    const notice = form.ownerDocument.createElement("small");
+    notice.dataset.nafMailNotice = "";
+    notice.style.cssText = "display:block;font-size:.875em;line-height:1.45;margin:6px 0 10px";
+    notice.textContent = "Данные заявки сохраняются в закрытой базе и поступают на служебную почту «Нафнафиков». ";
+    const link = form.ownerDocument.createElement("a");
+    link.href = "/soglasie.html?v=" + newConsentRevision;
+    link.textContent = "Условия";
+    notice.append(link);
+    label.after(notice);
+    // Do not carry consent from an older form state into the new policy.
+    if (checkbox.checked) checkbox.checked = false;
+    recentNotice.add(form);
+  }
+  function showNoticesUnder(element) {
+    if (element.matches?.(forms)) showDeliveryNotice(element);
+    element.querySelectorAll?.(forms).forEach(showDeliveryNotice);
+  }
+  function startNotices() {
+    showNoticesUnder(document);
+    if (typeof MutationObserver === "function" && document.body) {
+      new MutationObserver(changes => {
+        for (const change of changes) for (const node of change.addedNodes) {
+          if (node.nodeType === 1) showNoticesUnder(node);
+        }
+      }).observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",startNotices,{once:true});
+  else startNotices();
+
   const list = [
     "name","phone","program","program_other","package_name","character","date","time","guests","travel_zone","location","address",
     "estimated_total","travel_fee","comment","service","event_type","place_type","budget","target_area","parking","birthday_child",
@@ -31,12 +70,12 @@
     const d = new FormData(form), kind=form.dataset.nafIntake;
     const result = {
       kind, consent:[...form.querySelectorAll(consents)].some(x=>x.checked),
-      consent_version:form.dataset.nafConsentVersion || "", source_path:source.pathname,
+      consent_version:recentNotice.has(form) ? newConsentRevision : (form.dataset.nafConsentVersion || ""), source_path:source.pathname,
       website:String(d.get("_gotcha")||"")
     };
     for(const key of list){
-      const value=d.get(key);
-      if(typeof value==="string"&&value.trim())result[key]=value.trim();
+      const values = d.getAll(key).filter(value=>typeof value==="string"&&value.trim()).map(value=>value.trim());
+      if(values.length)result[key]=[...new Set(values)].join(", ");
     }
     if (!result.program && result.program_other) result.program=result.program_other;
     const program=form.elements.namedItem("program");
