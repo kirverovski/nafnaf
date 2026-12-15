@@ -209,6 +209,10 @@
         // Count only Cloud-acknowledged animator bookings, not views, clicks or callbacks.
         try { window.ym(109547647,"reachGoal","naf_animator_lead_success"); } catch {}
       }
+      if(fields.kind==="callback"&&fields.phone&&
+        f.matches('#footer-callback-form[data-naf-intake="callback"],#naf-callback-form[data-holiday-lead="callback"][data-naf-intake="callback"]')&&typeof window.ym==="function"){
+        try { window.ym(109547647,"reachGoal","naf_callback_lead_success"); } catch {}
+      }
       f.reset(); feedback.dataset.state="ok";
       feedback.textContent=fields.kind==="review"?"Спасибо! Ваш отзыв отправлен.":"Заявка отправлена. Мы свяжемся с вами по указанному номеру.";
     }catch(error){
