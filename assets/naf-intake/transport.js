@@ -4,43 +4,34 @@
   const forms = "form[data-naf-intake]";
   const consents = 'input[type="checkbox"][name="privacy_acknowledged"], input[type="checkbox"][name="consent"], input[type="checkbox"][name="privacy"]';
   const newConsentRevision = "2026-12-14-yc-v2";
-  const recentNotice = new WeakSet();
-  function showDeliveryNotice(form) {
-    if (recentNotice.has(form)) return;
+  const reviewedConsent = new WeakSet();
+  function prepareConsent(form) {
+    if (reviewedConsent.has(form)) return;
     const checkbox = form.querySelector(consents);
     const label = checkbox?.closest("label") ||
       (checkbox?.id && [...form.querySelectorAll("label[for]")].find(node=>node.htmlFor===checkbox.id)) ||
       checkbox?.parentElement;
     if (!label || label === form || !form.contains(label)) return;
-    const notice = form.ownerDocument.createElement("small");
-    notice.dataset.nafMailNotice = "";
-    notice.style.cssText = "display:block;font-size:.875em;line-height:1.45;margin:6px 0 10px";
-    notice.textContent = "Данные заявки сохраняются в закрытой базе и поступают на служебную почту «Нафнафиков». ";
-    const link = form.ownerDocument.createElement("a");
-    link.href = "/soglasie.html?v=" + newConsentRevision;
-    link.textContent = "Условия";
-    notice.append(link);
-    label.after(notice);
     // Do not carry consent from an older form state into the new policy.
     if (checkbox.checked) checkbox.checked = false;
-    recentNotice.add(form);
+    reviewedConsent.add(form);
   }
-  function showNoticesUnder(element) {
-    if (element.matches?.(forms)) showDeliveryNotice(element);
-    element.querySelectorAll?.(forms).forEach(showDeliveryNotice);
+  function prepareConsentUnder(element) {
+    if (element.matches?.(forms)) prepareConsent(element);
+    element.querySelectorAll?.(forms).forEach(prepareConsent);
   }
-  function startNotices() {
-    showNoticesUnder(document);
+  function startConsentPreparation() {
+    prepareConsentUnder(document);
     if (typeof MutationObserver === "function" && document.body) {
       new MutationObserver(changes => {
         for (const change of changes) for (const node of change.addedNodes) {
-          if (node.nodeType === 1) showNoticesUnder(node);
+          if (node.nodeType === 1) prepareConsentUnder(node);
         }
       }).observe(document.body,{childList:true,subtree:true});
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",startNotices,{once:true});
-  else startNotices();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",startConsentPreparation,{once:true});
+  else startConsentPreparation();
 
   const list = [
     "name","phone","program","program_other","package_name","character","date","time","guests","travel_zone","location","address",
@@ -132,7 +123,7 @@
     const pageTitle = form.ownerDocument.title.replace(/\s*\|\s*Нафнафики\s*$/i,"");
     const result = {
       kind, consent:[...form.querySelectorAll(consents)].some(x=>x.checked),
-      consent_version:recentNotice.has(form) ? newConsentRevision : (form.dataset.nafConsentVersion || ""), source_path:source.pathname,
+      consent_version:reviewedConsent.has(form) ? newConsentRevision : (form.dataset.nafConsentVersion || ""), source_path:source.pathname,
       sourcePage:cleanLabel(pageTitle || form.ownerDocument.querySelector("h1")?.textContent,200),
       sourceProgram:origin?.sourceProgram || cleanLabel(form.dataset.sourceProgram,160) || "Не привязана к программе",
       sourceAction:origin?.sourceAction || "Общая форма",
