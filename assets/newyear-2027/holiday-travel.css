@@ -25,3 +25,12 @@
 @media(max-width:720px){.travel-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.travel-chevron{transition:none}}
 .holiday-tickets .schedule-order{display:flex;justify-content:center;text-align:center}
+
+/* Keep the New Year dialog within its viewport while preserving vertical scroll. */
+#order.sheet{overflow-x:hidden;overflow-y:auto;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+#order .order-head,#order .order-body,#order .order-price,#order .sheet-inner,#order form,#order label,#order .order-timing{min-inline-size:0;max-inline-size:100%}
+#order form{grid-template-columns:minmax(0,1fr)}
+#order input,#order select,#order textarea{min-inline-size:0;max-inline-size:100%}
+#order input[type=date]{-webkit-min-logical-width:0}
+#order h2,#order .preview-price-breakdown>div{min-inline-size:0;overflow-wrap:anywhere}
+#order .x{flex-shrink:0}

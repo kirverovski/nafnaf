@@ -186,40 +186,68 @@ if(costumeRail){
  const slides=Array.from(costumeRail.querySelectorAll(".costume-slide"));
  const dots=Array.from(carousel.querySelectorAll(".costume-dot"));
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
- let active=-1, raf=null, pointer=null, suppressClick=false;
- const stop=i=>slides[i].offsetLeft+(slides[i].offsetWidth-costumeRail.clientWidth)/2;
+ // Native snapping across either seam; only the middle cycle is interactive.
+ const count=slides.length;
+ const wrap=i=>(i%count+count)%count;
+ function mirror(slide){
+  const copy=document.createElement("div");
+  copy.className="costume-slide";
+  copy.setAttribute("aria-hidden","true");
+  copy.innerHTML=slide.innerHTML;
+  copy.querySelectorAll("[id]").forEach(node=>node.removeAttribute("id"));
+  return copy;
+ }
+ costumeRail.prepend(...slides.map(mirror));
+ costumeRail.append(...slides.map(mirror));
+ const cells=Array.from(costumeRail.querySelectorAll(".costume-slide"));
+ cells.forEach(cell=>cell.style.scrollSnapStop="always");
+ let active=0, current=-1, raf=null, pointer=null, suppressClick=false, timer;
+ const stop=i=>cells[i].offsetLeft+(cells[i].offsetWidth-costumeRail.clientWidth)/2;
  function update(){
   raf=null;
   const left=costumeRail.scrollLeft;
-  const nearest=slides.reduce((best,_,i)=>Math.abs(stop(i)-left)<Math.abs(stop(best)-left)?i:best,0);
-  if(active===nearest)return;
-  active=nearest;
-  slides.forEach((s,i)=>{
-   s.toggleAttribute("data-current",i===active);
-   if(i===active-1||i===active+1)s.dataset.neighbor=i<active?"prev":"next";
+  const nearest=cells.reduce((best,_,i)=>Math.abs(stop(i)-left)<Math.abs(stop(best)-left)?i:best,0);
+  if(current===nearest)return;
+  current=nearest;
+  active=wrap(current);
+  cells.forEach((s,i)=>{
+   s.toggleAttribute("data-current",i===current);
+   if(Math.abs(i-current)===1)s.dataset.neighbor=i<current?"prev":"next";
    else delete s.dataset.neighbor;
-   s.tabIndex=i===active?0:-1;
   });
+  slides.forEach((slide,i)=>slide.tabIndex=i===active?0:-1);
   dots.forEach((dot,i)=>{
    if(i===active)dot.setAttribute("aria-current","true");
    else dot.removeAttribute("aria-current");
   });
  }
  function go(i,instant=false){
-  const index=Math.max(0,Math.min(slides.length-1,i));
+  const index=instant?count+wrap(i):current+i-active;
   const snapNow=instant||reduced.matches;
-  costumeRail.scrollTo({left:stop(index),behavior:snapNow?"instant":"smooth"});
+  costumeRail.scrollTo({left:stop(index<0||index>=cells.length?count+wrap(i):index),behavior:snapNow?"instant":"smooth"});
   if(snapNow)update();
  }
+ function settle(){
+  if(pointer)return;
+  update();
+  if(current!==count+active)go(active,true);
+ }
  carousel.dataset.ready="";
- update();
- costumeRail.addEventListener("scroll",()=>{if(raf===null)raf=requestAnimationFrame(update);},{passive:true});
+ go(0,true);
+ costumeRail.addEventListener("scroll",()=>{
+  if(raf===null)raf=requestAnimationFrame(update);
+  clearTimeout(timer);
+  timer=setTimeout(settle,180);
+ },{passive:true});
+ costumeRail.addEventListener("scrollend",settle);
  dots.forEach((dot,i)=>dot.addEventListener("click",()=>go(i,true)));
  costumeRail.addEventListener("click",event=>{
   if(suppressClick){suppressClick=false;event.stopImmediatePropagation();event.preventDefault();return;}
-  const index=slides.indexOf(event.target.closest(".costume-slide"));
-  if(index<0||index===active)return;
-  event.preventDefault();event.stopPropagation();go(index);
+  const index=cells.indexOf(event.target.closest(".costume-slide"));
+  if(index<0||index===current&&index===count+active)return;
+  event.preventDefault();event.stopPropagation();
+  if(index===current){go(active,true);slides[active].click();}
+  else go(active+index-current);
  },true);
  carousel.addEventListener("keydown",event=>{
   if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
@@ -228,7 +256,7 @@ if(costumeRail){
   const from=origin<0?active:origin;
   const target=event.key==="Home"?0:event.key==="End"?slides.length-1:from+(event.key==="ArrowLeft"?-1:1);
   go(target,true);
-  if(origin>=0)dots[Math.max(0,Math.min(slides.length-1,target))].focus({preventScroll:true});
+  if(origin>=0)dots[wrap(target)].focus({preventScroll:true});
   else if(event.target.matches(".costume-slide"))costumeRail.focus({preventScroll:true});
  });
  costumeRail.addEventListener("pointerdown",event=>{
