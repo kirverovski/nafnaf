@@ -33,6 +33,37 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",startConsentPreparation,{once:true});
   else startConsentPreparation();
 
+  function prepareBlinovoTravel() {
+    for (const select of document.querySelectorAll('select[name="travel_zone"]')) {
+      const sirius = Array.from(select.options).find(option => option.value === "Сириус" && option.dataset.fee);
+      if (!sirius) continue;
+      let blinovo = Array.from(select.options).find(option => option.value === "Блиново");
+      if (blinovo?.dataset.fee) continue;
+      const selected = !!blinovo?.selected, defaultSelected = !!blinovo?.defaultSelected;
+      const label = sirius.textContent.includes("₽") ? "Блиново · 1 600 ₽" : "Блиново";
+      const next = new Option(label, "Блиново", defaultSelected, selected);
+      next.dataset.fee = "1600";
+      next.dataset.travelPlace = "в микрорайоне Блиново";
+      blinovo?.remove();
+      sirius.after(next);
+      if (selected) {
+        select.value = next.value;
+        select.dispatchEvent(new Event('change', {bubbles:true}));
+      }
+    }
+    for (const table of document.querySelectorAll('#travel-prices table')) {
+      const rows = [...table.rows];
+      const sirius = rows.find(row=>row.cells[0]?.textContent.trim()==="Сириус" && row.cells.length===2);
+      if (!sirius || rows.some(row=>row.cells[0]?.textContent.trim()==="Блиново")) continue;
+      const next = sirius.cloneNode(true);
+      next.cells[0].textContent = "Блиново";
+      next.cells[1].textContent = "1 600 ₽";
+      sirius.after(next);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",prepareBlinovoTravel,{once:true});
+  else prepareBlinovoTravel();
+
   const list = [
     "name","phone","program","program_other","package_name","character","date","time","guests","travel_zone","location","address",
     "estimated_total","travel_fee","comment","service","event_type","place_type","budget","target_area","parking","birthday_child",
