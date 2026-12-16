@@ -9,7 +9,8 @@ ym(109547647,"init",{ssr:true,clickmap:true,accurateTrackBounce:true,trackLinks:
 #choose-host .host-choice-list--huntrix:not([hidden]){display:block;width:var(--slide);margin:8px auto 0;padding:0}
 #choose-host .costume-carousel:has(.host-choice-list--huntrix:not([hidden])) .costume-grid .costume-caption{display:none}
 #choose-host .huntrix-buttons{position:relative;min-height:44px}
-#choose-host .huntrix-buttons button{position:absolute;top:0;left:var(--hero-x);transform:translateX(-50%);white-space:nowrap;min-width:52px;padding-inline:clamp(7px,2.4vw,16px)}
+#choose-host .huntrix-buttons button{position:absolute;top:0;left:var(--hero-x);transform:translateX(-50%);white-space:nowrap;box-sizing:border-box;width:min(23%,92px);min-width:44px;padding-inline:3px}
+main #choose-host .huntrix-buttons button[data-person][aria-pressed=true]::before{position:absolute;inset:5px auto auto 6px;margin:0;font-size:10px}
 #choose-host .huntrix-buttons button:nth-child(1){--hero-x:22%}
 #choose-host .huntrix-buttons button:nth-child(2){--hero-x:50%}
 #choose-host .huntrix-buttons button:nth-child(3){--hero-x:75%}
