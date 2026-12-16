@@ -1,0 +1,11 @@
+.naf-travel, .naf-travel label { display: block; min-width: 0; max-width: 100%; }
+.naf-travel { margin: 0 0 .65rem; }
+.naf-travel label { font-weight: 750; }
+.naf-travel small:not([hidden]) { display: block; margin-top: .35rem; font-size: .9rem; line-height: 1.35; }
+.naf-travel select, #bubble-extras .naf-travel select {
+ display: block; box-sizing: border-box; margin-top: .35rem; width: 100%; max-width: 100%; min-width: 0;
+ min-height: 44px; padding: 9px 10px; font: 600 16px/1.35 system-ui,sans-serif;
+ color: #412143; background-color: #fffcf8; border: 1px solid #d6bfd7; border-radius: 14px;
+}
+select[name="travel_zone"] { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.naf-travel small[hidden] { display: none !important; }
