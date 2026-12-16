@@ -1,0 +1,17 @@
+/* Only the regional carousel uses illustrative photos or service pictograms. */
+.regional-host-carousel .costume-slide .regional-host-scene img{
+  object-position:center;filter:none;border-radius:20px;
+}
+.regional-host-carousel .costume-slide .regional-host-scene{
+  width:92%;margin-inline:auto;
+  -webkit-mask-image:radial-gradient(ellipse 66% 57% at 50% 49%,#000 51%,transparent 100%);
+  mask-image:radial-gradient(ellipse 66% 57% at 50% 49%,#000 51%,transparent 100%);
+}
+.regional-host-carousel .regional-host-symbol > img{
+  width:min(52%,220px);margin-inline:auto;object-position:center center;
+}
+.regional-host-carousel .host-choice-list button{
+  max-width:100%;overflow-wrap:anywhere;white-space:normal;
+}
+.regional-host-carousel .need p{margin-block:0 .55em}
+.regional-host-carousel .need .regional-host-note{font-size:.92em}
