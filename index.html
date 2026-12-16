@@ -327,6 +327,7 @@ html{overflow-x:clip}
 <link rel="stylesheet" href="/glavnaya-assets/assets/naf-home-polish-v50.css">
 <link rel="stylesheet" href="/glavnaya-assets/assets/naf-site-menu-v58.css">
 <link rel="stylesheet" href="/quick-inquiry.css">
+<link rel="stylesheet" href="/assets/animator-landing/nav-dock.css?v=2">
 
 <!-- Публичный поиск: только действующие страницы сайта. -->
 <link rel="stylesheet" href="/assets/site-search/finder.css?v=1">
@@ -665,7 +666,9 @@ if("IntersectionObserver" in window){
 <script defer src="/glavnaya-assets/assets/newyear-2027/naf-common.js"></script>
 <script defer src="/glavnaya-assets/assets/naf-home-motion.js"></script>
 <button type="button" class="scroll-to-top" id="home-back-to-top" aria-label="Наверх" title="Наверх" hidden></button>
-<script defer src="/glavnaya-assets/assets/naf-site-menu-v58.js"></script>
+<nav id="nf-mobile-dock" class="mobile-bottom-nav" aria-label="Быстрые ссылки"><a class="mbn-btn mbn-about" href="/about.html" ><img src="/logotip/company-icon.webp" class="mbn-icon" width="28" height="28" decoding="async" alt=""><span class="mbn-label">О нас</span></a><a class="mbn-btn mbn-discount" href="/discounts.html" ><img src="/logotip/discount-icon.webp" class="mbn-icon" width="28" height="28" decoding="async" alt=""><span class="mbn-label">Скидки</span></a><button class="mbn-btn mbn-menu" type="button" data-preview-menu data-nf-nav-trigger aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><img src="/logotip/hamburger-icon.webp" class="mbn-icon" width="28" height="28" decoding="async" alt=""><span class="mbn-label">Меню</span></button><button class="mbn-btn mbn-contact" type="button" data-nf-dock-contact aria-haspopup="dialog" aria-controls="nf-dock-contact"><img src="/logotip/contact-button.webp" class="mbn-icon" width="28" height="28" decoding="async" alt=""><span class="mbn-label">Связь</span></button><a class="mbn-btn mbn-reviews" href="/reviews.html" ><img src="/logotip/reviews-icon.webp" class="mbn-icon" width="28" height="28" decoding="async" alt=""><span class="mbn-label">Отзывы</span></a></nav>
+<dialog id="nf-dock-contact" aria-labelledby="nf-dock-contact-title"><div class="nf-dock-contact-head"><h2 id="nf-dock-contact-title">Свяжитесь с нами</h2><button type="button" data-nf-contact-close aria-label="Закрыть" autofocus>×</button></div><div class="nf-dock-contact-links"><a href="tel:+79654745262">Позвонить</a><a href="https://max.ru/u/f9LHodD0cOL0OJUZMmoUbL_nn3hX7E8AfjA9xqHTZ54bXV3me0yTwdmjR6M" target="_blank" rel="noopener noreferrer">MAX</a><a href="https://t.me/nafsochi" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://wa.me/79654745262" target="_blank" rel="noopener noreferrer">WhatsApp</a></div><a class="nf-dock-contact-number" href="tel:+79654745262">+7 (965) 474-52-62</a></dialog>
+<script defer src="/glavnaya-assets/assets/naf-site-menu-v58.js?v=dock1"></script>
 <script defer src="/glavnaya-assets/assets/naf-home-navigation-v49.js"></script>
 <script defer src="/glavnaya-assets/assets/naf-home-polish-v50.js"></script>
 <dialog class="overlay" id="footer-callback" aria-labelledby="footer-callback-title" aria-describedby="footer-callback-intro">

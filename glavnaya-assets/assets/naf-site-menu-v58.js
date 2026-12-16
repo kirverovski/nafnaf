@@ -71,6 +71,22 @@
  for(const g of groups)g.addEventListener("toggle",()=>{
   if(g.open)for(const peer of groups)if(peer!==g)peer.open=false;
  });
+ const dock=document.getElementById("nf-mobile-dock");
+ const contact=dock?.querySelector("[data-nf-dock-contact]");
+ const contactSheet=document.getElementById("nf-dock-contact");
+ if(contact&&contactSheet){
+  let contactOverflow="";
+  contact.addEventListener("click",()=>{
+   if(contactSheet.open)return;
+   contactOverflow=document.body.style.overflow;
+   contactSheet.showModal();
+   document.body.style.overflow="hidden";
+  });
+  contactSheet.querySelector("[data-nf-contact-close]").addEventListener("click",()=>contactSheet.close());
+  contactSheet.addEventListener("click",e=>{if(e.target===contactSheet)contactSheet.close();});
+  contactSheet.addEventListener("close",()=>{document.body.style.overflow=contactOverflow;contact.focus({preventScroll:true});});
+  document.documentElement.dataset.nafNavReady="true";
+ }
  document.documentElement.classList.add("menu-ready");
  trigger.hidden=false;
 })();
