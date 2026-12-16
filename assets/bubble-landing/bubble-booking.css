@@ -1,0 +1,3 @@
+/* The costume CTA alone starts with name, phone and comment. */
+.booking [data-costume-detail][hidden]{display:none}
+.booking[data-costume-mode] textarea[name="comment"]{display:block;width:100%;resize:vertical;min-height:4rem}

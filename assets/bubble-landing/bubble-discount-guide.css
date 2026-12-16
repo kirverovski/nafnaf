@@ -1,0 +1,14 @@
+#bubble-extras .ex-sale{margin:2px 0 0;text-align:center;color:#642b5f;font-size:clamp(.83rem,2.7vw,1.04rem);font-weight:850;line-height:1.3}
+#bubble-extras .ex-sale+h2{margin-top:4px;margin-bottom:8px}
+#bubble-extras .ex-tier-guide{width:fit-content;max-width:100%;margin:0 auto 16px;padding:0 12px;border:1px solid #7a416967;border-radius:15px;background:#fff9e6;color:#482341;text-align:left}
+#bubble-extras .ex-tier-guide[open]{border-color:#874895}
+#bubble-extras .ex-tier-guide>summary{padding:9px 24px 9px 0;font-size:.88rem;font-weight:800;line-height:1.25}
+#bubble-extras .ex-tier-guide>summary::after{right:3px;bottom:auto;top:calc(50% - 5px)}
+#bubble-extras .ex-tier-guide p{margin:0 0 8px;font-size:.83rem;line-height:1.4}
+#bubble-extras .ex-tier-guide ol{margin:0 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;font-size:.82rem;line-height:1.35}
+#bubble-extras .ex-tier-guide li{white-space:nowrap;margin:0}
+#bubble-extras .ex-tier-guide strong{color:#672661}
+@media(max-width:350px){#bubble-extras .ex-tier-guide ol{grid-template-columns:1fr}}
+#bubble-extras .ex-tier-guide[open]>summary:after{bottom:auto}
+#bubble-extras .ex-discount span{display:block;color:inherit}
+#bubble-extras .ex-discount[hidden]{display:none}

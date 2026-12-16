@@ -1,0 +1,70 @@
+/* Private bubble-show calculator only: CTA and price metrics. */
+#bubble-extras .extras-request-action button[data-extras-booking] {
+  background: #673163;
+  color: #fffaf3;
+  min-height: 48px;
+  padding-inline: clamp(14px, 5vw, 26px);
+  border: 2px solid #673163;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+#bubble-extras .extras-request-action button[data-extras-booking]:hover {
+  background: #71376d;
+  border-color: #71376d;
+}
+#bubble-extras .extras-request-action button[data-extras-booking]:active {
+  background: #673163;
+  box-shadow: none;
+}
+#bubble-extras .extras-request-action button[data-extras-booking]:focus-visible {
+  outline: 3px solid #673163;
+  outline-offset: 4px;
+}
+#bubble-extras .ex-estimate p.ex-discount {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(5px, 1.8vw, 10px);
+  margin: 10px 0 9px;
+}
+#bubble-extras .ex-estimate p.ex-discount[hidden] { display: none; }
+#bubble-extras .ex-estimate p.ex-discount > span {
+  min-width: 0;
+  padding: clamp(6px, 2vw, 10px);
+  border-radius: 12px;
+  background: #f0dcfb;
+  color: #3e1746;
+  font: 800 clamp(.82rem, 3.3vw, 1.04rem)/1.24 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+#bubble-extras .ex-estimate p.ex-discount > span + span {
+  background: #ffe8a5;
+  color: #44233c;
+}
+
+#bubble-extras .ex-estimate p.ex-discount > span {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:4px;
+  min-height:68px;
+  padding:clamp(7px,2.4vw,14px);
+}
+#bubble-extras .ex-estimate p.ex-discount > span + span {
+  background:#ccf0d7;
+  color:#183e2a;
+}
+#bubble-extras .ex-estimate .ex-discount .ex-metric-label {
+  display:block;
+  color:inherit;
+  font:800 clamp(.78rem,3.2vw,.98rem)/1.2 system-ui,sans-serif;
+}
+#bubble-extras .ex-estimate .ex-discount .ex-metric-value {
+  display:block;
+  color:inherit;
+  font:850 clamp(1.16rem,4.7vw,1.8rem)/1.12 system-ui,sans-serif;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}

@@ -1,0 +1,9 @@
+#bubble-extras .extras-request-action{display:flex;justify-content:center;margin-top:16px}
+#bubble-extras .extras-request-action button[data-extras-booking]{display:inline-flex;justify-content:center;width:auto;max-width:100%;padding:12px 23px;border-radius:20px;background:#ffdd79;color:#35163f;font-weight:800;text-align:center}
+#bubble-extras .extras-request-action button[data-extras-booking]:hover{background:#ffcf61}
+.booking .extras-request-summary[hidden],.booking .extras-request-summary [hidden]{display:none}
+.booking .extras-request-summary{padding:10px 12px;margin:12px 0;border-radius:14px;background:#f4e3f3;color:#361a3f}
+.booking .extras-request-summary h3{margin:0 0 6px;font-size:1rem}
+.booking .extras-request-summary ul{margin:0 0 7px;padding-left:1.15em;font-size:14px}
+.booking .extras-request-summary p{margin:3px 0}
+.booking .extras-request-summary strong{display:block;margin:6px 0 0}
