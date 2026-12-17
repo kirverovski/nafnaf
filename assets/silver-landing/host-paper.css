@@ -1,0 +1,32 @@
+/* Shared show selector; match the released paper template. */
+#choose-host .host-costume-showcase .costume-carousel::before{
+ background-image:url("/assets/paper-landing/paper-host-loo-confetti.svg?v=1");
+ background-size:100% 100%;
+}
+
+/* Align the three name buttons below the three performers in the centered frame. */
+#choose-host .host-choice-huntrix:not([hidden]){
+ display:grid;
+ width:calc(min(77vw,420px) * .78);
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(4px,1.5vw,8px);
+ padding-inline:0;
+}
+#choose-host .host-choice-huntrix button{
+ width:100%;
+ min-width:44px;
+ min-height:44px;
+ padding:8px 4px;
+ white-space:nowrap;
+}
+
+#choose-host #host-costume-rail{overflow-y:hidden;overscroll-behavior-x:none;overflow-anchor:none}
+#choose-host .host-choice-list:not([hidden]){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;width:fit-content;max-width:100%;margin-inline:auto}
+#choose-host .host-choice-huntrix:not([hidden]){width:min(74vw,395px);gap:clamp(4px,1.3vw,8px)}
+main #choose-host button[data-person]{display:inline-flex;align-items:center;justify-content:center;min-width:0;padding:8px 12px;line-height:1.15;white-space:nowrap}
+main #choose-host .host-choice-huntrix button[data-person]{font-size:clamp(14px,4vw,18px);padding-inline:clamp(6px,1.8vw,10px)}
+main #choose-host button[data-person][aria-pressed=true]::before{position:static;transform:translateY(-.07em) rotate(45deg);margin:0 .36em 0 0;flex-shrink:0}
+
+#choose-host .need{background:linear-gradient(115deg,#ffe496,#ffda81)}
+#choose-host.regional-host-carousel .need p{margin:0 0 10px}
+main #choose-host.regional-host-carousel button[data-person]{white-space:normal;overflow-wrap:normal}
