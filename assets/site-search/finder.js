@@ -1,3 +1,18 @@
+
+/* Replace only the old sitemap popup trigger; preserve other footer controls. */
+(() => {
+  function linkSitemap(){
+    for(const old of document.querySelectorAll('footer button[data-footer-panel="foot-map"]')){
+      const link=document.createElement('a');
+      link.className=old.className;
+      link.href='/sitemap.html';
+      link.textContent=old.textContent.trim() || 'Карта сайта';
+      old.replaceWith(link);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',linkSitemap,{once:true});
+  else linkSitemap();
+})();
 (()=>{
 'use strict';
 const [raw,areas]=window.NafFinderData;
