@@ -1,3 +1,36 @@
+/* Contact channels: report channel separately; use one aggregate ad goal to avoid stacked contact charges. */
+(() => {
+  const cnt = 109547647;
+  const telephone = '79654745262';
+  const maxPath = '/u/f9LHodD0cOL0OJUZMmoUbL_nn3hX7E8AfjA9xqHTZ54bXV3me0yTwdmjR6M';
+  const channelGoals = {
+    tel: 'CONTACT_TEL', telegram: 'CONTACT_TELEGRAM', whatsapp: 'CONTACT_WHATSAPP', max: 'CONTACT_MAX'
+  };
+  document.addEventListener('click', event => {
+    if (!event.isTrusted || event.button !== 0 || typeof window.ym !== 'function') return;
+    const link = event.target?.closest?.('a[href]');
+    const href = link?.getAttribute('href')?.trim();
+    if (!href) return;
+    let channel;
+    if (/^tel:/i.test(href)) {
+      if (href.slice(4).replace(/\D/g,'') !== telephone) return;
+      channel = 'tel';
+    } else {
+      let url;
+      try { url = new URL(href, window.location.href); } catch { return; }
+      if (url.protocol !== 'https:') return;
+      const path = url.pathname.replace(/\/$/,'');
+      if (url.hostname === 't.me' && path.toLowerCase() === '/nafsochi') channel = 'telegram';
+      else if (url.hostname === 'wa.me' && path === '/' + telephone) channel = 'whatsapp';
+      else if (url.hostname === 'max.ru' && path === maxPath) channel = 'max';
+    }
+    if (!channel) return;
+    const params = { channel };
+    window.ym(cnt, 'reachGoal', channelGoals[channel], params);
+    window.ym(cnt, 'reachGoal', 'naf_ad_contact_button', params);
+  }, {capture: true, passive: true});
+})();
+
 
 /* Replace only the old sitemap popup trigger; preserve other footer controls. */
 (() => {
