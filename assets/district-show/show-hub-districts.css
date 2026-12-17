@@ -1,0 +1,59 @@
+
+.bubble-hub-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bubble-hub-actions a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:.18em;color:inherit}
+#bubble-areas{scroll-margin-block-start:78px}
+.bubble-hub-areas ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:14px 0 0}
+.bubble-hub-areas li{min-width:0;margin:0}
+main .bubble-hub-areas li a{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;min-height:44px;margin:0;border-radius:12px;background:#fff9f0;color:#361d3e}
+main .bubble-hub-areas li a:hover,main .bubble-hub-areas li a:focus-visible{background:#ffdf75}
+@media(max-width:760px){.bubble-hub-actions{align-items:center}}
+
+.booking .bubble-hub-area-field select{display:block;width:100%;max-width:100%;min-height:44px;font-size:16px;margin-top:5px}
+
+main .bubble-hub-compact{
+ --area-ink:#193451;--area-border:#c9dce9;--area-quiet:#3f5b73;
+ padding:clamp(16px,3vw,26px);border:1px solid #d6e5ee;border-radius:22px;
+ background:linear-gradient(145deg,#f9fdff 35%,#eaf6ff 100%);color:var(--area-ink);
+}
+.bubble-hub-compact .bubble-area-heading{display:flex;gap:11px;align-items:center;margin-bottom:12px}
+.bubble-hub-compact .bubble-area-pin{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#dcedfb;color:#285d89}
+.bubble-hub-compact h2{margin:0;color:var(--area-ink);font-size:clamp(21px,4.7vw,32px);line-height:1.13}
+.bubble-hub-compact .bubble-hub-fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;gap:8px;max-width:690px}
+.bubble-hub-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bubble-hub-fields select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;background:white;color:var(--area-ink);border:1px solid var(--area-border);border-radius:11px;padding:8px 10px;font:inherit;font-size:max(16px,1em)}
+main .bubble-hub-compact a.bubble-picker-link{background:#ffdf75;color:#351a42;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-height:44px;margin:0;padding:8px 12px;border-radius:11px;line-height:1.2;font-size:clamp(14px,2.1vw,17px)}
+main .bubble-hub-compact a.bubble-picker-link:hover,main .bubble-hub-compact a.bubble-picker-link:focus-visible{background:#ffe895}
+#bubble-picker-price{margin:8px 0 2px;color:var(--area-quiet);font-size:.875em;line-height:1.4}
+#bubble-hub-picker:has(option:not([value=""]):checked) #bubble-picker-price{margin-top:9px;color:var(--area-ink);font-weight:760}
+#bubble-all-areas{padding-top:7px}
+#bubble-all-areas summary{width:fit-content;cursor:pointer;color:#285d89;font-size:.92em;font-weight:800;min-height:44px;padding-block:10px}
+#bubble-all-areas summary span{display:inline-block;font-size:.84em;font-weight:750;margin-left:4px;padding:1px 7px;border-radius:20px;background:#dcedfb;color:var(--area-ink)}
+main .bubble-hub-compact li a{background:#fff;color:var(--area-ink);border:1px solid #deeaf2}
+#bubble-areas :is(a,select,summary):focus-visible{outline:2px solid #285d89;outline-offset:3px}
+@media(max-width:540px){.bubble-hub-compact .bubble-hub-fields{grid-template-columns:minmax(0,1fr)}}
+
+
+main .bubble-hub-compact .bubble-district-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+main .bubble-hub-compact .bubble-district-tile{box-sizing:border-box;width:100%;margin:0;min-height:48px;padding:8px 6px;border:1px solid #c9dce9;border-radius:12px;background:#fff;color:#193451;font:inherit;font-weight:840;font-size:clamp(14px,4.1vw,18px);line-height:1.15;box-shadow:none}
+main .bubble-hub-compact .bubble-district-tile:is(:hover,[aria-expanded=true],[data-chosen=true]){background:#dcedfb;border-color:#76a4c8;color:#193451}
+main .bubble-hub-compact #bubble-picker-area[hidden]{display:none!important}
+main .bubble-hub-compact #bubble-district-all{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:8px}
+.bubble-hub-compact .bubble-district-panel{margin-top:8px;padding:11px 12px;background:#f8fcff;border:1px solid #d6e5ee;border-radius:13px}
+.bubble-hub-compact .bubble-district-panel h3{margin:0 0 6px;font-size:1.02em;color:#193451}
+.bubble-hub-compact .bubble-district-panel p{color:#3f5b73;margin:0;font-size:.86em}
+.bubble-hub-compact .bubble-district-panel ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));margin:6px 0 0}
+main .bubble-hub-compact .bubble-district-panel .bubble-zone-pick{background:#fff;border:1px solid #deeaf2;border-radius:10px;min-height:44px;width:100%;margin:0;padding:7px 8px;color:#193451;font:inherit;font-size:.875em;font-weight:730;line-height:1.18}
+main .bubble-hub-compact .bubble-district-panel .bubble-zone-pick:is(:hover,[aria-pressed=true]){background:#dcedfb;border-color:#76a4c8}
+#bubble-area-result{padding:10px;background:#f9fdff;border:1px solid #d6e5ee;border-radius:12px;margin:2px 0 8px;max-width:680px}
+#bubble-area-result #bubble-picker-price{margin:0 0 8px;font-weight:760;color:#193451}
+#bubble-areas button:focus-visible{outline:2px solid #285d89;outline-offset:3px}
+
+#bubble-area-result{box-sizing:border-box;padding:12px;background:#fff;border:1px solid #c9dce9;border-radius:14px;margin:10px 0 0}
+#bubble-area-result[hidden]{display:none}
+#bubble-area-result .bubble-result-line{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+#bubble-picker-zone{font-weight:800;font-size:clamp(16px,4.2vw,21px);line-height:1.2}
+#bubble-hub-picker #bubble-area-result #bubble-picker-price{margin:0;color:#193451;font-weight:850;font-size:clamp(20px,5.6vw,30px);line-height:1.2;white-space:nowrap}
+#bubble-picker-note{margin:5px 0 10px;color:#3f5b73;font-size:.875em;line-height:1.35}
+.bubble-hub-compact #bubble-area-result .bubble-picker-link{width:100%;max-width:none;box-sizing:border-box}
+
+#bubble-areas{scroll-margin-top:70px}#bubble-extras [data-show-package]{max-width:100%;width:100%;min-width:0} #bubble-extras .ex-estimate label{min-width:0;display:block} .bubble-hub-area-field select{box-sizing:border-box} .booking #bubble-request-area-price{font-size:.92em} #bubble-areas .bubble-district-panel[hidden]{display:none!important}

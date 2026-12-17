@@ -1,0 +1,31 @@
+#bubble-extras{scroll-margin-top:70px;padding:clamp(12px,3vw,32px);border-radius:28px;background:linear-gradient(145deg,#ffe996,#ffcc53);color:#3e203c}
+#bubble-extras h2{text-align:center;margin:10px auto 16px}
+#bubble-extras .ex-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+#bubble-extras details{background:#fffcf6;border:4px solid #fffcf6;border-radius:20px;min-width:0}
+#bubble-extras details[open]{border-color:#874895}
+#bubble-extras summary{display:block;position:relative;cursor:pointer;list-style:none;padding-bottom:10px}
+#bubble-extras summary::-webkit-details-marker{display:none}
+#bubble-extras summary img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:16px;background:#d7baff}
+#bubble-extras summary:after{content:"";position:absolute;right:9px;bottom:17px;width:8px;height:8px;border:solid #60235a;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#bubble-extras details[open] summary:after{transform:rotate(225deg)}
+#bubble-extras summary span{display:block;font-weight:850;font-size:clamp(16px,1.5vw,20px);line-height:1.15;min-height:2.3em;letter-spacing:-.03em;margin:10px 8px 4px;hyphens:auto}
+#bubble-extras small{display:block;font:normal 14px/1.3 system-ui;color:#654861}
+#bubble-extras summary small{margin:0 8px}
+#bubble-extras .ex-option{border-top:1px solid #eed9e6}
+#bubble-extras button{margin:0;display:flex;align-items:center;justify-content:space-between;gap:4px;background:none;color:#402143;font:normal 16px/1.24 system-ui;padding:12px 8px;width:100%;min-height:48px;text-align:left;border:0;border-radius:12px;box-shadow:none;cursor:pointer;white-space:normal;transform:none}
+#bubble-extras button span{min-width:0;hyphens:auto}
+#bubble-extras button[aria-pressed=true]{background:#f1ddff}
+#bubble-extras button i{display:grid;place-items:center;flex:none;width:32px;height:32px;background:#532260;color:white;border-radius:50%;font:700 22px/1 system-ui}
+#bubble-extras em{font-size:15px;margin-top:3px;font-weight:750}
+#bubble-extras label[hidden]{display:none}
+#bubble-extras label{padding:7px;font-size:14px}
+#bubble-extras .ex-estimate{padding:16px;border-radius:18px;background:#412143;color:white;margin-top:14px}
+#bubble-extras .ex-estimate p{margin:5px 0;font:normal 15px/1.4 system-ui}
+#bubble-extras .ex-estimate b{display:block;color:#ffdf72;font-size:clamp(20px,2.1vw,27px);line-height:1.2}
+#bubble-extras .ex-estimate small{color:#ffebfa;margin-top:10px}
+#bubble-extras :focus-visible{outline:3px solid #823bc4;outline-offset:2px}
+@media(max-width:900px){#bubble-extras .ex-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#bubble-extras details[open]{grid-column:1/-1}#bubble-extras details[open] summary img{width:64px;height:58px;float:left;margin-right:10px}#bubble-extras details[open] summary span{min-height:0;margin-right:20px}#bubble-extras details[open] summary{display:flow-root}#bubble-extras details[open] summary:after{bottom:24px}}
+
+#bubble-extras .ex-option button[data-low]{display:grid;grid-template-columns:clamp(28px,9vw,40px) minmax(0,1fr) 32px;gap:clamp(5px,2vw,10px)}
+#bubble-extras .ex-option .ex-service-icon{width:100%;height:auto;display:block;aspect-ratio:1;pointer-events:none}
+#bubble-extras .ex-option button[data-low] span{overflow-wrap:anywhere}

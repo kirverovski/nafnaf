@@ -1,0 +1,23 @@
+/* Private bubble-show calculator CTA: raspberry CTA approved for both booking states. */
+#bubble-extras:not(.comparison) .extras-request-action button[data-extras-booking] {
+  --swatch: #a51066;
+  background: var(--swatch);
+  border-color: var(--swatch);
+}
+#bubble-extras:not(.comparison) .extras-request-action button[data-extras-booking]:hover {
+  background: #8e0d57;
+  border-color: #8e0d57;
+}
+#bubble-extras:not(.comparison) .extras-request-action button[data-extras-booking]:focus-visible {
+  outline-color: var(--swatch);
+}
+@keyframes nfExtrasCtaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  36% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--swatch, #673163) 26%, transparent); }
+  73% { box-shadow: 0 0 0 8px transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #bubble-extras .extras-request-action :is(button[data-extras-booking].nf-cta-in-view, .variant button[data-extras-booking]):not(:hover):not(:focus-visible):not(:active) {
+    animation: nfExtrasCtaPulse 1.6s .6s 3 ease-out;
+  }
+}

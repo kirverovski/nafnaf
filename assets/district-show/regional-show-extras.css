@@ -1,0 +1,10 @@
+.show-host-choice{max-width:820px;margin:32px auto;padding:clamp(16px,4vw,36px);background:#f3e5ff;color:#402143;border-radius:26px}
+.show-host-choice h2{margin:0 0 10px}
+.show-host-choice p{max-width:59ch}
+.show-host-choice small{display:inline}
+.show-host-choice input{width:min(100%,520px)}
+.show-host-choice button{min-height:44px}
+#bubble-extras .regional-extra-caveat{max-width:55ch;margin:0 auto 15px;text-align:center;font-size:.92em}
+#bubble-extras .show-package{max-width:450px;margin-bottom:8px}
+#bubble-extras [data-show-package]{color:#402143}
+#bubble-extras [data-show-package][hidden]{display:none}

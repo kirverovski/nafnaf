@@ -1,0 +1,164 @@
+.holiday-costumes{
+ position:relative;scroll-margin-top:12px;background:#b10c1c;color:#fffaf6;
+ padding:clamp(74px,11vw,120px) 0 clamp(65px,11vw,125px);text-align:center;isolation:isolate
+}
+.holiday-costumes h2{
+ max-width:860px;margin:0 auto clamp(23px,5.6vw,42px);padding-inline:12px;
+ font-size:clamp(1.58rem,7.05vw,3.55rem);font-weight:770;
+ letter-spacing:-.052em;line-height:1.04;text-wrap:balance
+}
+.costume-carousel{
+ --slide:min(77vw,420px);--stage:clamp(242px,83vw,450px);
+ position:relative;isolation:isolate;max-width:1180px;margin-inline:auto
+}
+.costume-carousel::before{
+ content:"";position:absolute;inset:-1% 0 auto;height:calc(var(--stage) + 32px);pointer-events:none;z-index:-1;
+ background-image:radial-gradient(ellipse 52% 51% at 50% 49%,#b26de1 0%,#8541ae 25%,#603078 56%,#45205400 100%);
+ background-repeat:no-repeat;background-position:center;
+ background-size:min(100%,650px) 100%,min(100%,690px) 100%
+}
+.costume-grid{
+ position:relative;display:flex;align-items:flex-start;overflow-x:auto;overscroll-behavior-inline:contain;
+ scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;
+ padding-block:4px 0
+}
+.costume-grid::-webkit-scrollbar{display:none}
+.costume-grid::before,.costume-grid::after{content:"";flex:0 0 max(0px,calc((100% - var(--slide))/2));pointer-events:none}
+.costume-grid:focus-visible{outline-offset:-4px}
+.costume-slide{
+ position:relative;display:block;flex:0 0 var(--slide);min-width:0;border:0;padding:0;
+ background:none;color:inherit;text-align:center;scroll-snap-align:center;touch-action:inherit
+}
+.costume-slide:focus-visible{outline-offset:-4px;border-radius:12px}
+.costume-slide[data-current]{z-index:1}
+.costume-stage{display:block;position:relative;width:100%;height:var(--stage);min-width:0;pointer-events:none}
+.costume-stage>img{
+ display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:none;
+ object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 6px #66120e56)
+}
+.costume-stage-pair{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+ gap:0;padding:2px 6px 0
+}
+.costume-caption{
+ display:block;position:relative;margin:clamp(12px,4vw,27px) auto 0;padding-inline:6px;min-height:2.15em;
+ font-size:clamp(1.22rem,4.85vw,2.05rem);font-weight:500;line-height:1.18
+}
+.costume-caption small{display:block;margin-top:3px;font-size:.52em;font-weight:450;color:#fff0d9}
+.costume-carousel[data-ready] .costume-slide:not([data-current]) .costume-caption{visibility:hidden}
+.costume-controls{display:flex;justify-content:center;flex-wrap:wrap;margin-top:clamp(2px,1vw,12px)}
+.costume-dot{
+ width:clamp(24px,5vw,36px);height:44px;display:grid;place-items:center;
+ padding:0;border:0;background:transparent;color:#fff;border-radius:13px
+}
+.costume-dot::before{content:"";width:8px;height:8px;background:currentColor;opacity:.34;border-radius:50%}
+.costume-dot:hover::before,.costume-dot:focus-visible::before{opacity:.73}
+.costume-dot[aria-current="true"]::before{opacity:1}
+
+@media(min-width:761px){
+ .costume-carousel{mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+ .costume-slide[data-neighbor] .costume-stage{transform:translateY(12%) scale(.80);opacity:.88}
+ .costume-carousel[data-ready] .costume-slide:not([data-current]):not([data-neighbor]) .costume-stage{opacity:.55}
+}
+@media(max-width:760px){
+ .costume-slide[data-neighbor="next"] .costume-stage{transform:translateX(-11vw) translateY(3%) scale(.93)}
+ .costume-slide[data-neighbor="prev"] .costume-stage{transform:translateX(11vw) translateY(3%) scale(.93)}
+}
+.costume-grid.is-dragging,.costume-grid.is-dragging .costume-slide{cursor:grabbing;user-select:none;scroll-snap-type:none}
+
+.host-costume-showcase.holiday-costumes{width:var(--host-page-width,100vw);margin-inline:calc((100% - var(--host-page-width,100vw))/2);background:#452054;color:#fffaf6;border-radius:0}
+.host-costume-showcase .costume-stage>img{filter:drop-shadow(0 6px 6px #240e3656)}
+.host-costume-showcase .costume-slide,.host-costume-showcase .costume-dot{margin:0;box-shadow:none}
+.host-costume-showcase .costume-dot{color:#fff}
+.host-costume-showcase .costume-slide:focus-visible,.host-costume-showcase .costume-dot:focus-visible{outline:2px solid #fff}
+.host-choice-list{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px auto 0;padding-inline:12px}
+.host-choice-list[hidden]{display:none}
+.host-choice-list button{margin:0;min-height:44px;padding:8px 16px;border-radius:14px;background:#fff3dc;color:#361b43}
+.host-choice-list button[aria-pressed=true]{background:#ffdf75}
+.host-choice-help{margin:12px 0 0}
+#host-costume-photo{border:0;border-radius:20px;max-width:min(96vw,820px);max-height:92dvh;background:#452054;color:#fffaf6;overflow:auto;padding:16px}
+#host-costume-photo::backdrop{background:#1b102bd9}
+.host-photo-close{margin:0;float:right;min-width:44px;min-height:44px;border-radius:13px;background:#fff3dc;color:#361b43}
+.host-photo-title{font-size:clamp(18px,4vw,27px);padding-right:52px;margin:3px 0 14px}
+.host-photo-stage .costume-stage{width:min(82vw,720px);height:min(68dvh,640px)}
+
+.costume-stage-pair[data-pair-fit]{--pair-reference:var(--stage);--pair-width:var(--slide);display:block;padding:0;position:relative}
+.costume-stage-pair[data-pair-fit]>img{position:absolute;height:calc(var(--pair-fit)*var(--pic-scale));width:auto;max-width:none;bottom:calc(var(--pair-fit)*var(--pic-bottom));left:calc(50% + var(--pair-fit)*var(--pic-offset));transform:translateX(var(--pic-origin))}
+.host-photo-stage .costume-stage-pair[data-pair-fit]{--pair-reference:min(68dvh,640px);--pair-width:min(82vw,720px)}
+.costume-caption small{color:#faf0ff}
+.costume-stage-pair[data-pair-fit="clowns"]{--pair-fit:min(calc(var(--pair-reference)*.965),calc(var(--pair-width)/0.9222))}
+.costume-stage-pair[data-pair-fit="clowns"]>img:nth-child(1){--pic-scale:1.0121;--pic-bottom:-0.0048;--pic-offset:-0.2183;--pic-origin:-51.5426%}
+.costume-stage-pair[data-pair-fit="clowns"]>img:nth-child(2){--pic-scale:1.0549;--pic-bottom:-0.0366;--pic-offset:0.1808;--pic-origin:-52.7128%}
+.costume-stage-pair[data-pair-fit="hosts"]{--pair-fit:min(calc(var(--pair-reference)*.965),calc(var(--pair-width)/0.6906))}
+.costume-stage-pair[data-pair-fit="hosts"]>img:nth-child(1){--pic-scale:1.0448;--pic-bottom:-0.0061;--pic-offset:-0.1401;--pic-origin:-53.2321%}
+.costume-stage-pair[data-pair-fit="hosts"]>img:nth-child(2){--pic-scale:1.2310;--pic-bottom:-0.0847;--pic-offset:0.1842;--pic-origin:-50.0000%}
+
+.costume-stage[data-single-fit="pirates"]{--fit-stage:var(--stage)}
+.host-photo-stage .costume-stage[data-single-fit="pirates"]{--fit-stage:min(68dvh,640px)}
+.costume-stage[data-single-fit="pirates"]>img{position:absolute;height:calc(var(--fit-stage)*1.1625);width:auto;max-width:none;bottom:calc(var(--fit-stage)*-.0689);left:50%;transform:translateX(-53.8086%)}
+
+/* Host scene v12: one static layer outside the scrolling rail. */
+.host-costume-showcase.holiday-costumes{
+ background-color:#3e1d52;
+ background-image:url("/assets/host-stage-stars.svg"),radial-gradient(ellipse min(76vw,640px) 57% at 50% 43%,#8d50b4 0%,#643786 49%,#3e1d52 100%);
+ background-size:600px 420px,100% 100%;
+ background-position:center center;
+ background-repeat:repeat,no-repeat;
+}
+.host-costume-showcase .costume-carousel::before{content:none}
+/* main button:hover was painting each real slide/dot, but not its mirror. */
+main .host-costume-showcase button:is(.costume-slide,.costume-dot),
+main .host-costume-showcase button:is(.costume-slide,.costume-dot):is(:hover,:active,:focus){
+ background:transparent;box-shadow:none;-webkit-tap-highlight-color:transparent;
+}
+main .host-costume-showcase button.costume-slide{border:0;padding:0;border-radius:12px}
+main .host-costume-showcase button.costume-dot{border:0;padding:0;border-radius:13px}
+main .host-costume-showcase button:is(.costume-slide,.costume-dot):focus-visible{
+ outline:2px solid #fff;outline-offset:-4px;
+}
+
+/* One selected host, same persistent state for single, pair and text choices. */
+main #choose-host button[data-person][aria-pressed="true"]{
+ background:#baf3c9;color:#163d28;box-shadow:inset 0 0 0 2px #40925e;
+}
+main #choose-host button[data-person][aria-pressed="true"]::before{
+ content:"";display:inline-block;width:.45em;height:.74em;margin-inline-end:.65em;
+ border:solid currentColor;border-width:0 .15em .15em 0;transform:translateY(-.1em) rotate(45deg);vertical-align:baseline;
+}
+
+/* Full-height costumes, with extra canvas for the pirate's raised prop. */
+.host-costume-showcase .costume-carousel{--prop-headroom:clamp(74px,23vw,120px);margin-top:calc(0px - var(--prop-headroom))}
+.host-costume-showcase .costume-grid{padding-top:calc(4px + var(--prop-headroom))}
+.host-costume-showcase .costume-stage[data-single-fit="pirates"]>img{
+ height:calc(var(--fit-stage)*1.455);bottom:calc(var(--fit-stage)*-.0862);
+}
+
+/* Host scene v14: quiet lilac with a fixed iridescent bubble cloud. */
+.host-costume-showcase.holiday-costumes{
+ background-color:#46265e;
+ background-image:radial-gradient(ellipse min(76vw,620px) 57% at 50% 42%,#8451a3 0%,#623982 52%,#46265e 100%);
+ background-size:100% 100%;
+ background-position:center;
+ background-repeat:no-repeat;
+}
+.host-costume-showcase .costume-carousel::before{
+ content:"";position:absolute;inset:0 auto auto 50%;transform:translateX(-50%);
+ width:min(100%,690px);height:var(--stage);
+ background:url("/assets/host-stage-bubbles.svg") center/contain no-repeat;
+ pointer-events:none;z-index:-1;
+}
+@media(max-width:550px){
+ .host-costume-showcase .costume-carousel::before{background-size:100% 100%}
+}
+/* Anchor the fixed bubble cloud to the stage, below the prop headroom. */
+.host-costume-showcase .costume-carousel::before{top:var(--prop-headroom)}
+
+/* Larger stationary bubble halo; only the costumes move. */
+.host-costume-showcase .costume-carousel::before{
+ top:calc(var(--prop-headroom) - var(--stage)*.07);
+ width:min(100%,850px);
+ height:calc(var(--stage)*1.25);
+ background-image:url("/assets/host-stage-bubbles.svg?v=wide-v16");
+ background-size:100% 100%;
+}
+#choose-host .need > button{margin-inline:auto}

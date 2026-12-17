@@ -1,0 +1,45 @@
+/* Match the Silver hero art edge; isolated from every other show. */
+body.nf-show-hero-page[data-show-theme="serebryanoe-shou"] {
+  --silver-art-edge:#d4d5fd;
+  --silver-ink:#203248;
+  --sh-accent:#3e437a;
+}
+body.nf-show-hero-page[data-show-theme="serebryanoe-shou"] > header.mast {
+  color:var(--silver-ink);
+}
+body.nf-show-hero-page[data-show-theme="serebryanoe-shou"] > header.mast .phone {
+  text-shadow:none;
+}
+body.nf-show-hero-page[data-show-theme="serebryanoe-shou"] > header.mast img {
+  filter:drop-shadow(0 1px 2px #30234eb5);
+}
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .nf-show-opening { color:var(--silver-ink); }
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .nf-show-opening::before {
+  background:linear-gradient(180deg,#eeeefa 0%,var(--silver-art-edge) 66%);
+}
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] main .nf-show-opening > nav,
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero p,
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero small { color:#354564; }
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero .tag {
+  color:var(--silver-ink);
+  background:#ffffff75;border-color:#514b9060;
+}
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero strong { color:#303869; }
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero button {
+  box-shadow:0 6px 18px #3e347e25;
+}
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] :is(.nf-show-opening,header.mast) :is(a,button):focus-visible {
+  outline-color:#3e437a;
+}
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero .nf-show-art::before { display:none; }
+.nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero .nf-show-art img {
+  width:100%;height:auto;max-height:none;object-fit:contain;
+  --show-image-h:linear-gradient(to right,transparent,#000 6%,#000 96%,transparent);
+  --show-image-v:linear-gradient(to bottom,transparent,#000 12%,#000 94%,transparent);
+}
+@media (max-width:760px) {
+  .nf-show-hero-page[data-show-theme="serebryanoe-shou"] .hero .nf-show-art img {
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 13%);
+    mask-image:linear-gradient(to bottom,transparent,#000 13%);
+  }
+}

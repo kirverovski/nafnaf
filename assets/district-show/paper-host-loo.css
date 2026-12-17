@@ -1,0 +1,41 @@
+/* Scoped to the Loo paper-show page by its stylesheet link. */
+#choose-host .host-costume-showcase .costume-carousel::before{
+ background-image:url("/assets/paper-landing/paper-host-loo-confetti.svg?v=1");
+ background-size:100% 100%;
+}
+
+/* Align the three name buttons below the three performers in the centered frame. */
+#choose-host .host-choice-huntrix:not([hidden]){
+ display:grid;
+ width:calc(min(77vw,420px) * .78);
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(4px,1.5vw,8px);
+ padding-inline:0;
+}
+#choose-host .host-choice-huntrix button{
+ width:100%;
+ min-width:44px;
+ min-height:44px;
+ padding:8px 4px;
+ white-space:nowrap;
+}
+
+/* Center the check and label without moving the label on selection. */
+main #choose-host .host-choice-huntrix button[data-person]{
+ display:inline-flex;align-items:center;justify-content:center;gap:.28em;
+ box-sizing:border-box;padding:8px 6px;font-size:clamp(13px,3.8vw,16px);
+ line-height:1.15;white-space:nowrap;
+}
+main #choose-host .host-choice-huntrix button[data-person]::before,
+main #choose-host .host-choice-huntrix button[data-person][aria-pressed="true"]::before{
+ content:"";box-sizing:border-box;display:block;flex:0 0 .46em;
+ width:.46em;height:.72em;margin:0;border:solid currentColor;
+ border-width:0 .14em .14em 0;transform:translateY(-.07em) rotate(45deg);
+ visibility:hidden;
+}
+main #choose-host .host-choice-huntrix button[data-person][aria-pressed="true"]::before{
+ visibility:visible;
+}
+@media(max-width:350px){
+ #choose-host .host-choice-huntrix:not([hidden]){width:calc(min(77vw,420px) * .82);}
+}

@@ -1,0 +1,165 @@
+/* Shared panoramic opening for bubble district pages only. */
+.nf-bubble-hero-page {
+ --bubble-mast-height:clamp(64px,6.1vw,88px);
+ --bubble-cream:#fff8ee;
+ overflow-x:clip;
+}
+body.nf-bubble-hero-page > header.mast {
+ position:relative;z-index:2;
+ background:transparent;
+ height:var(--bubble-mast-height);
+ min-height:0;
+ color:var(--bubble-cream);
+}
+.nf-bubble-hero-page > header.mast .phone {
+ color:inherit;
+ text-shadow:0 2px 12px #001e6faa;
+}
+.nf-bubble-hero-page .nf-bubble-opening {
+ position:relative;isolation:isolate;
+ color:var(--bubble-cream);
+ padding:2px 0 clamp(12px,3vw,34px);
+}
+.nf-bubble-hero-page .nf-bubble-opening::before {
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:calc(-1 * var(--bubble-mast-height)) auto 0 50%;
+ transform:translateX(-50%);width:100vw;
+ background:
+  radial-gradient(ellipse 75% 101% at 82% 61%,#6FC1F7 0%,#377EEB 25%,#003ED400 76%),
+  linear-gradient(138deg,#002A9C 0%,#003ED4 56%,#1358DC 100%);
+}
+.nf-bubble-hero-page main .nf-bubble-opening > nav {
+ position:relative;z-index:1;
+ margin:10px 0 0;
+ padding-inline:clamp(9px,2.4vw,25px);
+ color:#e9f5ff;
+ font-size:clamp(13px,3.8vw,15px);
+}
+.nf-bubble-hero-page .nf-bubble-opening > .hero {
+ background:none;border-radius:0;
+ grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ gap:clamp(0px,1vw,18px);
+ padding:clamp(11px,3.4vw,42px) clamp(9px,2.4vw,25px) 0;
+}
+.nf-bubble-hero-page .hero > div:first-child {
+ position:relative;z-index:1;
+}
+.nf-bubble-hero-page .hero .tag {
+ display:inline-block;color:#fff4d5;
+ border:1px solid #fff1d663;background:#003497c4;
+ border-radius:999px;padding:5px 11px;
+ font-size:.8rem;letter-spacing:.045em;
+}
+.nf-bubble-hero-page .hero h1 {
+ font-size:clamp(2rem,4.9vw,4.5rem);line-height:1.04;
+ text-wrap:balance;hyphens:auto;
+}
+.nf-bubble-hero-page .hero h1 em {color:#d7ecff}
+.nf-bubble-hero-page .hero p {color:#f8fbff;max-width:39ch}
+.nf-bubble-hero-page .hero strong {color:#ffe598;font-size:clamp(1.7rem,3.4vw,3rem)}
+.nf-bubble-hero-page .hero small {color:#eaf5ff}
+.nf-bubble-hero-page .hero button {
+ width:auto;max-width:100%;min-height:48px;
+ background:#ffdf78;color:#35163f;font-weight:850;
+ box-shadow:0 5px 20px #00175370;
+}
+.nf-bubble-hero-page .hero button:hover {background:#fff0aa}
+.nf-bubble-hero-page :is(.nf-bubble-opening,header.mast) :is(a,button):focus-visible {
+ outline:2px solid #fff4bf;outline-offset:3px;
+}
+.nf-bubble-hero-page .nf-bubble-hero-art {
+ width:100%;min-width:0;
+ -webkit-mask-image:linear-gradient(to right,transparent,#000 17%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to right,transparent,#000 17%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent);
+ mask-composite:intersect;
+}
+.nf-bubble-hero-page .hero .nf-bubble-hero-art img {
+ display:block;width:100%;height:clamp(380px,52vw,675px);
+ min-height:0;max-height:none;margin:0;border-radius:0;
+ object-fit:cover;object-position:49% 45%;
+}
+@media (max-width:760px) {
+ .nf-bubble-hero-page .nf-bubble-opening {padding-bottom:0}
+ .nf-bubble-hero-page .nf-bubble-opening::before {
+  background:
+   radial-gradient(ellipse 108% 61% at 83% 95%,#6FC1F7 0%,#377EE8 30%,#003ED400 100%),
+   linear-gradient(163deg,#002B9F 0%,#003ED4 52%,#1659DF 100%);
+ }
+ .nf-bubble-hero-page .nf-bubble-opening > .hero {
+  grid-template-columns:minmax(0,1fr);gap:8px;
+  padding:15px 0 0;text-align:center;
+ }
+ .nf-bubble-hero-page .hero > div:first-child {padding-inline:clamp(9px,3vw,24px)}
+ .nf-bubble-hero-page .hero h1 {
+  font-size:clamp(1.85rem,8.6vw,3.4rem);line-height:1.02;
+  margin:12px auto 10px;
+ }
+ .nf-bubble-hero-page .hero p {margin:10px auto}
+ .nf-bubble-hero-page .hero strong {margin:12px auto 3px}
+ .nf-bubble-hero-page .hero button {margin:12px auto 0;padding-inline:clamp(14px,5vw,25px)}
+ .nf-bubble-hero-page .nf-bubble-hero-art {
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 79%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 11%,#000 89%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 79%,transparent);
+ }
+ .nf-bubble-hero-page .hero .nf-bubble-hero-art img {height:clamp(290px,101vw,498px);object-position:49% 40%}
+}
+
+/* Keep both the tall hoop and the performer, no viewport-dependent photo crop. */
+.nf-bubble-hero-page .hero .nf-bubble-melody-art {
+ width:min(100%,506px);margin-inline:auto;
+ --melody-h:linear-gradient(to right,transparent,#000 6%,#000 90%,transparent);
+ --melody-v:linear-gradient(to bottom,transparent,#000 4%,#000 83%,transparent);
+ -webkit-mask-image:var(--melody-h),var(--melody-v);
+ mask-image:var(--melody-h),var(--melody-v);
+}
+.nf-bubble-hero-page .hero .nf-bubble-melody-art img {
+ width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;
+}
+@media (max-width:760px) {
+ .nf-bubble-hero-page .hero .nf-bubble-melody-art {width:min(100%,379px)}
+}
+
+/* Same logo artwork and display widths as the production homepage. */
+body.nf-bubble-hero-page > header.mast > a:first-child{flex:none}
+body.nf-bubble-hero-page > header.mast > a:first-child > img{
+ width:clamp(124px,16.3vw,203px);
+ max-width:none;
+ height:auto;
+}
+@media(max-width:760px){
+ body.nf-bubble-hero-page > header.mast > a:first-child > img{
+  width:clamp(118px,33vw,173px);
+ }
+}
+
+/* Extend the real photo's navy and cobalt shadows into the page canvas. */
+.nf-bubble-hero-page .nf-bubble-opening::before{
+ background:
+  radial-gradient(ellipse 52% 82% at 79% 59%,#071353 0%,#091d69 47%,#102b8500 94%),
+  radial-gradient(ellipse 90% 80% at 96% 100%,#114dad 0%,#07266c00 77%),
+  linear-gradient(138deg,#032a96 0%,#061a68 54%,#050e48 100%);
+}
+.nf-bubble-hero-page .hero .nf-bubble-melody-art{
+ --melody-h:linear-gradient(to right,transparent,#000 20%,#000 82%,transparent);
+ --melody-v:linear-gradient(to bottom,transparent,#000 13%,#000 85%,transparent);
+}
+@media(max-width:760px){
+ /* main is 94% wide at this breakpoint; let only the opening reach both edges. */
+ .nf-bubble-hero-page .nf-bubble-opening{
+  width:calc(100% / .94);
+  margin-inline:calc((100% - 100% / .94) / 2);
+ }
+ .nf-bubble-hero-page .nf-bubble-opening::before{
+  width:100%;
+  background:linear-gradient(180deg,#032a96 0%,#09216e 23%,#09195e 42%,#071653 59%,#102e83 100%);
+ }
+ .nf-bubble-hero-page main .nf-bubble-opening > nav{padding-inline:5.5%}
+ .nf-bubble-hero-page .hero .nf-bubble-melody-art{
+  width:100%;margin-inline:0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 13%);
+  mask-image:linear-gradient(to bottom,transparent,#000 13%);
+  -webkit-mask-composite:source-over;
+  mask-composite:add;
+ }
+}
