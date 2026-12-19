@@ -187,6 +187,14 @@ async function main() {
                 throw new Error('Нужны статус «подходит» и черновик. Если отправка уже начата, сначала сверьте журнал и почту.');
             }
             const address = recipient.toLowerCase();
+            const context = getContext();
+            const previousPartner = context.previousPartnerWork.find(item =>
+                matchName(item.name) === matchName(lead.name));
+            const blocked = new Set(context.excludedCompanies.map(matchName));
+            if (blocked.has(matchName(lead.name))) {
+                const state = previousPartner?.status ?? 'есть в истории или исключениях';
+                throw new Error(`${lead.name}: ${state}. Не отправляйте как новый лид; сначала проверьте историю и согласуйте следующий шаг.`);
+            }
             if (leads.some(item => item.mailAttempt?.recipient?.toLowerCase() === address ||
                 item.sentMail?.some(message => message.recipient.toLowerCase() === address))) {
                 throw new Error('Этот адрес уже использован для отправки. Проверьте журнал.');
