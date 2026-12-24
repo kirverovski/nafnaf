@@ -1,0 +1,28 @@
+openapi: 3.0.0
+info:
+  title: naf-contact-notify-v1
+  version: 1.0.0
+paths:
+  /contact-events:
+    post:
+      responses:
+        '202':
+          description: Queued
+        '429':
+          description: Limit reached
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_INTAKE_FUNCTION_ID
+        service_account_id: REPLACE_GATEWAY_SERVICE_ACCOUNT_ID
+        tag: '$latest'
+        payload_format_version: '2.0'
+    options:
+      responses:
+        '204':
+          description: CORS
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: REPLACE_INTAKE_FUNCTION_ID
+        service_account_id: REPLACE_GATEWAY_SERVICE_ACCOUNT_ID
+        tag: '$latest'
+        payload_format_version: '2.0'
