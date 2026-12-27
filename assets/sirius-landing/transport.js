@@ -161,8 +161,9 @@
     const time=form.elements.namedItem("time");
     if (time?.tagName==="SELECT"&&time.value&&!time.disabled) result.time=time.selectedOptions[0].textContent.trim();
     if (!result.target_area && form.ownerDocument.body.dataset.area) result.target_area=form.ownerDocument.body.dataset.area.slice(0,160);
+    const campaign = window.NAF_INTAKE_CONFIG?.campaign || new URLSearchParams(source.search);
     for(const key of tracking){
-      const v=new URLSearchParams(source.search).get(key);
+      const v=campaign.get(key);
       if(v)result[key]=v.slice(0,150);
     }
     // Never use a user's full browser URL or client-supplied recipient address.
@@ -229,21 +230,10 @@
       await send(cfg,fields,attempt.id);
       if(issued.get(f)===attempt)issued.delete(f);
       document.dispatchEvent(new Event("naf:form-delivered"));
-      // A server-accepted New Year booking also qualifies when the guest wants help choosing.
-      if(fields.kind==="booking"&&f.matches("[data-holiday-lead][data-naf-program-goal]")&&fields.name&&fields.phone&&typeof window.ym==="function"){
-        try { window.ym(109547647,"reachGoal","naf_program_lead_success"); } catch {}
-      }else if(fields.kind==="booking"&&fields.phone&&
-        (fields.source_path==="/animators.html"||/^\/animatory\/[a-z0-9-]+\.html$/.test(fields.source_path))&&typeof window.ym==="function"){
-        // Count only Cloud-acknowledged animator bookings, not views, clicks or callbacks.
-        try { window.ym(109547647,"reachGoal","naf_animator_lead_success"); } catch {}
-      }
-      if(fields.kind==="booking"&&fields.name&&fields.phone&&f.matches("[data-naf-bubble-lead]")&&typeof window.ym==="function"){
-        try { window.ym(109547647,"reachGoal","naf_show_lead_success"); } catch {}
-      }
-      if(fields.kind==="callback"&&fields.phone&&
-        f.matches('#footer-callback-form[data-naf-intake="callback"],#naf-callback-form[data-holiday-lead="callback"][data-naf-intake="callback"]')&&typeof window.ym==="function"){
-        try { window.ym(109547647,"reachGoal","naf_callback_lead_success"); } catch {}
-      }
+      // Route one acknowledged submission to at most one lead goal.
+      try {
+        window.NAF_INTAKE_CONFIG.reportLead?.(f, fields);
+      } catch { /* Analytics must never interrupt the confirmation UI. */ }
       f.reset(); feedback.dataset.state="ok";
       feedback.textContent=fields.kind==="review"?"Спасибо! Ваш отзыв отправлен.":"Заявка отправлена. Мы свяжемся с вами по указанному номеру.";
     }catch(error){
