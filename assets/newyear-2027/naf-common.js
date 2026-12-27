@@ -154,3 +154,6 @@
   }));
  }
 })();
+
+/* Keep the existing gallery menu/footer label pointed at the interactive photo gallery. */
+(()=>{const update=()=>{for(const a of document.querySelectorAll('a[href]')){if(a.textContent.trim()!=='Фотогалерея')continue;const href=a.getAttribute('href');if(['#gallery','/newyear.html#gallery','https://nafnafiki.ru/newyear.html#gallery','https://nafnafiki.ru/#gallery'].includes(href))a.href='/gallery/';}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();})();

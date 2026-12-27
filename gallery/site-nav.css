@@ -1,0 +1,17 @@
+/* Shared Nafnafiki site navigation; keep the 3D viewing surface and controls unobstructed. */
+.nav{padding-right:72px}
+body:has(#stage)>header{right:max(70px,env(safe-area-inset-right,0px))}
+html[data-naf-nav-ready] .nf-standalone-menu:not([hidden]){z-index:34}
+#site-menu,#nf-dock-contact{margin:auto}
+@media(max-width:768px){
+  html[data-naf-nav-ready] .gui .arrows{bottom:calc(var(--nf-dock-bottom,12px) + 60px)}
+  html[data-naf-nav-ready] .gui .toggle{bottom:calc(var(--nf-dock-bottom,12px) + 64px)}
+  html[data-naf-nav-ready] .rotate-hint{bottom:calc(var(--nf-dock-bottom,12px) + 130px)}
+  html[data-naf-nav-ready] #page,html[data-naf-nav-ready] #list{padding-bottom:calc(var(--nf-dock-bottom,12px) + 75px)}
+  body:has(#stage)>footer{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 60px);gap:8px}
+  .nav .home-link{padding-inline:10px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:768px){
+  html[data-naf-nav-ready] .gui .toggle{top:60px;bottom:auto}
+}
+@media(max-width:350px){.logo{font-size:16px}.nav{padding-left:12px;padding-right:66px}.nav .home-link{padding-inline:8px;font-size:12px}}
