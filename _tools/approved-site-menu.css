@@ -1,0 +1,30 @@
+.nf-site-menu{margin:0;padding:0;position:fixed;max-width:none;max-height:none}
+.nf-site-menu .nf-nav-head{grid-template-columns:126px minmax(0,1fr) 44px}
+.nf-site-menu .nf-nav-brand{background:#321f34;border-radius:16px;padding:7px 10px;overflow:hidden;box-shadow:0 5px 13px #9f534935}
+.nf-site-menu .nf-nav-brand img{transform:translateX(-5.9%) scale(1.19);transform-origin:center}
+.nf-site-menu .nf-nav-gallery{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 43%;align-items:center;text-decoration:none;min-height:126px;isolation:isolate;overflow:hidden;margin-top:8px;padding:12px 13px;border-radius:19px;color:#fff8e9;background:radial-gradient(ellipse at 86% 20%,#46665b 0,transparent 65%),linear-gradient(125deg,#203f35,#31594a);box-shadow:0 5px 14px #2b49322b;border:1px solid #c8a66765}
+.nf-site-menu .nf-nav-gallery-copy{position:relative;z-index:2;min-width:0;display:grid;gap:4px}
+.nf-site-menu .nf-nav-gallery-copy strong{font-size:clamp(1.12rem,5.2vw,1.3rem);font-weight:860;line-height:1.13;color:#fff7e6;letter-spacing:-.025em}
+.nf-site-menu .nf-nav-gallery-copy>span:not(.gallery-kicker):not(.gallery-action){font-size:.77rem;line-height:1.32;color:#e4e6d6;font-weight:600;max-width:150px}
+.nf-site-menu .gallery-kicker,.nf-site-menu .gallery-action{display:flex;align-items:center;gap:5px;color:#ffe4a0;font-weight:760;font-size:.69rem;line-height:1.22}
+.nf-site-menu .gallery-kicker{letter-spacing:.11em;font-size:.62rem}.nf-site-menu .gallery-kicker svg{width:15px;height:15px}.nf-site-menu .gallery-action svg{width:14px;height:14px}
+.nf-site-menu .gallery-frames{position:relative;display:block;min-width:0;height:100%;min-height:96px;isolation:isolate}
+.nf-site-menu .gallery-shot{position:absolute;object-fit:cover;border:2px solid #e5ba6b;box-shadow:0 4px 10px #0c2118a0;border-radius:5px}
+.nf-site-menu .gallery-shot-back{width:61%;height:65%;top:3%;right:5%;transform:rotate(11deg);filter:brightness(.91)}
+.nf-site-menu .gallery-shot-front{width:71%;height:76%;left:0;top:10%;transform:rotate(-7deg);z-index:2}
+.nf-site-menu .gallery-shot-small{width:53%;height:50%;right:0;bottom:-1%;transform:rotate(6deg);z-index:3}
+.nf-site-menu .nf-nav-info{gap:7px;margin-top:3px}
+.nf-site-menu .nf-nav-info-tile{min-height:58px;gap:7px;padding:7px 8px;background:var(--nav-tile-bg,#faf4f3);border-radius:13px}
+.nf-site-menu .nf-nav-info-tile .nf-nav-token{width:32px;height:32px;border-radius:10px}
+.nf-site-menu .nf-nav-info-tile .nf-nav-link-copy b{font-size:.85rem;font-weight:810;line-height:1.16}
+.nf-site-menu .nf-nav-info-tile .nf-nav-chevron{width:12px;height:12px}
+.nf-site-menu .nf-nav-home{grid-column:1/-1;background:#fff3d1;min-height:52px}
+.nf-site-menu .nf-nav-home .nf-nav-token{background:#ffdf8a;color:#6b4c23}
+.nf-site-menu .nf-nav-home .nf-nav-link-copy b{font-size:.95rem;text-align:center}
+.nf-site-menu .nf-nav-gallery:hover{filter:brightness(1.08)}
+
+@media(max-width:350px){.nf-site-menu .nf-nav-head{grid-template-columns:107px minmax(0,1fr) 44px}.nf-site-menu .nf-nav-gallery{grid-template-columns:minmax(0,1fr) 39%;padding:11px 10px}.nf-site-menu .nf-nav-info-tile{gap:5px;padding:6px}.nf-site-menu .nf-nav-info-tile .nf-nav-token{width:28px;height:28px}.nf-site-menu .nf-nav-info-tile .nf-nav-link-copy b{font-size:.8rem}.nf-site-menu .nf-nav-info-tile .nf-nav-chevron{width:10px;height:10px}}
+/* Consistent typography and section spacing even on directory and sitemap pages. */
+.nf-site-menu{font:16px/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.nf-site-menu .nf-nav-section{margin:16px 0 0;}
+.nf-site-menu .nf-nav-group summary::after{content:none;}
