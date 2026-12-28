@@ -1,20 +1,30 @@
 import {DURATION} from './manager-lips.js';
-/* Audio currentTime is the clock: buffering, play() latency, and replay cannot run the mouth ahead. */
+
+// A single, gesture-started timeline. Muting never restarts either the audio or the face.
 export function createManagerVoice(onStatus){
- let enabled=false,epoch=0,mode='off',startAt=0;
- const audio=document.createElement('audio');audio.id='managerVoiceAudio';audio.src='manager-greeting.mp3';audio.preload='auto';audio.hidden=true;audio.volume=.88;document.body.append(audio);
- const status=s=>{document.body.dataset.managerAudio=s};
- const clock=()=>mode==='audio'?(audio.ended?DURATION:audio.currentTime||0):mode==='silent'?Math.min(DURATION,(performance.now()-startAt)/1000):0;
- function stop(){epoch++;mode='off';audio.pause();try{audio.currentTime=0}catch{}status('off')}
- function failed(){if(mode!=='audio')return;mode='silent';startAt=performance.now();status('blocked');onStatus('Не удалось воспроизвести звук. Приветствие доступно в тексте.');}
- for(const name of ['playing','waiting','ended'])audio.addEventListener(name,()=>{if(mode==='audio')status(name)});
- audio.addEventListener('error',failed);
- function start(){
-  stop();startAt=performance.now();
-  if(enabled){mode='audio';status('loading');const id=epoch;
-   try{audio.play()?.catch(()=>{if(epoch===id)failed()})}catch{failed()}
-  }else{mode='silent';status('off')}
-  return clock;
+ const audio=document.createElement('audio');
+ audio.id='managerVoiceAudio';audio.src='manager-greeting.mp3';audio.preload='auto';
+ audio.hidden=true;audio.volume=.88;document.body.append(audio);
+ let mode='idle',startAt=0;
+ const setStatus=s=>{document.body.dataset.managerAudio=s};
+ const clock=()=>mode==='done'?DURATION:mode==='audio'?Math.min(DURATION,audio.currentTime||0):
+   mode==='silent'?Math.min(DURATION,(performance.now()-startAt)/1000):0;
+ function fallback(){
+   if(mode!=='audio')return;
+   const elapsed=clock();mode='silent';audio.pause();startAt=performance.now()-elapsed*1000;
+   setStatus('unavailable');onStatus('Звук недоступен. Приветствие показано текстом.');
  }
- return {get enabled(){return enabled},set enabled(v){enabled=!!v},start,stop};
+ for(const name of ['playing','waiting'])audio.addEventListener(name,()=>{if(mode==='audio')setStatus(name)});
+ audio.addEventListener('ended',()=>{if(mode==='audio'){mode='done';setStatus('ended')}});
+ audio.addEventListener('error',fallback);
+ return {
+   get enabled(){return !audio.muted},set enabled(v){audio.muted=!v},
+   start(){
+     if(mode!=='idle')return clock;
+     mode='audio';setStatus('loading');
+     try{audio.play()?.catch(fallback)}catch{fallback()}
+     return clock;
+   },
+   finish(){if(mode==='idle'||mode==='done')return;mode='done';audio.pause();setStatus('finished')}
+ };
 }

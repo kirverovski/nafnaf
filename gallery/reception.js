@@ -17,16 +17,19 @@ export function createReception({scene,cssScene,cssPlane,canvasTex,angle,R,rende
   const mat=(color,map)=>new THREE.MeshBasicMaterial({color,map:map||null});
   const walnut=mat('#ffffff',wood),dark=mat('#30221b'),sideWood=mat('#c5a57f',wood),stoneMat=mat('#ffffff',stone),metal=mat('#ffffff',brass),lampShade=mat('#ffebbb'),laptop=mat('#302c29');
   const cssMat=m=>m.map?{backgroundImage:'url("'+m.map.image.toDataURL('image/webp',.88)+'")',backgroundSize:'100% 100%',backgroundColor:'#603c24'}:{backgroundColor:'#'+m.color.getHexString()};
+  // Move the entire furniture group, including desk lettering, independently from the architecture.
+  const furniture=new THREE.Group();furniture.position.x=-.42;g.add(furniture);
+  let mount=g;
   const temp=new THREE.Object3D();
   function cssFace(w,h,style,pos,rot){
     if(!cssScene)return;
     const o=cssPlane(w,h,style,0,0,0,null);
-    temp.position.set(...pos);temp.rotation.set(...rot);g.add(temp);temp.updateWorldMatrix(true,false);temp.getWorldPosition(o.position);temp.getWorldQuaternion(o.quaternion);g.remove(temp);
+    temp.position.set(...pos);temp.rotation.set(...rot);mount.add(temp);temp.updateWorldMatrix(true,false);temp.getWorldPosition(o.position);temp.getWorldQuaternion(o.quaternion);mount.remove(temp);
     return o;
   }
   function box(w,h,d,x,y,z,materials){
     const ms=Array.isArray(materials)?materials:Array(6).fill(materials);
-    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ms);m.position.set(x,y,z);g.add(m);
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),ms);m.position.set(x,y,z);mount.add(m);
     if(cssScene){
       const p=Math.PI/2;
       cssFace(d,h,cssMat(ms[0]),[x+w/2,y,z],[0,p,0]);
@@ -39,45 +42,70 @@ export function createReception({scene,cssScene,cssPlane,canvasTex,angle,R,rende
     return m;
   }
   // Slim architectural feature wall, with a matching limestone surface and subtle brass trim.
-  box(2.94,3.52,.12,0,1.76,.10,stoneMat);
+  box(3.42,3.52,.12,0,1.76,.10,stoneMat);
   // Actual alcove, extending out from the circular wall; the desk remains behind the wall plane.
-  box(.10,3.52,1.52,-1.47,1.76,.91,sideWood);
-  box(.10,3.52,1.52,1.47,1.76,.91,sideWood);
-  box(3.04,.12,1.54,0,3.48,.91,dark);
+  box(.10,3.52,1.52,-1.71,1.76,.91,sideWood);
+  box(.10,3.52,1.52,1.71,1.76,.91,sideWood);
+  box(3.52,.12,1.54,0,3.48,.91,dark);
   const nicheFloorMap=new THREE.TextureLoader().load('museum-marble-solid.webp');nicheFloorMap.colorSpace=THREE.SRGBColorSpace;
-  const nf=new THREE.Mesh(new THREE.PlaneGeometry(3.02,1.54),new THREE.MeshBasicMaterial({map:nicheFloorMap}));nf.rotation.x=-Math.PI/2;nf.position.set(0,.005,.91);g.add(nf);
-  if(cssScene)cssFace(3.02,1.54,{background:'url("museum-marble-solid.webp") center/cover'},[0,.006,.91],[-Math.PI/2,0,0]);
-  box(2.94,.035,.15,0,3.42,1.53,metal);
-  box(2.72,.035,.045,0,3.409,1.18,lampShade);
+  const nf=new THREE.Mesh(new THREE.PlaneGeometry(3.52,1.54),new THREE.MeshBasicMaterial({map:nicheFloorMap}));nf.rotation.x=-Math.PI/2;nf.position.set(0,.005,.91);g.add(nf);
+  if(cssScene)cssFace(3.52,1.54,{background:'url("museum-marble-solid.webp") center/cover'},[0,.006,.91],[-Math.PI/2,0,0]);
+  box(3.42,.035,.15,0,3.42,1.53,metal);
+  box(3.20,.035,.045,0,3.409,1.18,lampShade);
   // The backing behind the logo stays solid ivory; light is confined to the niche ceiling strips.
   // Counter's high section and the lower right-hand extension are actual 3D solids.
-  const sides=[sideWood,sideWood,dark,dark,walnut,sideWood];
-  function roundedCounter(w,d,h,y,material,topMaterial){
+  mount=furniture;
+  function roundedCounter(w,d,h,y,material,topMaterial,fluted=false){
     const l=-1.24,r=l+w,lo=.66,hi=lo+d,rad=Math.min(.25,d*.44),shape=new THREE.Shape();
     shape.moveTo(l,lo);shape.lineTo(r-rad,lo);shape.quadraticCurveTo(r,lo,r,lo+rad);shape.lineTo(r,hi-rad);shape.quadraticCurveTo(r,hi,r-rad,hi);shape.lineTo(l,hi);shape.closePath();
     const geom=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:12});
     // XY footprint maps to XZ; extrusion points upwards.
     geom.rotateX(Math.PI/2);geom.translate(0,y+h,0);
-    const m=new THREE.Mesh(geom,[topMaterial,material]);g.add(m);
+    const m=new THREE.Mesh(geom,[topMaterial,material]);mount.add(m);
+    // One wrap, including the rounded return. World-space pitch keeps each flute the same width.
+    if(fluted){
+      const path=shape.getPoints(20),P=[],N=[],UV=[],I=[];let total=0;
+      const pitch=.047,base=texture(1024,256),img=base.image,c=img.getContext('2d');
+      const count=16;for(let i=0;i<count;i++){const a=i*img.width/count,b=(i+1)*img.width/count,q=c.createLinearGradient(a,0,b,0);
+        q.addColorStop(0,'rgba(9,4,0,.62)');q.addColorStop(.21,'rgba(48,26,10,.23)');q.addColorStop(.40,'rgba(222,167,105,.24)');q.addColorStop(.65,'rgba(183,125,66,.08)');q.addColorStop(1,'rgba(14,7,3,.54)');c.fillStyle=q;c.fillRect(a,0,b-a+1,img.height);}
+      base.needsUpdate=true;base.wrapS=THREE.RepeatWrapping;
+      const cssURL=cssScene?'url("'+img.toDataURL('image/webp',.94)+'")':null;
+      for(let j=1;j<path.length;j++){
+        const a=path[j-1],b=path[j],dx=b.x-a.x,dz=b.y-a.y,len=Math.hypot(dx,dz);if(len<1e-6)continue;
+        const nx=dz/len,nz=-dx/len,n=Math.ceil(len/(pitch/7));
+        const first=P.length/3;
+        for(let i=0;i<=n;i++){
+          const f=i/n,u=(total+f*len)/pitch,off=.002+.012*(.5-.5*Math.cos(u*2*Math.PI));
+          const x=a.x+dx*f+nx*off,z=a.y+dz*f+nz*off;
+          for(let k=0;k<2;k++){P.push(x,y+h*k,z);N.push(nx,0,nz);UV.push(u/count,k);}
+          if(i){const v=first+i*2;I.push(v-2,v,v-1,v,v+1,v-1);}
+        }
+        if(cssScene){const edge=.007;cssFace(len+.001,h,{backgroundImage:cssURL,backgroundRepeat:'repeat-x',backgroundSize:(pitch*count*100)+'px 100%',backgroundPosition:(-(total+len)*-100)+'px 0'},[(a.x+b.x)/2+nx*edge,y+h/2,(a.y+b.y)/2+nz*edge],[0,Math.atan2(nx,nz),0]);}
+        total+=len;
+      }
+      const ribGeo=new THREE.BufferGeometry();ribGeo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));ribGeo.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));ribGeo.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));ribGeo.setIndex(I);
+      const ribMesh=new THREE.Mesh(ribGeo,new THREE.MeshBasicMaterial({map:base,side:THREE.DoubleSide}));ribMesh.name='Continuous fluted walnut';mount.add(ribMesh);
+    }
     if(cssScene){
       const faceStyle=cssMat(material),center=l+w/2;
-      cssFace(w-.15,h,faceStyle,[center-.075,y+h/2,hi],[0,0,0]);
+      if(!fluted){cssFace(w-.15,h,faceStyle,[center-.075,y+h/2,hi],[0,0,0]);
       cssFace(.23,h,faceStyle,[r-.075,y+h/2,hi-.07],[0,Math.PI/4,0]);
       cssFace(d-.15,h,faceStyle,[r-.004,y+h/2,lo+(d-.15)/2],[0,Math.PI/2,0]);
       cssFace(w,h,faceStyle,[center,y+h/2,lo],[0,Math.PI,0]);
-      cssFace(d,h,faceStyle,[l,y+h/2,lo+d/2],[0,-Math.PI/2,0]);
+      cssFace(d,h,faceStyle,[l,y+h/2,lo+d/2],[0,-Math.PI/2,0]);}
       cssFace(w,d,{...cssMat(topMaterial),borderRadius:'0 17px 17px 0'},[center,y+h+.002,lo+d/2],[-Math.PI/2,0,0]);
     }
   }
-  roundedCounter(2.44,.75,.93,.055,walnut,sideWood);
+  roundedCounter(2.44,.75,.93,.055,walnut,sideWood,true);
   roundedCounter(2.46,.765,.035,.985,metal,metal);
   roundedCounter(2.48,.78,.045,1.02,walnut,sideWood);
   box(2.22,.025,.023,-.13,.145,1.417,metal);
   // An illuminated recessed toe kick follows the front edge.
   box(2.15,.017,.025,-.10,.049,1.397,lampShade);
-  receptionProps({group:g,box,cssFace,cssScene,canvasTex});
-  const manager=createManagerAnimation({group:g,cssScene,cssFace,renderer});
+  receptionProps({group:furniture,box,cssFace,cssScene,canvasTex});
+  const manager=createManagerAnimation({group:furniture,cssScene,cssFace,renderer});
   // Use the exact pig/fireworks silhouette from the real agency logo, in the approved brown finish.
+  mount=g;
   const logo=canvasTex(512,512,()=>{});
   const rearLogo=new THREE.Mesh(new THREE.PlaneGeometry(1.88,1.88),new THREE.MeshBasicMaterial({map:logo,transparent:true,alphaTest:.025,depthWrite:false}));rearLogo.position.set(0,2.42,.22);g.add(rearLogo);
   const cssLogo=cssScene?cssFace(1.88,1.88,{backgroundSize:'100% 100%'},[0,2.42,.23],[0,0,0]):null;
@@ -92,15 +120,15 @@ export function createReception({scene,cssScene,cssPlane,canvasTex,angle,R,rende
   const localLight=new THREE.PointLight(0xffe3b1,9,7,2);localLight.position.set(-1.3,3.8,2.2);g.add(localLight);
   const signLight=new THREE.DirectionalLight(0xffe8c1,1.4);signLight.position.set(1,4,3);signLight.target.position.set(0,2.7,.1);g.add(signLight,signLight.target);
   function letterLine(key,width,maxHeight,y,z){
-    const c=cssScene?cssFace(width*1.17,maxHeight*1.85,{whiteSpace:'nowrap',textAlign:'center'},[0,y,z+.055],[0,0,0]):null;
-    return addFontSign({key,group:g,width,maxHeight,position:[0,y,z],css:c});
+    const c=cssScene?cssFace(width*1.17,maxHeight*1.85,{whiteSpace:'nowrap',textAlign:'center'},[0,y-(key==='manager'?.17:0),z+.055],[0,0,0]):null;
+    return addFontSign({key,group:mount,width,maxHeight,position:[0,y,z],css:c});
   }
-  letterLine('desk',1.68,.37,.58,1.43);
+  mount=furniture;letterLine('desk',1.68,.37,.58,1.445);mount=g;
   letterLine('manager',2.08,.46,3.83,1.70);
   // A shallow glow and contact shadow make the furniture sit on the current marble floor.
   const shadow=canvasTex(128,128,c=>{const q=c.createRadialGradient(64,64,5,64,64,64);q.addColorStop(0,'#1b100d80');q.addColorStop(.58,'#24171142');q.addColorStop(1,'#24171100');c.fillStyle=q;c.fillRect(0,0,128,128)});
-  const sm=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.55),new THREE.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));sm.position.set(0,.015,1.05);sm.rotation.x=-Math.PI/2;g.add(sm);
-  if(cssScene)cssFace(3.2,1.55,{background:'radial-gradient(ellipse,#271b1266,transparent 70%)'},[0,.018,1.05],[-Math.PI/2,0,0]);
-  const hit=new THREE.Mesh(new THREE.PlaneGeometry(2.90,4.1),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));hit.position.set(0,2.05,1.72);hit.userData={reception:true,manager};g.add(hit);
+  const sm=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.55),new THREE.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));sm.position.set(furniture.position.x,.015,1.05);sm.rotation.x=-Math.PI/2;g.add(sm);
+  if(cssScene)cssFace(3.2,1.55,{background:'radial-gradient(ellipse,#271b1266,transparent 70%)'},[furniture.position.x,.018,1.05],[-Math.PI/2,0,0]);
+  const hit=new THREE.Mesh(new THREE.PlaneGeometry(3.50,4.1),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));hit.position.set(0,2.05,1.72);hit.userData={reception:true,manager};g.add(hit);
   return hit;
 }
