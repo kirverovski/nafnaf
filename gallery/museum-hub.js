@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import {CSS3DRenderer,CSS3DObject} from './vendor/CSS3DRenderer.js';
+import {geometry} from './sign-fonts.js';
+import {FONT_DATA} from './sign-font-data.js';
+import {signMaterials,signText} from './sign-palette.js';
 const $=s=>document.querySelector(s),stage=$('#stage'),params=new URLSearchParams(location.search),keep=new URLSearchParams(),path=p=>/^https:\/\//i.test(p)?p:p+(keep.toString()?'?'+keep:'');
 for(const key of ['theme','floor','ceiling','swipe']){const value=params.get(key);if(value)keep.set(key,value)}
 $('#back').href=path('index.html');
@@ -110,7 +113,7 @@ if(web){
 
 let pos=0,zoom=0,frame=0,down=null,suppress=0,state='overview',selected=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mod=i=>(i%names.length+names.length)%names.length,near=()=>mod(Math.round(pos));
-const keys=['masks','magic','quest','palette','painting'],portals=[],hinges=[],activeBits=[];
+const keys=['masks','magic','quest','palette','painting'],hubGlyphKeys=['hubAnimators','hubShows','hubQuests','hubMasters','hubGallery'],hubFont=1,portals=[],hinges=[],activeBits=[];
 const root=new THREE.Group();scene.add(root);
 function localObject(group,el,x,y,z,yaw=0,pitch=0){const o=new CSS3DObject(el);if(el.tagName!=='BUTTON')el.style.pointerEvents='none';o.position.set(x,y,z);o.rotation.set(pitch,yaw,0);group.add(o);return o}
 names.forEach(([name,link],i)=>{
@@ -119,7 +122,17 @@ names.forEach(([name,link],i)=>{
  const img=new Image();img.src='museum-real-door-'+keys[i]+'.webp';img.alt='';img.draggable=false;
  e.append(img);e.onclick=()=>{if(performance.now()<suppress)return;select(i)};
  localObject(group,e,0,portalH/2,0);
- const label=document.createElement('span');label.className='door-sign';label.textContent=name;localObject(group,label,0,456,6);
+ const width=Math.min(350,Math.max(180,name.length*25+25)),maxHeight=50;
+ const {g:letterGeometry,s:fontScale}=geometry(hubGlyphKeys[i],hubFont,width,maxHeight,5.6);
+ if(web){
+   const letters=new THREE.Mesh(letterGeometry,signMaterials('wall'));
+   const signGroup=new THREE.Group();signGroup.position.copy(group.position);signGroup.rotation.copy(group.rotation);world.add(signGroup);
+   letters.position.set(0,488,6);signGroup.add(letters);
+ }else{
+   letterGeometry.dispose();const label=document.createElement('span');label.className='door-sign-volume';label.textContent=FONT_DATA[hubFont].texts?.[hubGlyphKeys[i]]||name;
+   Object.assign(label.style,{width:width*1.17+'px',height:'76px',fontFamily:FONT_DATA[hubFont].family,fontSize:fontScale+'px',fontWeight:'400',letterSpacing:((FONT_DATA[hubFont].tracking||0)*fontScale)+'px'});
+   signText(label,'wall');localObject(group,label,0,488,6);
+ }
  portals.push(e);
  if(link){
    const dep=170,half=leafW/2+8;
@@ -134,7 +147,7 @@ names.forEach(([name,link],i)=>{
  }
 });
 function distances(){const tan=Math.tan(camera.fov*Math.PI/360),aspect=Math.max(.24,camera.aspect);const overview=R-42+(camera.aspect>1.2?490:Math.min(570,Math.max(510,portalW/(2*tan*Math.max(.28,camera.aspect)*.74)-(R-42))));
-const focus=Math.max(portalW/(2*tan*aspect*.84),498/(2*tan*(stage.clientHeight<520?.69:.76)));return{overview,focus}}
+const focus=Math.max(portalW/(2*tan*aspect*.84),530/(2*tan*(stage.clientHeight<520?.69:.76)));return{overview,focus}}
 function draw(){
  const a=pos*angle,{overview,focus}=distances(),d=zoom<=1?overview+(focus-overview)*zoom:focus+(94-focus)*(zoom-1);
  const r=R-42-d,y=270+(234-270)*Math.min(1,zoom);camera.position.set(r*Math.sin(a),y,-r*Math.cos(a));camera.lookAt(R*Math.sin(a),y+(camera.aspect<1?105:53)*Math.max(0,1-zoom),-R*Math.cos(a));

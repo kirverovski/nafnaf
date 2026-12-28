@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Фотогалерея Нафнафиков — детские праздники в Сочи</title>
+<link rel="stylesheet" href="sign-fonts/fonts.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,wght@0,200..800;1,400&family=Oswald:wght@200..700&display=swap">
 <style>
@@ -98,12 +99,12 @@ kbd{font:max(11px,calc(9*var(--u))) var(--mono);border:1px solid var(--ink-15);b
 @media (prefers-reduced-motion:reduce){.rotate-phone{animation:none}}
 
 #doorFade{position:fixed;inset:0;background:#160e08;opacity:0;pointer-events:none;z-index:1000}
-.hall-access{position:absolute;left:8px;top:-200px;z-index:40;background:var(--page);border:1px solid var(--ink-35);padding:10px 16px}.hall-access:focus{top:48px}
+.hall-access{position:absolute;left:8px;top:-200px;z-index:40;background:var(--page);border:1px solid var(--ink-35);padding:10px 16px}.hall-access:focus{top:48px}#managerAccess{left:100px}#managerPanel{position:fixed;z-index:27;left:50%;bottom:clamp(74px,10vh,110px);transform:translateX(-50%);display:flex;gap:8px;align-items:center;justify-content:center;max-width:calc(100% - 24px);width:max-content;padding:6px;border-radius:26px;background:#f6ebd9ed;box-shadow:0 6px 24px #49372629;border:1px solid #977b5233;font:500 14px system-ui;color:#3b2b18}#managerPanel[hidden],.open #managerPanel{display:none}#managerPanel a,#managerPanel button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:22px;white-space:nowrap}#managerPanel a{background:#46301e;color:#fff4e5}#managerPanel button{border:1px solid #83684d66}body[data-reception-state] .hint{display:none}@media(orientation:portrait){#managerPanel{bottom:72px}}@media(orientation:landscape) and (max-height:500px){#managerPanel{bottom:14px;left:14px;transform:none;font-size:12px;flex-direction:column;align-items:stretch;width:max-content;max-width:185px}#managerPanel a,#managerPanel button{min-height:30px;padding:6px 9px}}
 body[data-door-state] [data-room-floor]{visibility:hidden}
 @media (orientation:landscape) and (max-height:590px){body[data-door-state=ready] .hint{display:block;position:absolute;left:15px;right:auto;top:auto;bottom:15px;text-align:left;font-size:10px;background:#1f1810b8;color:#fff4e8;padding:5px 8px;border-radius:4px}body[data-door-state=ready] #h2t{display:none}}
 .pendant-css{pointer-events:none;position:absolute}.pendant-wire{display:block;position:absolute;left:49%;top:0;width:2%;height:62%;background:#34251d;box-shadow:0 0 1px #20150f}.pendant-wire::before{content:"";position:absolute;top:0;width:12px;height:5px;border-radius:50%;background:#392820;left:50%;transform:translateX(-50%)}.pendant-shade{position:absolute;left:7%;right:7%;bottom:0;height:42%;border-radius:52% 52% 35% 35% / 78% 78% 23% 23%;background:radial-gradient(circle at 50% 70%,#fff5b9 0 10%,#ffca65 20%,#c18a37 43%,#8d5b22 70%,#5a3a22 100%);box-shadow:0 0 16px #f9b9509c,0 0 30px #f9aa4230;overflow:hidden}.pendant-halo{position:absolute;left:-42%;right:-42%;bottom:-18%;height:78%;background:radial-gradient(ellipse,#ffeec48c 0%,#ffb84c44 26%,#ffb84c0b 58%,transparent 72%);pointer-events:none}.pendant-shade::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#50371977 0 17%,transparent 25%) 0 0/5px 5px}
 /* Public-gallery interface: no shopping controls or dummy links. */
-.nav{height:64px;padding:0 clamp(16px,3vw,42px);gap:10px}
+.nav{height:64px;padding:0 clamp(16px,3vw,42px);gap:10px;pointer-events:none}.nav>*{pointer-events:auto}
 .logo{font:600 clamp(17px,2.4vw,25px)/1.1 Georgia,serif;letter-spacing:-.02em;margin-right:0}
 .home-link,.back-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid var(--ink-35);border-radius:24px;font:500 14px/1.2 system-ui;background:var(--page);color:var(--ink);white-space:nowrap}
 .hint{font:500 12px/1.5 system-ui;letter-spacing:.025em;text-transform:none;max-width:340px;padding:8px 11px;background:var(--page);border:1px solid var(--ink-15);border-radius:8px;opacity:.94;pointer-events:none}
@@ -131,6 +132,14 @@ body[data-door-state] [data-room-floor]{visibility:hidden}
 #page,#list{padding:66px 16px 24px}.photo-main{padding:6px}.art{max-height:58vh;max-width:100%}.photo-view{gap:12px}.photo-info .desc{font-size:14px}#list .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
 }
 @media(orientation:landscape) and (max-height:500px){.hint{display:none}.art{max-height:55vh}.photo-head{position:sticky;top:0}.arrows{left:auto;right:14px;bottom:18px}.toggle{right:14px;top:60px;bottom:auto}#list .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.toggle{background:#fffcf2;border:2px solid #3c2b21;box-shadow:0 3px 10px #20160c35;padding:3px;gap:3px}
+.toggle button{background:#fffaf0;color:#3a261c;font-weight:700;border:1px solid transparent;letter-spacing:0}
+.toggle .on{background:#34271e;color:#fff;border-color:#34271e}
+#managerGreeting{position:fixed;z-index:26;top:68px;right:20px;max-width:260px;width:calc(100% - 40px);padding:11px 12px;border:1px solid #aa9274;background:#fff7e9ef;color:#423023;border-radius:12px;box-shadow:0 6px 24px #38281924;font:500 14px/1.4 system-ui;text-align:left}
+#managerGreeting[hidden],.open #managerGreeting{display:none}#managerGreeting p{font-weight:650;margin:0 0 7px}#managerGreeting div{display:flex;gap:6px;flex-wrap:wrap}#managerGreeting button{min-height:32px;padding:5px 10px;border:1px solid #806346;border-radius:18px;font:600 12px system-ui}#managerSound[aria-pressed=true]{background:#493124;color:#fff4e5}#managerSoundStatus{display:block;font:11px system-ui;color:#765c45;margin-top:3px}
+@media(orientation:portrait) and (max-width:819px){#managerGreeting{top:60px;right:12px;width:calc(100% - 24px);max-width:unset;padding:7px 10px;font-size:12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px}#managerGreeting[hidden],.open #managerGreeting{display:none}#managerGreeting p{margin:0}#managerGreeting div{gap:4px}#managerGreeting button{font-size:11px;padding:4px 7px;min-height:30px}#managerSoundStatus{grid-column:1/-1;margin:0}}
+@media(orientation:landscape) and (max-height:500px){#managerGreeting{top:110px;right:13px;width:175px;font-size:12px;padding:8px}#managerGreeting button{font-size:11px;min-height:29px;padding:4px 7px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <meta name="description" content="Виртуальная 3D-фотогалерея детских праздников в Сочи: аниматоры, шоу-программы, квесты и оформление. 42 фотографии с праздников."><link rel="canonical" href="https://nafnafiki.ru/gallery/"><meta property="og:type" content="website"><meta property="og:title" content="Фотогалерея Нафнафиков — детские праздники в Сочи"><meta property="og:description" content="Виртуальная 3D-фотогалерея детских праздников в Сочи: аниматоры, шоу-программы, квесты и оформление. 42 фотографии с праздников."><meta property="og:url" content="https://nafnafiki.ru/gallery/"><meta property="og:image" content="https://nafnafiki.ru/gallery/photos/01-full.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Фотогалерея Нафнафиков — детские праздники в Сочи"><meta name="twitter:description" content="Виртуальная 3D-фотогалерея детских праздников в Сочи: аниматоры, шоу-программы, квесты и оформление. 42 фотографии с праздников."><meta name="twitter:image" content="https://nafnafiki.ru/gallery/photos/01-full.webp"><meta name="geo.region" content="RU-KDA"><meta name="geo.placename" content="Сочи"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="site-nav.css"><script>if(location.hostname==='nafnafiki.ru'){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r)return;}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=109547647','ym');ym(109547647,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});}</script><script defer src="/assets/naf-intake/config.js"></script><script defer src="/assets/animator-landing/menu.js?v=approved-20261228"></script><script defer src="site-nav.js"></script></head>
@@ -138,10 +147,12 @@ body[data-door-state] [data-room-floor]{visibility:hidden}
 <header class="nav">
   <button class="logo" type="button" data-go="gallery" aria-label="Вернуться в фотогалерею">Фотогалерея</button>
   <div class="right"><a class="home-link" href="https://nafnafiki.ru/">На главную</a></div>
-  <a class="hall-access" id="hallAccess" href="hub.html">Холл</a>
+  <a class="hall-access" id="hallAccess" href="hub.html">Холл</a><button type="button" class="hall-access" id="managerAccess">Менеджер</button>
 </header>
 
 <main id="gallery"><div id="veil"></div><div id="doorFade"></div></main>
+<div id="managerPanel" hidden><button type="button" id="managerBack">В галерею</button><a id="managerContact" href="/contacts.html" aria-haspopup="dialog" aria-controls="nf-dock-contact">Связаться с менеджером</a></div>
+<aside id="managerGreeting" hidden aria-label="Приветствие виртуального менеджера"><p id="managerCaption" aria-live="polite"></p><div><button id="managerSound" type="button" aria-pressed="false">Звук: выкл.</button><button id="managerReplay" type="button">Повторить</button></div><small id="managerSoundStatus"></small></aside>
 
 <div class="gui">
   <div class="arrows">
@@ -177,6 +188,10 @@ body[data-door-state] [data-room-floor]{visibility:hidden}
 <script type="module">
 import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from './vendor/CSS3DRenderer.js';
+import { createReception } from './reception.js';
+import { addHallSign } from './hall-sign.js';
+import { createManagerVoice } from './manager-voice.js';
+import { SPEECH_START } from './manager-lips.js';
 
 let SHEET = 'sheet.jpg';
 const SHEETS=[SHEET,'sheet-2.jpg','sheet-3.jpg','sheet-4.jpg','sheet-5.jpg'];
@@ -781,8 +796,8 @@ document.documentElement.style.setProperty('--mat',T.frame);
 const retained=new URLSearchParams();if(themeKey!=='original')retained.set('theme',themeKey);if(marbleFloor)retained.set('floor','marble');else if(themeKey==='ivory')retained.set('floor','plain');if(lanternCeiling)retained.set('ceiling','lanterns');else if(themeKey==='ivory')retained.set('ceiling','plain');const hubHref='hub.html'+(retained.size?'?'+retained:'');document.querySelector('#hallAccess').href=hubHref;
 
 /* ---------- three.js room ---------- */
-const R = 18, RIN = 12.2, H = 6.2, PW = 1.36, PH = PW*763/567, PY = 1.95, TAU = Math.PI*2, OUTER_COUNT = (portrait()||landscapePhone())?PRINTS.length:36, DOOR_SLOT=OUTER_COUNT-4,STEP = TAU/(OUTER_COUNT+1);
-const doorAngle=DOOR_SLOT*STEP,entryHalfAngle=Math.atan(.51/R),entryTop=2.53;
+const R = 18, RIN = 12.2, H = 6.2, PW = 1.36, PH = PW*763/567, PY = 1.95, TAU = Math.PI*2, OUTER_COUNT = (portrait()||landscapePhone())?PRINTS.length:36, DOOR_SLOT=OUTER_COUNT-4,STEP = TAU/(OUTER_COUNT+2);
+const doorAngle=DOOR_SLOT*TAU/(OUTER_COUNT+1),receptionAngle=(doorAngle+Math.PI)%TAU,entryHalfAngle=Math.atan(.51/R),entryTop=2.53,receptionHalfAngle=Math.atan(1.51/R),receptionTop=3.53;
 const gallery = $('#gallery');
 let renderer, cssScene=null, cssRenderer=null;
 try{
@@ -839,8 +854,11 @@ function outerStrip(a0,len,y0,y1,segments){
   const m=mesh(g,outsideMat);m.position.y=(y0+y1)/2;outer.add(m);
 }
 const thetaDoor=Math.PI/2-doorAngle;
-outerStrip(thetaDoor+entryHalfAngle,TAU-2*entryHalfAngle,0,H,160);
+const thetaReception=thetaDoor+Math.PI;
+outerStrip(thetaDoor+entryHalfAngle,Math.PI-entryHalfAngle-receptionHalfAngle,0,H,80);
+outerStrip(thetaReception+receptionHalfAngle,Math.PI-receptionHalfAngle-entryHalfAngle,0,H,80);
 outerStrip(thetaDoor-entryHalfAngle,entryHalfAngle*2,entryTop,H,3);
+outerStrip(thetaReception-receptionHalfAngle,receptionHalfAngle*2,receptionTop,H,8);
 const pillar=mesh(new THREE.CylinderGeometry(RIN,RIN,H,120,1,true),basic({map:vGrad(themedStops(T.inner))}));
 pillar.position.y=H/2;
 let cssFloor=null;const floorDim=marbleFloor?2048:1024;
@@ -883,9 +901,12 @@ if(cssScene){
     const a=(a0+a1)*.5,delta=a1-a0,rr=R*Math.cos(delta/2),x=rr*Math.cos(a),z=rr*Math.sin(a),cy=(y0+y1)/2;
     cssPlane(2*R*Math.sin(delta/2)+.012,y1-y0,{backgroundImage:wallCss(T.outer),backgroundSize:'100% '+H*100+'px',backgroundPosition:'center top'},x,cy,z,[0,cy,0]);
   }
-  const outsideStart=doorAngle+entryHalfAngle,outsideStep=(TAU-2*entryHalfAngle)/96;
-  for(let i=0;i<96;i++)outerCSS(outsideStart+i*outsideStep,outsideStart+(i+1)*outsideStep);
+  const outsideStart=doorAngle+entryHalfAngle;
+  const addRange=(start,end)=>{for(let i=0;i<48;i++)outerCSS(start+(end-start)*i/48,start+(end-start)*(i+1)/48);};
+  addRange(outsideStart,doorAngle+Math.PI-receptionHalfAngle);
+  addRange(doorAngle+Math.PI+receptionHalfAngle,doorAngle+TAU-entryHalfAngle);
   outerCSS(doorAngle-entryHalfAngle,doorAngle+entryHalfAngle,entryTop,H);
+  outerCSS(doorAngle+Math.PI-receptionHalfAngle,doorAngle+Math.PI+receptionHalfAngle,receptionTop,H);
   for(let i=0;i<80;i++){
     const step=TAU/80,a=i*step,rr=RIN*Math.cos(step/2),x=rr*Math.cos(a),z=rr*Math.sin(a);
     cssPlane(2*RIN*Math.sin(step/2)+.012,H,{background:wallCss(T.inner)},x,H/2,z,[2*x,H/2,2*z]);
@@ -907,7 +928,7 @@ const surfaceReady=marbleFloor?new Promise(resolve=>{const img=new Image();img.o
   const g=floorMap.image.getContext('2d'),d=floorDim,c=d/2,t=d/7;g.clearRect(0,0,d,d);
   for(let ix=0;ix<7;ix++)for(let iz=0;iz<7;iz++){g.save();g.translate((ix+.5)*t,(iz+.5)*t);g.scale(ix%2?-1:1,iz%2?-1:1);g.drawImage(img,-t/2,-t/2,t+.2,t+.2);g.restore()}
   const shade=g.createRadialGradient(c,c,RIN/R*c,c,c,c);shade.addColorStop(0,'rgba(24,22,20,.24)');shade.addColorStop(.45,'rgba(35,28,21,.03)');shade.addColorStop(1,'rgba(30,25,22,.20)');g.fillStyle=shade;g.fillRect(0,0,d,d);
-  if(lanternCeiling){g.globalCompositeOperation='screen';for(let i=0;i<PENDANTS;i++){const a=i*TAU/PENDANTS,x=c+c*PENDANT_R/R*Math.cos(a),y=c+c*PENDANT_R/R*Math.sin(a),rad=c*.075;g.save();g.translate(x,y);g.rotate(a);g.scale(.66,1.8);const glow=g.createRadialGradient(0,0,0,0,0,rad);glow.addColorStop(0,'rgba(255,215,150,.50)');glow.addColorStop(.28,'rgba(255,208,130,.26)');glow.addColorStop(1,'rgba(255,190,115,0)');g.fillStyle=glow;g.fillRect(-rad,-rad,2*rad,2*rad);g.restore()}g.globalCompositeOperation='source-over'}
+  if(lanternCeiling){g.globalCompositeOperation='screen';for(let i=0;i<PENDANTS;i++){const a=i*TAU/PENDANTS,x=c+c*PENDANT_R/R*Math.cos(a),y=c+c*PENDANT_R/R*Math.sin(a),rad=c*.075;g.save();g.translate(x,y);const glow=g.createRadialGradient(0,0,0,0,0,rad);glow.addColorStop(0,'rgba(255,215,150,.50)');glow.addColorStop(.28,'rgba(255,208,130,.26)');glow.addColorStop(1,'rgba(255,190,115,0)');g.fillStyle=glow;g.fillRect(-rad,-rad,2*rad,2*rad);g.restore()}g.globalCompositeOperation='source-over'}
   floorMap.needsUpdate=true;if(cssFloor)cssFloor.style.backgroundImage=`url("${floorMap.image.toDataURL('image/webp',.88)}")`;resolve(true);
 };img.onerror=()=>resolve(false);img.src='museum-marble-solid.webp'}):Promise.resolve(true);
 if(lanternCeiling){
@@ -927,7 +948,7 @@ if(lanternCeiling){
     const cap=mesh(new THREE.CylinderGeometry(.13,.15,.065,16),cordMat);cap.position.set(x,cy,z);
     const cord=mesh(new THREE.CylinderGeometry(.012,.012,cy-top,8),cordMat);cord.position.set(x,(cy+top)/2,z);
     const shade=mesh(shell,metal);shade.position.set(x,bot,z);const bulb=mesh(innerShell,bulbMat);bulb.position.set(x,bot,z);const halo=new THREE.Sprite(haloMat);halo.position.set(x,bot+.38,z);halo.scale.set(1.7,1.7,1);scene.add(cap,cord,bulb,shade,halo);
-    if(cssScene){const lamp=cssPlane(.72,cy-bot,{overflow:'visible'},x,(cy+bot)/2,z,[0,(cy+bot)/2,0]);lamp.element.className='pendant-css';lamp.element.innerHTML='<span class="pendant-wire"></span><span class="pendant-halo"></span><span class="pendant-shade"></span>';}
+    if(cssScene){const circle=cssPlane(2.7,2.7,{background:'radial-gradient(circle,rgba(255,220,157,.52) 0%,rgba(255,205,127,.23) 45%,rgba(255,191,110,0) 71%)',borderRadius:'50%'},x,.014,z,null);circle.rotation.x=-Math.PI/2;const lamp=cssPlane(.72,cy-bot,{overflow:'visible'},x,(cy+bot)/2,z,[0,(cy+bot)/2,0]);lamp.element.className='pendant-css';lamp.element.innerHTML='<span class="pendant-wire"></span><span class="pendant-halo"></span><span class="pendant-shade"></span>';}
   }
 }
 
@@ -991,13 +1012,27 @@ function hang(a,r,inner,i){
   }
 
 }
-for(let s=0;s<OUTER_COUNT;s++) hang((s>=DOOR_SLOT?s+1:s)*STEP,17.98,false,s%PRINTS.length);
+const outerAngles=[];
+const managerGap=.225,halfPhotos=OUTER_COUNT/2;
+for(let j=0;j<halfPhotos;j++){
+  const t=j/(halfPhotos-1),freeArc=Math.PI-STEP-managerGap;
+  outerAngles.push((doorAngle+STEP+t*freeArc)%TAU,(doorAngle+Math.PI+managerGap+t*freeArc)%TAU);
+}
+outerAngles.sort((a,b)=>a-b).forEach((a,i)=>hang(a,17.98,false,i%PRINTS.length));
+const receptionMesh=createReception({scene,cssScene,cssPlane,canvasTex,angle:receptionAngle,R,renderer});
+const wayfinders=[];
+function wayfinder(a,text,destination){
+  const rr=R-.1,x=rr*Math.cos(a),z=rr*Math.sin(a),y=3.31,w=2.24,h=.46;
+  const tex=canvasTex(900,185,c=>{const gr=c.createLinearGradient(0,0,900,185);gr.addColorStop(0,'#202b27');gr.addColorStop(1,'#263d34');c.fillStyle=gr;c.fillRect(0,0,900,185);c.strokeStyle='#f0d7a2';c.lineWidth=8;c.strokeRect(9,9,882,167);c.fillStyle='#ffffff';c.font='bold 94px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(text,548,94);c.strokeStyle='#ffffff';c.lineWidth=19;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(238,93);c.lineTo(76,93);c.moveTo(76,93);c.lineTo(138,48);c.moveTo(76,93);c.lineTo(138,138);c.stroke()});
+  const o=new THREE.Group();o.position.set(x,y,z);o.lookAt(0,y,0);scene.add(o);
+  const frame=mesh(new THREE.BoxGeometry(w+.025,h+.025,.045),basic({color:'#87683d'}));o.add(frame);
+  const p=mesh(new THREE.PlaneGeometry(w,h),basic({map:tex}));p.position.z=.025;p.userData={wayfinder:destination};o.add(p);wayfinders.push(p);
+  if(cssScene){const shadow=tex.image.toDataURL();const s=cssPlane(w,h,{background:'url("'+shadow+'") center/100% 100%',boxShadow:'0 2px 4px #3d261977'},x,y,z,[0,y,0]);s.element.setAttribute('role','img');s.element.setAttribute('aria-label','Влево: '+text);}
+}
+wayfinder(doorAngle-STEP,'Менеджер','reception');wayfinder(receptionAngle-managerGap,'Холл','hall');
 const doorR=17.98,doorX=doorR*Math.cos(doorAngle),doorZ=doorR*Math.sin(doorAngle);
 const doorW=2.48,doorH=doorW*1.25,doorY=doorH*.5-.09,doorAsset='museum-entry-frame.webp',leafAsset='museum-entry-leaf.webp';
-const doorLabelY=doorH+.11;
-const doorLabel=canvasTex(512,120,g=>{
-  g.fillStyle=T.label;g.font='600 58px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText('ХОЛЛ',256,60);
-});
+const doorLabelY=doorH+.31;
 const doorGroup=new THREE.Group();doorGroup.position.set(doorX,0,doorZ);doorGroup.lookAt(0,0,0);scene.add(doorGroup);
 const doorTex=new THREE.TextureLoader().load(doorAsset);doorTex.colorSpace=THREE.SRGBColorSpace;doorTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
 
@@ -1024,7 +1059,7 @@ const leafMesh=mesh(new THREE.PlaneGeometry(leafW,leafH),basic({map:leafTex,side
 let cssLeaf=null;
 function hingeAngle(v){hinge.rotation.y=v;if(cssLeaf){leafMesh.updateWorldMatrix(true,false);leafMesh.getWorldPosition(cssLeaf.position);leafMesh.getWorldQuaternion(cssLeaf.quaternion)}}
 
-const sign=mesh(new THREE.PlaneGeometry(1.2,.28),basic({map:doorLabel,transparent:true,depthWrite:false}));sign.position.set(0,doorLabelY,.14);doorGroup.add(sign);
+const hallSign=addHallSign({group:doorGroup,cssPlane,cssScene,x:(doorR-.22)*Math.cos(doorAngle),z:(doorR-.22)*Math.sin(doorAngle),y:doorLabelY});
 if(cssScene){const r=doorR-.135,x=r*Math.cos(doorAngle),z=r*Math.sin(doorAngle);
   const d=cssPlane(doorW,doorH,{background:`url("${doorAsset}") center/contain no-repeat`,filter:'drop-shadow(3px 4px 3px #0005)'},x,doorY,z,[0,doorY,0]);
   d.element.dataset.hallDoor='true';
@@ -1036,7 +1071,7 @@ if(cssScene){const r=doorR-.135,x=r*Math.cos(doorAngle),z=r*Math.sin(doorAngle);
   }
   cssLeaf=cssPlane(leafW,leafH,{background:`url("${leafAsset}") center/100% 100% no-repeat`,boxShadow:'1px 2px 6px #0005'},0,0,0,null);
   hingeAngle(0);
-  cssPlane(1.2,.28,{color:T.label,font:'600 15px Arial',textAlign:'center'},x,doorLabelY,z,[0,doorLabelY,0]).element.textContent='ХОЛЛ';
+
 }
 
 for(let k=0;k<24;k++) hang((k+.5)*TAU/24,12.22,true,(k+OUTER_COUNT)%PRINTS.length);
@@ -1087,14 +1122,49 @@ function focusPose({a,inner,i}, cur){
   const d=portrait()?Math.max(3.0,p.pw/(2*tan*aspect*.86),p.ph/(2*tan*.49)):landscapePhone()?3.65:4.26;
   return {th:a + TAU*Math.round((cur-a)/TAU), r:inner?RIN+Math.min(d,R-RIN-.25):R-Math.min(d,R-RIN-.25), yaw:(inner?-1:1)*Math.PI/2, y:PY-(portrait()?.32:landscapePhone()?.34:.52), pitch:0};
 }
-let target = D(), pose = walkPose(target), focus = null, glide = null, introStart = null;
+let target = (query.has('manager')?receptionAngle+.20:query.has('hall')?doorAngle+.20:D()), pose = walkPose(target), focus = null, glide = null, introStart = null;
 let doorState='',doorTime=0,doorAngleNow=0,doorFromAngle=0,doorReturnTarget=0;
+let receptionState='',receptionReturnTarget=0,greetingTime=null;
+const managerActor=receptionMesh.userData.manager,managerCaptionText='Здравствуйте! Рада вас видеть. Чем могу помочь?';
+const managerGreeting=$('#managerGreeting'),caption=$('#managerCaption'),soundButton=$('#managerSound');
+const voice=createManagerVoice(msg=>{$('#managerSoundStatus').textContent=msg;});
+function playGreeting(){
+  managerGreeting.hidden=false;caption.textContent='Одну минуту…';$('#managerSoundStatus').textContent='';
+  managerActor.reset();managerActor.render(performance.now(),0);
+  greetingTime=voice.start();
+}
+soundButton.onclick=()=>{voice.enabled=!voice.enabled;soundButton.textContent=voice.enabled?'Звук: вкл.':'Звук: выкл.';soundButton.setAttribute('aria-pressed',String(voice.enabled));playGreeting();};
+$('#managerReplay').onclick=playGreeting;
+$('#managerContact').onclick=e=>{
+  const trigger=document.querySelector('[data-nf-dock-contact]'),dialog=$('#nf-dock-contact');
+  if(!trigger||!dialog)return; // Standard contacts page if the common site navigation failed to load.
+  e.preventDefault();trigger.click();dialog.addEventListener('close',()=>$('#managerContact').focus({preventScroll:true}),{once:true});
+};
+function receptionPose(){
+  const aspect=innerWidth/innerHeight,tan=Math.tan(camera.fov*Math.PI/360);
+  const distance=landscapePhone()?3.80:Math.min(R-RIN-.25,Math.max(3.95,3.05/(2*tan*aspect*.84),4.1/(2*tan*.83)));
+  return {th:receptionAngle+TAU*Math.round((pose.th-receptionAngle)/TAU),r:R-distance,yaw:Math.PI/2,y:landscapePhone()?2.31:portrait()?1.92:2.12,pitch:0};
+}
+function beginReception(){
+  if(receptionState==='ready'){playGreeting();return;}
+  if(receptionState)return;
+  if(doorState)leaveDoor();focus=null;receptionReturnTarget=pose.th+D();receptionState='approach';document.body.dataset.receptionState='approach';
+  if(voice.enabled)greetingTime=voice.start(); // play() belongs to this user gesture on iOS.
+  document.body.classList.remove('show-rotate-hint');setHint();glideTo(receptionPose());
+}
+function leaveReception(){
+  if(!receptionState)return false;receptionState='';$('#managerPanel').hidden=true;managerGreeting.hidden=true;greetingTime=null;voice.stop();managerActor.reset();document.body.removeAttribute('data-reception-state');
+  target=receptionReturnTarget;glideTo(walkPose(target));setHint();return true;
+}
+$('#managerAccess').onclick=beginReception;$('#managerBack').onclick=leaveReception;
+
 function doorPose(){
   const aspect=innerWidth/innerHeight,tan=Math.tan(camera.fov*Math.PI/360);
-  const d=Math.min(R-RIN-.25,Math.max(3,doorW/(2*tan*aspect*.84),(doorH+.3)/(2*tan*.78)));
-  return {th:doorAngle+TAU*Math.round((pose.th-doorAngle)/TAU),r:R-d,yaw:Math.PI/2,y:doorY+.1,pitch:0};
+  const d=landscapePhone()?3.74:Math.min(R-RIN-.25,Math.max(3,doorW/(2*tan*aspect*.84),(doorH+.72)/(2*tan*.78)));
+  return {th:doorAngle+TAU*Math.round((pose.th-doorAngle)/TAU),r:R-d,yaw:Math.PI/2,y:landscapePhone()?2.05:doorY+.27,pitch:0};
 }
 function beginDoor(){
+  if(receptionState)leaveReception();
   if(doorState==='ready'){doorState='entering';document.body.dataset.doorState='entering';doorTime=performance.now();doorFromAngle=doorAngleNow;setHint();const to=doorPose();to.r=R-.55;glideTo(to);return}
   if(doorState)return;
   focus=null; doorReturnTarget=pose.th+D();doorState='approach';doorAngleNow=0;hingeAngle(0);
@@ -1121,12 +1191,14 @@ function updateDoor(now){
 const out = t => n => 1-Math.pow(1-t,n);
 function glideTo(to){ glide = {from:{...pose}, to, t0:performance.now(), dur:ms(950)}; }
 function setHint(){
+  if(receptionState){$('#h1t').textContent='Менеджер';$('#h2t').textContent='Нажмите рядом, чтобы вернуться';return;}
   if(doorState){$('#h1t').textContent=doorState==='ready'?'Нажмите на дверь, чтобы войти':doorState==='entering'?'Входим в холл…':'Холл';$('#h2t').textContent=doorState==='ready'?'Нажмите рядом, чтобы вернуться':'';return;}
   $('#h1t').textContent = focus ? 'Нажмите на фото, чтобы открыть его' : 'Свайпайте или прокручивайте, чтобы пройти дальше';
   $('#h2t').textContent = focus ? 'Нажмите рядом, чтобы вернуться' : 'Нажмите на фото, чтобы приблизиться';
 }
-function focusOn(mesh){ if(doorState)leaveDoor(); focus = mesh; setHint(); glideTo(focusPose(mesh.userData,pose.th)); }
+function focusOn(mesh){ if(receptionState)leaveReception();if(doorState)leaveDoor(); focus = mesh; setHint(); glideTo(focusPose(mesh.userData,pose.th)); }
 function stepBack(){
+  if(leaveReception())return;
   if(doorState==='entering'||doorState==='navigating') return;
   if(leaveDoor())return;
   if(!focus) return;
@@ -1134,7 +1206,7 @@ function stepBack(){
   target = pose.th + D(); glideTo(walkPose(target));
 }
 function step(d){
-  if(doorState){stepBack();return;}
+  if(doorState||receptionState){stepBack();return;}
   if(focus){
     if(landscapePhone()){
       const sameWall=planes.filter(p=>p.userData.inner===focus.userData.inner);
@@ -1158,11 +1230,15 @@ function frame(now){
     const ease = {th:e(4), yaw:e(2), r:e(3), y:e(3), pitch:e(3)};
     for(const k in ease) pose[k] = glide.from[k] + (glide.to[k]-glide.from[k])*ease[k];
     if(t===1) glide = null;
-  } else if(!focus&&!doorState){
+  } else if(!focus&&!doorState&&!receptionState){
     const w = walkPose(pose.th + (target-pose.th)*(reduced?1:1-Math.exp(-dt/.36)));
     pose = w;
   }
   updateDoor(now);
+  if(receptionState==='approach'&&!glide){receptionState='ready';document.body.dataset.receptionState='ready';$('#managerPanel').hidden=false;if(!greetingTime)playGreeting();else{managerGreeting.hidden=false;caption.textContent='Одну минуту…';}}
+  const progress=greetingTime?greetingTime():null;
+  managerActor.render(now,progress);
+  if(greetingTime&&progress>=SPEECH_START&&caption.textContent!==managerCaptionText)caption.textContent=managerCaptionText;
   let shown = pose;
   if(!reduced){
     const t = introStart===null ? 0 : Math.min(1,(now-introStart)/1400);
@@ -1189,14 +1265,14 @@ function screenRect(m){
 const ray = new THREE.Raycaster();
 function hit(e){
   ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1, 1-e.clientY/innerHeight*2), camera);
-  const h = ray.intersectObjects([...planes,doorMesh,pillar])[0];
+  const h = ray.intersectObjects([...planes,doorMesh,receptionMesh,...wayfinders,pillar])[0];
   return h && h.object !== pillar ? h.object : null;
 }
 $('#hallAccess').addEventListener('click',e=>{e.preventDefault();beginDoor()});
 let down = null, lastFocusWheel=0;
 gallery.addEventListener('wheel',e=>{
   e.preventDefault();
-  if(doorState){stepBack();return;}
+  if(doorState||receptionState){stepBack();return;}
   if(focus&&landscapePhone()){
     const now=performance.now();
     if(now-lastFocusWheel>230){lastFocusWheel=now;step((e.deltaY||e.deltaX)>0?1:-1);}
@@ -1214,11 +1290,11 @@ gallery.addEventListener('pointermove',e=>{
     const dx = e.clientX-down.x, dy = e.clientY-down.y;
     if(!down.drag && Math.hypot(dx,dy)>6){
       down.drag = true; gallery.classList.add('drag');
-      if((focus&&!down.focusBrowse)||doorState){ stepBack(); down.th = target; }
+      if((focus&&!down.focusBrowse)||doorState||receptionState){ stepBack(); down.th = target; }
     }
     if(down.drag){
       if(down.focusBrowse)return;
-      // A bottom-to-top swipe (negative dy) reduces target, just as step(1) and downward wheel scrolling.
+      // Reverse vertical touch travel only; horizontal dragging and mouse wheel stay familiar.
       const vertical=Math.abs(dy)>=Math.abs(dx);
       const delta=vertical?dy:dx;
       target=down.th+delta*(smallQ.matches?.0042:.0022);return;
@@ -1237,9 +1313,12 @@ gallery.addEventListener('pointerup',e=>{
     return;
   }
   const h = hit(e);
+  if(h?.userData.wayfinder){if(h.userData.wayfinder==='hall')beginDoor();else beginReception();return;}
   if(doorState&&(!h||!h.userData.hallDoor)){stepBack();return;}
+  if(receptionState&&(!h||!h.userData.reception)){stepBack();return;}
   if(!h) stepBack();
   else if(h.userData.hallDoor){beginDoor();return;}
+  else if(h.userData.reception){beginReception();return;}
   else if(h===focus) openPrint(h.userData.i, screenRect(h));
   else focusOn(h);
 });
@@ -1248,6 +1327,7 @@ gallery.addEventListener('pointercancel',()=>{ down = null; gallery.classList.re
 $('#prev').onclick = ()=>step(-1);
 $('#next').onclick = ()=>step(1);
 addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
   if(e.key==='Escape'){ if(page.classList.contains('show')) backFromPhoto(); else if(list.classList.contains('show'))go('gallery'); else stepBack(); return; }
   if(page.classList.contains('show')){if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();browsePhoto(e.key==='ArrowRight'?1:-1);}return;}
   if(isOpen()) return;
@@ -1269,7 +1349,7 @@ function setView(v){
 function dropFlyer(){clearTimeout(timer);flyer?.remove();flyer=null;page.classList.remove('wait');$('#art').style.visibility='';}
 function go(v){
   dropFlyer();
-  if(v==='list'){setView('list');list.scrollTop=0;return;}
+  if(v==='list'){leaveReception();setView('list');list.scrollTop=0;return;}
   const was=isOpen();setView('gallery');
   if(was&&current!==null){
     let best=null,dist=Infinity;
@@ -1320,6 +1400,7 @@ function resize(){
   camera.fov = innerWidth>=innerHeight ? 56 : 70;
   camera.updateProjectionMatrix();
   if(doorState&&doorState!=='entering'&&doorState!=='navigating'){if(glide)glideTo(doorPose());else pose=doorPose();}
+  if(receptionState){pose=receptionPose();glide=null;}
   if(focus){ pose = focusPose(focus.userData,pose.th); glide = null; }
   placeLink(); cropAll();
 }
@@ -1337,10 +1418,11 @@ const intro = [...texts,...navKids].map((el,n)=>{
 });
 function start(){
   if(started) return; started = true;
-  if(portrait()){document.body.classList.add('show-rotate-hint');setTimeout(()=>document.body.classList.remove('show-rotate-hint'),11000);}
+  if(portrait()&&!query.has('manager')&&!query.has('hall')){document.body.classList.add('show-rotate-hint');setTimeout(()=>document.body.classList.remove('show-rotate-hint'),11000);}
   introStart = performance.now();
   intro.forEach(a=>a?.play());
   $('#veil').animate([{opacity:1},{opacity:0}],{duration:ms(900), easing:'ease-out', fill:'forwards'});
+  if(query.has('manager'))beginReception();else if(query.has('hall'))beginDoor();
 }
 const fonts = Promise.all(['500 58px Newsreader','italic 400 54px Newsreader','400 30px "DM Mono"','600 170px Oswald']
   .map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>document.fonts.ready).then(()=>{ drawLabels(); placeLink(); });

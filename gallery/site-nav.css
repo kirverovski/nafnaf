@@ -15,3 +15,12 @@ html[data-naf-nav-ready] .nf-standalone-menu:not([hidden]){z-index:34}
   html[data-naf-nav-ready] .gui .toggle{top:60px;bottom:auto}
 }
 @media(max-width:350px){.logo{font-size:16px}.nav{padding-left:12px;padding-right:66px}.nav .home-link{padding-inline:8px;font-size:12px}}
+
+/* Keep the reception CTA above both the gallery arrows and site's fixed mobile dock. */
+@media(max-width:768px) and (orientation:portrait){
+  html[data-naf-nav-ready] #managerPanel{bottom:calc(var(--nf-dock-bottom,12px) + 121px)}
+}
+@media(max-width:768px) and (orientation:landscape) and (max-height:500px){
+  html[data-naf-nav-ready] #managerPanel{left:15px;bottom:calc(var(--nf-dock-bottom,12px) + 65px)}
+}
+@media(max-width:350px){#managerPanel{font-size:12px;gap:4px}#managerPanel a,#managerPanel button{padding-inline:9px}}
