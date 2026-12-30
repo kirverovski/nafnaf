@@ -28,3 +28,5 @@ Thumbs.db
 /outputs/
 /proposed_changes/
 /working_copy/
+_tools/partner-agent/partner-history.local.json
+_tools/partner-agent/client-history.local.md
