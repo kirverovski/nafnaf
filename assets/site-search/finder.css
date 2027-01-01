@@ -79,3 +79,21 @@ body button.nfq-open.nfq-mobile{display:none}
  html.nfq-mobile-ready .hero:has(.naf-unified-head) .hero-copy>.kicker{max-inline-size:min(100%,calc(100vw - 130px));margin-inline:auto}
  #nfq-panel .nfq-area-row select{font-size:16px}
 }
+
+/* Gallery invitation: a distinct, secondary CTA, not an overlay. */
+body .naf-gallery-invitation{box-sizing:border-box;width:min(1140px,calc(100% - 32px));margin:22px auto 28px;padding:0;position:relative;z-index:1;min-width:0}
+body .naf-gallery-card{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:18px;position:relative;overflow:hidden;padding:clamp(18px,3vw,30px);border:1px solid #7f467b;border-radius:22px;background:linear-gradient(125deg,#2c1e49 0%,#4c275e 55%,#6d4476 100%);box-shadow:0 12px 30px #27163925;text-decoration:none;color:#fff!important;min-height:180px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body .naf-gallery-card:hover{filter:brightness(1.06)}body .naf-gallery-card:focus-visible{outline:3px solid #e6ac37;outline-offset:3px}
+body .naf-gallery-card-copy{display:grid;gap:9px;min-width:0;align-items:start;justify-items:start;position:relative;z-index:2}
+body .naf-gallery-card-kicker{font-size:12px;line-height:1.35;color:#f8cf82;font-weight:800;letter-spacing:.1em}
+body .naf-gallery-card-copy strong{font-size:clamp(21px,3.2vw,34px);line-height:1.13;font-weight:850;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+body .naf-gallery-card-description{font-size:clamp(13px,1.5vw,16px);line-height:1.45;color:#eee0f3;font-weight:500;max-width:39ch}
+body .naf-gallery-card-action{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:10px 15px;border-radius:10px;min-height:42px;background:#ffe5a7;color:#332044!important;font-size:14px;line-height:1.2;font-weight:800;white-space:normal;text-align:left}
+body .naf-gallery-card-action svg{width:18px;height:18px;flex-shrink:0}
+body .naf-gallery-card-photos{position:relative;min-width:0;min-height:160px;height:100%;display:block}
+body .naf-gallery-card-shot{box-sizing:border-box;position:absolute;display:block;object-fit:cover;border:4px solid #fff4e3;border-radius:11px;box-shadow:0 8px 18px #13102455;max-width:none;transform-origin:center}
+body .naf-gallery-card-shot.back{width:54%;height:70%;left:3%;top:10%;transform:rotate(-8deg)}
+body .naf-gallery-card-shot.front{width:62%;height:74%;right:6%;top:16%;transform:rotate(7deg)}
+body .naf-gallery-card-shot.small{width:39%;height:47%;right:33%;bottom:1%;transform:rotate(-4deg);z-index:1}
+@media(max-width:600px){body .naf-gallery-invitation{width:calc(100% - 28px);margin:14px auto 22px}body .naf-gallery-card{min-height:0;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:8px;padding:15px 12px 15px 15px;border-radius:17px}body .naf-gallery-card-copy{gap:7px}body .naf-gallery-card-copy strong{font-size:clamp(18px,5.1vw,25px)}body .naf-gallery-card-kicker{font-size:10px;letter-spacing:.05em}body .naf-gallery-card-description{font-size:12px;line-height:1.35}body .naf-gallery-card-action{font-size:13px;padding:9px 10px;min-height:39px;gap:4px}body .naf-gallery-card-action svg{width:15px;height:15px}body .naf-gallery-card-photos{min-height:130px}body .naf-gallery-card-shot{border-width:3px;border-radius:8px}body .naf-gallery-card-shot.back{width:65%;height:62%;left:1%;top:9%}body .naf-gallery-card-shot.front{width:69%;height:65%;right:2%;top:24%}body .naf-gallery-card-shot.small{width:52%;height:40%;right:25%;bottom:4%}}
+@media(max-width:350px){body .naf-gallery-card{grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);padding:12px 10px;gap:5px}body .naf-gallery-card-copy strong{font-size:17px}body .naf-gallery-card-action{padding:8px;font-size:12px}body .naf-gallery-card-description{font-size:12px}body .naf-gallery-card-photos{min-height:115px}}

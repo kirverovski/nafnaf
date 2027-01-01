@@ -226,3 +226,29 @@ window.addEventListener('pageshow',e=>{restoreArea();if(e.persisted&&panel.open)
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* Editorial gallery invitation: only on commercial pages, outside of the menu. */
+(() => {
+  function addGalleryInvitation(){
+    if (document.getElementById('naf-gallery-invitation')) return;
+    const path=location.pathname;
+    const home=path==='/'||path==='/index.html';
+    const animator=path==='/animators.html'||/^\/animatory\//.test(path);
+    const showHub=path==='/shows.html';
+    const show= /^\/shou\//.test(path);
+    const holiday=path==='/newyear.html'||path==='/newyear-adler.html'||path==='/ded-moroz-dagomyse.html'||/^\/ded-moroz\//.test(path);
+    if(!(home||animator||showHub||show||holiday)) return;
+    const candidates = home||animator ? ['#heroes','#reviews'] : showHub ? ['#programs','#reviews'] : show ? ['#show-gallery','#reviews'] : ['#gallery','#reviews'];
+    const target=candidates.map(selector=>document.querySelector(selector)).find(node=>node&&node.tagName==='SECTION'&&!node.closest('dialog,nav,footer'));
+    if(!target) return;
+    const section=document.createElement('aside');
+    section.id='naf-gallery-invitation';
+    section.className='naf-gallery-invitation';
+    section.setAttribute('aria-label','Виртуальная фотогалерея Нафнафиков');
+    section.innerHTML='<a class="naf-gallery-card" href="/gallery/"><div class="naf-gallery-card-copy"><span class="naf-gallery-card-kicker">НАШИ ПРАЗДНИКИ · 3D</span><strong>Загляните в фотогалерею</strong><span class="naf-gallery-card-description">Прогуляйтесь по виртуальным залам и посмотрите фотографии наших праздников.</span><span class="naf-gallery-card-action">Открыть галерею <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span></div><div class="naf-gallery-card-photos" aria-hidden="true"><img src="/gallery/photos/42.webp" alt="" loading="lazy" decoding="async" class="naf-gallery-card-shot back"><img src="/gallery/photos/02.webp" alt="" loading="lazy" decoding="async" class="naf-gallery-card-shot front"><img src="/gallery/photos/01.webp" alt="" loading="lazy" decoding="async" class="naf-gallery-card-shot small"></div></a>';
+    if((show||holiday)&&target.id!=='reviews') target.after(section);
+    else target.before(section);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addGalleryInvitation,{once:true});
+  else addGalleryInvitation();
+})();
