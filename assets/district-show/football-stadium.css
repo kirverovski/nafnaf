@@ -7,17 +7,17 @@ body[data-show-theme="futbolnaya-vecherinka"] .hero .nf-show-art::before { conte
 @media (min-width:761px) {
   body[data-show-theme="futbolnaya-vecherinka"] .hero .nf-show-art img {
     --show-image-h:linear-gradient(to right,transparent,#000 12%,#000 91%,transparent);
-    --show-image-v:linear-gradient(to bottom,transparent,#000 6%,#000 90%,transparent);
+    --show-image-v:linear-gradient(to bottom,transparent 0%,#0003 2%,#000c 5%,#000 8%,#000 90%,transparent);
   }
 }
 @media (max-width:760px) {
   body[data-show-theme="futbolnaya-vecherinka"] .nf-show-opening::before {
-    background-size:100% calc(100% - 101.85vw + 3.5vw);
+    background-size:100% calc(100% - 101.85vw + 9vw);
   }
   body[data-show-theme="futbolnaya-vecherinka"] .hero .nf-show-art img {
     max-height:none;
-    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 3.4%,#000 100%);
-    mask-image:linear-gradient(to bottom,transparent,#000 3.4%,#000 100%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#0001 1%,#0005 2%,#000b 3.7%,#000e 5.1%,#000 6.5%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#0001 1%,#0005 2%,#000b 3.7%,#000e 5.1%,#000 6.5%,#000 100%);
   }
 }
 @media (min-width:761px) {
