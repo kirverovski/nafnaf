@@ -1,0 +1,34 @@
+/* Exact selected design from heart-design v5: variant 4 base + variant 1 ruby. */
+.naf-fav-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+body .naf-fav-art>.naf-heart{display:grid;place-items:center;position:absolute;inset:12px 12px auto auto;z-index:6;width:47px;height:47px;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid #ffffffac;background:rgba(255,255,255,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;box-shadow:0 3px 14px #23142633;padding:0;transition:background .22s,color .22s,transform .15s,box-shadow .22s;overflow:visible}
+body .naf-fav-art>.naf-heart>svg{width:30px;height:30px;fill:none;stroke:none;filter:none}
+body .naf-fav-art>.naf-heart[aria-pressed=true]{background:#321b326b;border:1.5px solid #ff88bf;box-shadow:0 0 2px #ffd6ee,0 0 10px #ff66ac99,inset 0 0 6px #fb73b060}
+body .naf-fav-art>.naf-heart[aria-pressed=true]>svg{fill:url(#naf-selected-ruby);color:#ffe0e8;stroke-width:1.2;filter:drop-shadow(0 1px 2px #4e12359a)}
+body .naf-heart:active{transform:scale(.88)}
+body .naf-fav-filled>svg{fill:#67264f;color:#67264f}
+.naf-fav-flight{position:fixed;z-index:100;pointer-events:none;color:#ff4e83;filter:drop-shadow(0 3px 7px #53224055);width:29px;height:29px;display:grid;place-items:center}
+.naf-fav-flight svg{width:100%;height:100%;fill:currentColor}
+.naf-heart.naf-heart-activate{animation:naf-heart-burst .62s cubic-bezier(.15,.55,.27,1)}
+@keyframes naf-heart-burst{0%{transform:scale(.88)}35%{transform:scale(1.13);box-shadow:0 0 0 5px #f27cab45,0 0 16px #f27cab90}70%{transform:scale(.98)}100%{transform:scale(1)}}
+.naf-fav-pop{animation:naf-fav-pop .4s ease}
+@keyframes naf-fav-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.23);box-shadow:0 0 0 5px #f27cab45,0 0 16px #f27cab90}}
+@media(prefers-reduced-motion:reduce){.naf-heart.naf-heart-activate,.naf-fav-pop{animation:none!important;transition:none!important}}
+/* Approved heart plus safe, lower-contrast placement for text-only product rows. */
+.naf-fav-service-wrap{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.naf-fav-service-wrap>.service{height:100%;min-width:0}
+body .service-hero .sh-art>.naf-heart{pointer-events:auto}
+body .naf-fav-inline.naf-fav-art>.naf-heart,body .naf-fav-extra-row.naf-fav-art>.naf-heart{position:static;inset:auto;flex:none;margin-left:auto}
+body .naf-fav-inline.naf-fav-art>.naf-heart:not([aria-pressed=true]),body .naf-fav-extra-row.naf-fav-art>.naf-heart:not([aria-pressed=true]){background:rgba(95,50,82,.12);color:#67264f;border-color:#95617c}
+.naf-fav-extra-row{display:flex;align-items:flex-start;column-gap:5px}
+.naf-fav-extra-row>button[data-low]{flex:1;min-width:0}
+.naf-fav-extra-row>label{flex:1 0 100%}
+.naf-fav-extra-row{flex-wrap:wrap}
+body .naf-fav-extra-row.naf-fav-art>.naf-heart{width:44px;height:44px;margin:6px 3px 4px 0}
+body .naf-fav-inline.naf-fav-art>.naf-heart{width:44px;height:44px}
+body button.naf-fav-float:not([hidden]){z-index:24}
+@media(max-width:350px){body .naf-fav-service-wrap>.naf-heart{right:7px;top:7px;width:44px;height:44px}}
+
+/* The existing additions calculator has its own button reset; keep the two actions separate. */
+#bubble-extras .naf-fav-extra-row>.naf-heart{display:grid;place-items:center;justify-content:center;align-items:center;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid #95617c;box-shadow:0 2px 6px #40204426;flex:none;margin:6px 3px 4px 0}
+#bubble-extras .naf-fav-extra-row>.naf-heart[aria-pressed=true]{background:rgba(41,16,46,.86);border-color:#f59bea;box-shadow:0 0 0 1px #f4a8f3,0 0 9px #ed82e7}
+@media(max-width:420px){#bubble-extras .naf-fav-extra-row>button[data-low]{padding-inline:3px;grid-template-columns:28px minmax(0,1fr) 32px;gap:4px}#bubble-extras .naf-fav-extra-row>.naf-heart{margin-right:1px}}

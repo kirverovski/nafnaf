@@ -2,11 +2,12 @@
   'use strict';
   for (const button of document.querySelectorAll('button.costume-video[data-video]')) {
     const knob = button.querySelector('.costume-video__knob');
-    if (!knob) continue;
+    if (!knob || button.dataset.nafSliderBound) continue;
+    button.dataset.nafSliderBound='1';
     let drag;
     const reset = () => {
       drag = null;
-      button.classList.remove('is-dragging');
+      button.classList.remove('is-dragging', 'is-success');
       button.style.removeProperty('--video-drag');
     };
     button.addEventListener('pointerdown', e => {
@@ -24,7 +25,10 @@
         drag.engaged = true;
         button.classList.add('is-dragging');
       }
-      if (drag.engaged) button.style.setProperty('--video-drag', Math.min(drag.travel, Math.max(0, dx))+'px');
+      if (drag.engaged) {
+        button.style.setProperty('--video-drag', Math.min(drag.travel, Math.max(0, dx))+'px');
+        button.classList.toggle('is-success', dx >= drag.travel * .76 && dx > dy * 1.35);
+      }
     });
     button.addEventListener('pointerup', e => {
       if (drag?.id !== e.pointerId) return;

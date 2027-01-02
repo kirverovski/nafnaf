@@ -150,3 +150,92 @@
 
   window.NafVideoPlayer = {open,close,sourceFor};
 })();
+
+(()=>{
+'use strict';
+const ages={'bamblbi':'4+','beast-show':'7–14 лет','bumazhnoe-shou':'0+','chellendzh':'7+','futbolnaya-vecherinka':'4+','halk':'0+','karaoke':'0+','krio-shou':'0+','mafiya':'7+','mini-fokusy':'5+','mylnye-puzyri':'0+','neigry':'10+','neonovoe-shou':'0+','neonovye-puzyri':'0+','pennaya-vecherinka':'0+','porolonovoe-shou':'0+','rich-girl':'7+','serebryanoe-shou':'0+','vlad-a4':'6+'};
+const ids={'futbolnaya-vecherinka':'xdRntynziWjJJNFv2eTgjD','beast-show':'fxkH6jooHZGYyKkujFqp5T','rich-girl':'qBs225GWU31idihwYhwAy8','bumazhnoe-shou':'gB5B7besQyfgTCPYrffbC1'};
+const titles={'«Футбольная вечеринка»':'futbolnaya-vecherinka','BEAST SHOW':'beast-show','Rich Girl: В гостях у Инстасамки':'rich-girl','Эпическое «Бумажное шоу»':'bumazhnoe-shou'};
+const video=key=>ids[key]?'https://kinescope.io/'+ids[key]:'';
+function badge(parent,age){if(!age||parent.querySelector(':scope > .naf-age-badge'))return;let b=document.createElement('span');b.className='naf-age-badge';b.textContent=age;parent.append(b)}
+function slider(parent,url,title,old){
+ if(!url||!window.NafVideoPlayer?.sourceFor(url))return;
+ let b=old||parent.querySelector(':scope > button.costume-video');
+ if(!b){b=document.createElement('button');b.type='button'}
+ if(!b.matches('.costume-video'))b.classList.remove('film');
+ b.classList.add('costume-video');b.dataset.video=url;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Смотреть видео: '+title);
+ if(!b.querySelector('.costume-video__knob'))b.innerHTML='<span class="costume-video__knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="costume-video__text">Смотреть видео</span>';
+ if(b.parentElement!==parent)parent.append(b);
+}
+function catalog(){
+ for(const card of document.querySelectorAll('article.quest-card[data-minage][data-maxage]')){
+  let photo=card.querySelector('.quest-card-img'),copy=card.querySelector('.quest-card-copy');if(!photo||!copy)continue;
+  const min=Number(card.dataset.minage),max=Number(card.dataset.maxage);
+  if(card.dataset.minage!==''&&card.dataset.maxage!==''&&Number.isInteger(min)&&Number.isInteger(max)&&min>=0&&max>=min){
+    badge(photo,max===99?min+'+':min===max?min+' лет':min+'–'+max+' лет');
+    const cat=photo.querySelector(':scope > span:not(.naf-age-badge)');if(cat){cat.classList.add('naf-program-category');copy.prepend(cat)}
+  }
+  const old=card.querySelector('button.film[data-video],button.costume-video[data-video]');
+  const url=old?.dataset.video||video(titles[card.dataset.title]);slider(photo,url,card.dataset.title||card.querySelector('h3')?.textContent||'Программа',old);
+ }
+ for(const option of document.querySelectorAll('.related .show-option')){
+  const a=option.querySelector('a[href]');if(!a||!a.querySelector('img'))continue;
+  const m=new URL(a.href,document.baseURI).pathname.match(/^\/shou\/([^/.]+)(?:\/[^/.]+)?\.html$/);if(!m)continue;
+  const key=m[1],b=option.querySelector(':scope > button.costume-video[data-video]');
+  badge(option,ages[key]);slider(option,b?.dataset.video||video(key),a.querySelector('b')?.textContent||'Шоу',b);
+ }
+ const key=document.body.dataset.showTheme||location.pathname.match(/^\/shou\/([^/.]+)\.html$/)?.[1];
+ const photo=document.querySelector('.hero .nf-show-art')||(key==='bumazhnoe-shou'?document.querySelector('.match-hero .match-photo'):null);
+ if(photo&&key){badge(photo,ages[key]);slider(photo,video(key),document.querySelector('h1')?.textContent||'Шоу')}
+ (() => {
+  'use strict';
+  for (const button of document.querySelectorAll('button.costume-video[data-video]')) {
+    const knob = button.querySelector('.costume-video__knob');
+    if (!knob || button.dataset.nafSliderBound) continue;
+    button.dataset.nafSliderBound='1';
+    let drag;
+    const reset = () => {
+      drag = null;
+      button.classList.remove('is-dragging', 'is-success');
+      button.style.removeProperty('--video-drag');
+    };
+    button.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0 || drag) return;
+      const travel = Math.max(0, button.clientWidth - knob.offsetWidth - 6);
+      if (travel < 25) return; // A tap still opens the player on any width.
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, travel, engaged: false };
+      button.setPointerCapture(e.pointerId);
+    });
+    button.addEventListener('pointermove', e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x, dy = Math.abs(e.clientY - drag.y);
+      if (!drag.engaged && dy > 9 && dy > Math.abs(dx)) { reset(); return; }
+      if (!drag.engaged && dx > 8 && dx > dy * 1.35) {
+        drag.engaged = true;
+        button.classList.add('is-dragging');
+      }
+      if (drag.engaged) {
+        button.style.setProperty('--video-drag', Math.min(drag.travel, Math.max(0, dx))+'px');
+        button.classList.toggle('is-success', dx >= drag.travel * .76 && dx > dy * 1.35);
+      }
+    });
+    button.addEventListener('pointerup', e => {
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x, dy = Math.abs(e.clientY - drag.y);
+      const completed = dx >= drag.travel * .76 && dx > dy * 1.35;
+      reset();
+      if (completed) {
+        window.NafVideoPlayer?.open(button.dataset.video, {
+          trigger:button, label:button.getAttribute('aria-label')
+        });
+      }
+    });
+    for (const name of ['pointercancel','lostpointercapture']) {
+      button.addEventListener(name, e => { if (drag?.id === e.pointerId) reset(); });
+    }
+  }
+})();
+
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',catalog,{once:true});else catalog();
+})();

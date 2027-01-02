@@ -76,7 +76,7 @@ if(activeQuote&&dialog.open&&dialog.hasAttribute('data-extras-mode')){
  }
 }
 extrasOpener.textContent=r.pctMin>0?'Оформить со скидкой':'Оформить заявку';
-root.querySelectorAll('.ex-grid details').forEach(el=>{let n=el.querySelectorAll('[aria-pressed=true]').length;el.querySelector('summary small').textContent=n?'Выбрано: '+n:el.querySelectorAll('button').length+' услуги'})
+root.querySelectorAll('.ex-grid details').forEach(el=>{let n=el.querySelectorAll('button[data-low][aria-pressed=true]').length;el.querySelector('summary small').textContent=n?'Выбрано: '+n:el.querySelectorAll('button[data-low]').length+' услуги'})
 }
 for(const b of btns)b.addEventListener('click',()=>{let on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.querySelector('i').textContent=on?'−':'+';let field=b.parentNode.querySelector('label');if(field)field.hidden=!on;draw()});
 extrasOpener.addEventListener('click',()=>{

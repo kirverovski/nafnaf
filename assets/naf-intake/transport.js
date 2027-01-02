@@ -1,6 +1,7 @@
 /* A lead is successful only after the server acknowledges durable storage. */
 (() => {
   "use strict";
+  window.NAF_SELECTION_TRANSPORT_VERSION = 1;
   const forms = "form[data-naf-intake]";
   const consents = 'input[type="checkbox"][name="privacy_acknowledged"], input[type="checkbox"][name="consent"], input[type="checkbox"][name="privacy"]';
   const newConsentRevision = "2026-12-14-yc-v2";
@@ -67,7 +68,7 @@
   const list = [
     "name","phone","program","program_other","package_name","character","date","time","guests","travel_zone","location","address",
     "estimated_total","travel_fee","comment","service","event_type","place_type","budget","target_area","parking","birthday_child",
-    "photo","decor","extra","costumes","show_program","costumes_agree","show_agree","contact","rating","message"
+    "photo","decor","extra","program_selection","costumes","show_program","costumes_agree","show_agree","contact","rating","message"
   ];
   const tracking = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","yclid"];
   const issued = new WeakMap(), pending = new WeakSet();
