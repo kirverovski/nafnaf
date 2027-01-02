@@ -1,0 +1,29 @@
+/* The header and the opening share one photographic sky. Keep the existing
+   full-resolution cast photo intact rather than drawing new faces. */
+body[data-show-theme="futbolnaya-vecherinka"] .nf-show-opening::before {
+  background: #020c21 url("./football-stadium-sky.webp") center top / 100% 100% no-repeat;
+}
+body[data-show-theme="futbolnaya-vecherinka"] .hero .nf-show-art::before { content:none; }
+@media (min-width:761px) {
+  body[data-show-theme="futbolnaya-vecherinka"] .hero .nf-show-art img {
+    --show-image-h:linear-gradient(to right,transparent,#000 12%,#000 91%,transparent);
+    --show-image-v:linear-gradient(to bottom,transparent,#000 6%,#000 90%,transparent);
+  }
+}
+@media (max-width:760px) {
+  body[data-show-theme="futbolnaya-vecherinka"] .nf-show-opening::before {
+    background-size:100% calc(100% - 101.85vw + 3.5vw);
+  }
+  body[data-show-theme="futbolnaya-vecherinka"] .hero .nf-show-art img {
+    max-height:none;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 3.4%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent,#000 3.4%,#000 100%);
+  }
+}
+@media (min-width:761px) {
+  /* Desktop inserts the search row between masthead and main after load. */
+  body[data-show-theme="futbolnaya-vecherinka"] > .mast + .nfq-entry { background:transparent; }
+  body[data-show-theme="futbolnaya-vecherinka"]:has(> .mast + .nfq-entry) .nf-show-opening::before {
+    top:calc(-1 * var(--show-mast-height) - 6rem);
+  }
+}
